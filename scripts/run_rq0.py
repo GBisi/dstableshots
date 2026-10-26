@@ -5,13 +5,19 @@ import argparse
 import csv
 import gzip
 import json
+import multiprocessing
+import resource
+import shutil
 import subprocess
 import sys
+import time
+from concurrent.futures import ProcessPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 import numpy as np
 from dstableshots.rq0_core import allocate, draw_from_counts, estimate_all, stable_seed, subsets, tvd
 from dstableshots.rq0_data import NOISY_BACKENDS, fixture_groups, qsimbench_groups, references_and_counts
+from dstableshots.rq0_resources import ResourceMonitor
 
 REPO = Path(__file__).resolve().parents[1]
 FIELDS = ["split", "algorithm", "qubits", "dataset_seed", "subset", "subset_size",
@@ -25,6 +31,8 @@ def get_args():
     p.add_argument("--run-id", required=True, help="Unique immutable run directory")
     p.add_argument("--budgets", default="2000,10000,40000")
     p.add_argument("--repeats", type=int, default=3)
+    p.add_argument("--workers", type=int, default=1, help="CPU worker processes; start with 4 on a shared DGX")
+    p.add_argument("--monitor-interval", type=float, default=2.0, help="CPU/RAM sampling interval in seconds")
     p.add_argument("--min-subset", type=int, default=2)
     p.add_argument("--max-subset", type=int, default=4)
     p.add_argument("--max-groups", type=int, help="SMOKE ONLY")
@@ -37,6 +45,8 @@ def get_args():
     p.add_argument("--skip-circuit-check", action="store_true", help="Not recommended")
     args = p.parse_args()
     args.budgets = sorted(set(int(s) for s in args.budgets.split(",")))
+    if args.workers < 1 or args.workers > 32 or args.monitor_interval <= 0:
+        p.error("Choose 1..32 CPU workers and a positive monitor interval")
     if args.repeats < 1 or min(args.budgets) < args.max_subset:
         p.error("Invalid repeat count or budget")
     if not 0 <= args.shrinkage <= 1 or args.lambda_consensus < 0:
@@ -53,6 +63,101 @@ def get_args():
     ):
         p.error("--publish requires exact RQ0-v1 parameters; register an amendment for changes")
     return args
+
+def run_group(index, group, args, target):
+    """Evaluate one algorithm-size workload into a standalone gzip CSV member."""
+    cpu_started = time.process_time()
+    shard = target / "_parts" / f"group-{index:03d}.csv.gz"
+    shard.parent.mkdir(parents=True, exist_ok=True)
+    diagnostics = []
+    scenarios = 0
+    single_observations = 0
+    groups_seen = 0
+    with gzip.open(shard, "wt", encoding="utf-8", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=FIELDS)
+        # Each group writes CSV data only. Parent prepends the single header.
+        alg, qubits = group["algorithm"], int(group["size"])
+        if args.fixture:
+            by_seed, exact_by_seed = group["counts"], group["exact"]
+            pooled, info = group["pooled"], group["reference_info"]
+        else:
+            by_seed, exact_by_seed, ref = references_and_counts(
+                args.dataset, group, verify_circuits=not args.skip_circuit_check)
+            pooled, info = ref["pooled"], ref["info"]
+        diagnostics.append({"algorithm": alg, "qubits": qubits, **info})
+        groups_seen += 1
+        for seed, noisy in sorted(by_seed.items()):
+            exact = exact_by_seed[seed]
+            if not args.fixture and set(noisy) != set(NOISY_BACKENDS):
+                raise ValueError("Incomplete noisy backend set")
+            available = tuple(sorted(noisy))
+            if any(v.shape != exact.shape for v in noisy.values()):
+                raise ValueError(f"Shape mismatch: {alg}/{qubits}/seed={seed}")
+            if pooled is not None and pooled.shape != exact.shape:
+                raise ValueError("Pooled-ideal reference shape mismatch")
+            split = "validation" if stable_seed(args.split_seed, alg, qubits) % 5 == 0 else "test"
+            for budget in args.budgets:
+                for repeat in range(args.repeats):
+                    for backend in available:
+                        src = noisy[backend]
+                        if budget > int(src.sum()):
+                            raise ValueError("Single-QPU budget exceeds recorded shots")
+                        rng = np.random.default_rng(stable_seed(
+                            args.random_seed, alg, qubits, seed, backend, budget, repeat, "single"))
+                        draw = draw_from_counts(src, budget, rng)
+                        merged = draw / budget
+                        writer.writerow({
+                            "split": split, "algorithm": alg, "qubits": qubits,
+                            "dataset_seed": seed, "subset": backend, "subset_size": 1,
+                            "allocation": "single", "budget": budget, "repeat": repeat,
+                            "policy": "single", "ideal_tvd": f"{tvd(merged, exact):.12g}",
+                            "pooled_ideal_tvd": f"{tvd(merged, pooled):.12g}" if pooled is not None else "",
+                            "weights": "1",
+                        })
+                        single_observations += 1
+            every_subset = list(subsets(available, args.min_subset, args.max_subset))
+            if args.max_subsets:
+                every_subset = every_subset[:args.max_subsets]
+            for names in every_subset:
+                source = np.stack([noisy[x] for x in names])
+                for allocation in ("equal", "unequal"):
+                    for budget in args.budgets:
+                        for repeat in range(args.repeats):
+                            tag = (args.random_seed, alg, qubits, seed, *names, allocation, budget, repeat)
+                            counts_per_qpu = allocate(budget, names, allocation, stable_seed(*tag, "split"))
+                            if any(n > int(src.sum()) for n, src in zip(counts_per_qpu, source)):
+                                raise ValueError("Insufficient recorded shots")
+                            draws = np.stack([
+                                draw_from_counts(src, int(n), np.random.default_rng(stable_seed(*tag, m)))
+                                for m, src, n in zip(names, source, counts_per_qpu)
+                            ])
+                            estimates = estimate_all(draws, args.lambda_consensus, args.shrinkage)
+                            if allocation == "equal" and np.all(counts_per_qpu == counts_per_qpu[0]):
+                                if tvd(estimates["uniform"][0], estimates["pool"][0]) > 1e-12:
+                                    raise AssertionError("Equal-count A and B must match")
+                            if int(counts_per_qpu.sum()) != budget:
+                                raise AssertionError("Shot accounting error")
+                            for method, (merged, weights) in estimates.items():
+                                writer.writerow({
+                                    "split": split, "algorithm": alg, "qubits": qubits,
+                                    "dataset_seed": seed, "subset": "+".join(names),
+                                    "subset_size": len(names), "allocation": allocation,
+                                    "budget": budget, "repeat": repeat, "policy": method,
+                                    "ideal_tvd": f"{tvd(merged, exact):.12g}",
+                                    "pooled_ideal_tvd": f"{tvd(merged, pooled):.12g}" if pooled is not None else "",
+                                    "weights": ";".join(f"{w:.8g}" for w in weights),
+                                })
+                            scenarios += 1
+    usage = resource.getrusage(resource.RUSAGE_SELF)
+    return {
+        "index": index, "shard": str(shard), "diagnostics": diagnostics,
+        "scenarios": scenarios, "single_observations": single_observations,
+        "groups_seen": groups_seen, "algorithm": group["algorithm"],
+        "qubits": int(group["size"]),
+        "cpu_seconds": time.process_time() - cpu_started,
+        "peak_rss_mib": usage.ru_maxrss / 1024.0,
+    }
+
 
 def run(args):
     target = REPO / "outputs" / "rq0" / args.run_id
@@ -72,91 +177,67 @@ def run(args):
         "reference": "exact ideal per seed; pooled 500k secondary if equivalent",
         "cost": "total target-circuit shots across all QPUs",
         "partial": bool(args.fixture or args.max_groups or args.max_subsets),
+        "workers": args.workers, "monitor_interval_seconds": args.monitor_interval,
         "circuit_check": not args.skip_circuit_check, "protocol": "protocols/RQ0_v1.md",
     }
     (target / "manifest.json").write_text(json.dumps(config, indent=2), encoding="utf-8")
     group_iter = fixture_groups(args.fixture) if args.fixture else qsimbench_groups(args.dataset, args.max_groups)
+    monitor = ResourceMonitor(interval=args.monitor_interval).start()
+    parent_cpu_started = time.process_time()
+    completed = []
+
+    def record(outcome):
+        completed.append(outcome)
+        monitor.record_worker(outcome["cpu_seconds"], outcome["peak_rss_mib"])
+        print(
+            f"[{len(completed)}] {outcome['algorithm']}/{outcome['qubits']}, "
+            f"pooled_reference={outcome['diagnostics'][0].get('pooled_reference_available')}",
+            flush=True,
+        )
+
+    try:
+        if args.workers == 1:
+            for index, group in enumerate(group_iter):
+                record(run_group(index, group, args, target))
+        else:
+            # 'spawn' is safe when the monitoring thread is already running.
+            with ProcessPoolExecutor(
+                max_workers=args.workers,
+                mp_context=multiprocessing.get_context("spawn"),
+            ) as executor:
+                pending = []
+                for index, group in enumerate(group_iter):
+                    pending.append(executor.submit(run_group, index, group, args, target))
+                    if len(pending) >= args.workers * 2:
+                        record(pending.pop(0).result())
+                for future in pending:
+                    record(future.result())
+    except BaseException:
+        monitor.finish(target, parent_cpu_seconds=time.process_time() - parent_cpu_started,
+                       parallel_workers=args.workers)
+        raise
+
     diagnostics = []
     scenarios = 0
     single_observations = 0
     groups_seen = 0
-    with gzip.open(target / "observations.csv.gz", "wt", encoding="utf-8", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=FIELDS)
-        writer.writeheader()
-        for group in group_iter:
-            alg, qubits = group["algorithm"], int(group["size"])
-            if args.fixture:
-                by_seed, exact_by_seed = group["counts"], group["exact"]
-                pooled, info = group["pooled"], group["reference_info"]
-            else:
-                by_seed, exact_by_seed, ref = references_and_counts(
-                    args.dataset, group, verify_circuits=not args.skip_circuit_check)
-                pooled, info = ref["pooled"], ref["info"]
-            diagnostics.append({"algorithm": alg, "qubits": qubits, **info})
-            groups_seen += 1
-            print(f"[{groups_seen}] {alg}/{qubits}, pooled_reference={pooled is not None}", flush=True)
-            for seed, noisy in sorted(by_seed.items()):
-                exact = exact_by_seed[seed]
-                if not args.fixture and set(noisy) != set(NOISY_BACKENDS):
-                    raise ValueError("Incomplete noisy backend set")
-                available = tuple(sorted(noisy))
-                if any(v.shape != exact.shape for v in noisy.values()):
-                    raise ValueError(f"Shape mismatch: {alg}/{qubits}/seed={seed}")
-                if pooled is not None and pooled.shape != exact.shape:
-                    raise ValueError("Pooled-ideal reference shape mismatch")
-                split = "validation" if stable_seed(args.split_seed, alg, qubits) % 5 == 0 else "test"
-                for budget in args.budgets:
-                    for repeat in range(args.repeats):
-                        for backend in available:
-                            src = noisy[backend]
-                            if budget > int(src.sum()):
-                                raise ValueError("Single-QPU budget exceeds recorded shots")
-                            rng = np.random.default_rng(stable_seed(
-                                args.random_seed, alg, qubits, seed, backend, budget, repeat, "single"))
-                            draw = draw_from_counts(src, budget, rng)
-                            merged = draw / budget
-                            writer.writerow({
-                                "split": split, "algorithm": alg, "qubits": qubits,
-                                "dataset_seed": seed, "subset": backend, "subset_size": 1,
-                                "allocation": "single", "budget": budget, "repeat": repeat,
-                                "policy": "single", "ideal_tvd": f"{tvd(merged, exact):.12g}",
-                                "pooled_ideal_tvd": f"{tvd(merged, pooled):.12g}" if pooled is not None else "",
-                                "weights": "1",
-                            })
-                            single_observations += 1
-                every_subset = list(subsets(available, args.min_subset, args.max_subset))
-                if args.max_subsets:
-                    every_subset = every_subset[:args.max_subsets]
-                for names in every_subset:
-                    source = np.stack([noisy[x] for x in names])
-                    for allocation in ("equal", "unequal"):
-                        for budget in args.budgets:
-                            for repeat in range(args.repeats):
-                                tag = (args.random_seed, alg, qubits, seed, *names, allocation, budget, repeat)
-                                counts_per_qpu = allocate(budget, names, allocation, stable_seed(*tag, "split"))
-                                if any(n > int(src.sum()) for n, src in zip(counts_per_qpu, source)):
-                                    raise ValueError("Insufficient recorded shots")
-                                draws = np.stack([
-                                    draw_from_counts(src, int(n), np.random.default_rng(stable_seed(*tag, m)))
-                                    for m, src, n in zip(names, source, counts_per_qpu)
-                                ])
-                                estimates = estimate_all(draws, args.lambda_consensus, args.shrinkage)
-                                if allocation == "equal" and np.all(counts_per_qpu == counts_per_qpu[0]):
-                                    if tvd(estimates["uniform"][0], estimates["pool"][0]) > 1e-12:
-                                        raise AssertionError("Equal-count A and B must match")
-                                if int(counts_per_qpu.sum()) != budget:
-                                    raise AssertionError("Shot accounting error")
-                                for method, (merged, weights) in estimates.items():
-                                    writer.writerow({
-                                        "split": split, "algorithm": alg, "qubits": qubits,
-                                        "dataset_seed": seed, "subset": "+".join(names),
-                                        "subset_size": len(names), "allocation": allocation,
-                                        "budget": budget, "repeat": repeat, "policy": method,
-                                        "ideal_tvd": f"{tvd(merged, exact):.12g}",
-                                        "pooled_ideal_tvd": f"{tvd(merged, pooled):.12g}" if pooled is not None else "",
-                                        "weights": ";".join(f"{w:.8g}" for w in weights),
-                                    })
-                                scenarios += 1
+    for outcome in sorted(completed, key=lambda obj: obj["index"]):
+        diagnostics.extend(outcome["diagnostics"])
+        scenarios += outcome["scenarios"]
+        single_observations += outcome["single_observations"]
+        groups_seen += outcome["groups_seen"]
+
+    # Gzip permits multiple concatenated members, preserving the single CSV header.
+    combined = target / "observations.csv.gz"
+    with gzip.open(combined, "wt", encoding="utf-8", newline="") as f:
+        csv.writer(f).writerow(FIELDS)
+    with combined.open("ab") as dest:
+        for outcome in sorted(completed, key=lambda obj: obj["index"]):
+            part = Path(outcome["shard"])
+            with part.open("rb") as source:
+                shutil.copyfileobj(source, dest)
+            part.unlink()
+    shutil.rmtree(target / "_parts", ignore_errors=True)
     if not scenarios:
         raise RuntimeError("No experimental scenarios produced")
     if args.publish:
@@ -177,6 +258,26 @@ def run(args):
     (target / "manifest.json").write_text(json.dumps(config, indent=2), encoding="utf-8")
     from dstableshots.rq0_report import analyze
     analyze(target, published)
+    resources = monitor.finish(
+        published, parent_cpu_seconds=time.process_time() - parent_cpu_started,
+        parallel_workers=args.workers,
+    )
+    with (published / "REPORT.md").open("a", encoding="utf-8") as report:
+        report.write(
+            "\n## Execution resource utilization\n\n"
+            f"- Workers: {args.workers}; wall time: {resources['wall_seconds']} s.\n"
+            f"- Job RSS (sampled): average {resources['job_rss_mib_avg_sampled']} MiB; "
+            f"peak {resources['job_rss_mib_peak_sampled']} MiB.\n"
+            f"- Job CPU utilization: average {resources['job_cpu_cores_avg_sampled']} "
+            f"cores; peak sampled {resources['job_cpu_cores_peak_sampled']} cores.\n"
+            f"- Host CPU busy: average {resources['host_cpu_percent_avg_sampled']}%; "
+            f"peak {resources['host_cpu_percent_peak_sampled']}%.\n"
+            f"- Host available RAM: minimum {resources['host_memory_available_gib_min_sampled']} GiB.\n"
+            "- See resource_summary.json and resource_timeseries.csv for definitions and samples.\n"
+        )
+    print(f"Resources: avg CPU {resources['job_cpu_cores_avg_sampled']} cores; "
+          f"peak sampled RAM {resources['job_rss_mib_peak_sampled']} MiB; "
+          f"min host available {resources['host_memory_available_gib_min_sampled']} GiB.")
     print(f"Raw observations: {target / 'observations.csv.gz'}")
     print(f"Summary and report: {published}")
     if args.publish:
