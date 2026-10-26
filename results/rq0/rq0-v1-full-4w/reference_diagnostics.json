@@ -1,0 +1,618 @@
+[
+  {
+    "algorithm": "ae",
+    "qubits": 4,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.001272544061239149
+  },
+  {
+    "algorithm": "ae",
+    "qubits": 5,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.002687781005763046
+  },
+  {
+    "algorithm": "ae",
+    "qubits": 6,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.0026795230933370304
+  },
+  {
+    "algorithm": "ae",
+    "qubits": 7,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.0027796830207982236
+  },
+  {
+    "algorithm": "ae",
+    "qubits": 8,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.0019707164068407564
+  },
+  {
+    "algorithm": "ae",
+    "qubits": 9,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.002806438510268283
+  },
+  {
+    "algorithm": "ae",
+    "qubits": 10,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.004970983536844465
+  },
+  {
+    "algorithm": "ae",
+    "qubits": 11,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.002830026085998404
+  },
+  {
+    "algorithm": "ae",
+    "qubits": 12,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.004195218441188515
+  },
+  {
+    "algorithm": "ae",
+    "qubits": 13,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.00539217184245647
+  },
+  {
+    "algorithm": "ae",
+    "qubits": 14,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.0012051829886257233
+  },
+  {
+    "algorithm": "bv",
+    "qubits": 4,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 5.29280680156421e-34
+  },
+  {
+    "algorithm": "bv",
+    "qubits": 5,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 5.689024076319726e-34
+  },
+  {
+    "algorithm": "bv",
+    "qubits": 6,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 6.681888959526492e-34
+  },
+  {
+    "algorithm": "bv",
+    "qubits": 7,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 8.379492392041078e-34
+  },
+  {
+    "algorithm": "bv",
+    "qubits": 8,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 8.483797401746153e-34
+  },
+  {
+    "algorithm": "bv",
+    "qubits": 9,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 1.2281801398176582e-33
+  },
+  {
+    "algorithm": "bv",
+    "qubits": 10,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 1.2404651881393311e-33
+  },
+  {
+    "algorithm": "bv",
+    "qubits": 11,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 1.4031255320074627e-33
+  },
+  {
+    "algorithm": "bv",
+    "qubits": 12,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 1.5079756623816356e-33
+  },
+  {
+    "algorithm": "bv",
+    "qubits": 13,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 1.5442064851761904e-33
+  },
+  {
+    "algorithm": "bv",
+    "qubits": 14,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 1.8323322323041975e-33
+  },
+  {
+    "algorithm": "dj",
+    "qubits": 4,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 4.149188124241813e-34
+  },
+  {
+    "algorithm": "dj",
+    "qubits": 5,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 5.906063419517333e-34
+  },
+  {
+    "algorithm": "dj",
+    "qubits": 6,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 4.188215535274894e-34
+  },
+  {
+    "algorithm": "dj",
+    "qubits": 7,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 9.060687682336159e-34
+  },
+  {
+    "algorithm": "dj",
+    "qubits": 8,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 8.924410089830903e-34
+  },
+  {
+    "algorithm": "dj",
+    "qubits": 9,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 1.2424496085299862e-33
+  },
+  {
+    "algorithm": "dj",
+    "qubits": 10,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 1.2695039041140932e-33
+  },
+  {
+    "algorithm": "dj",
+    "qubits": 11,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 1.4555094488640032e-33
+  },
+  {
+    "algorithm": "dj",
+    "qubits": 12,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 1.6938577745997547e-33
+  },
+  {
+    "algorithm": "dj",
+    "qubits": 13,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 1.3232263256511951e-33
+  },
+  {
+    "algorithm": "dj",
+    "qubits": 14,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 2.1840934481529928e-33
+  },
+  {
+    "algorithm": "qaoa",
+    "qubits": 4,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.002105999999999996
+  },
+  {
+    "algorithm": "qaoa",
+    "qubits": 5,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.003135656041702976
+  },
+  {
+    "algorithm": "qaoa",
+    "qubits": 6,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.0036346900311247177
+  },
+  {
+    "algorithm": "qaoa",
+    "qubits": 7,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.00605294738360964
+  },
+  {
+    "algorithm": "qaoa",
+    "qubits": 8,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.00882653560503635
+  },
+  {
+    "algorithm": "qaoa",
+    "qubits": 9,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.010382059231540881
+  },
+  {
+    "algorithm": "qaoa",
+    "qubits": 10,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.014567559904742147
+  },
+  {
+    "algorithm": "qaoa",
+    "qubits": 11,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.02146123183442893
+  },
+  {
+    "algorithm": "qaoa",
+    "qubits": 12,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.03004329892316717
+  },
+  {
+    "algorithm": "qaoa",
+    "qubits": 13,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.043162006352971946
+  },
+  {
+    "algorithm": "qaoa",
+    "qubits": 14,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.0621674272941298
+  },
+  {
+    "algorithm": "qft",
+    "qubits": 4,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.0022760000000000037
+  },
+  {
+    "algorithm": "qft",
+    "qubits": 5,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.003335999999999997
+  },
+  {
+    "algorithm": "qft",
+    "qubits": 6,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.005186999999999998
+  },
+  {
+    "algorithm": "qft",
+    "qubits": 7,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.0068049999999999986
+  },
+  {
+    "algorithm": "qft",
+    "qubits": 8,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.009534500000000015
+  },
+  {
+    "algorithm": "qft",
+    "qubits": 9,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.013386875
+  },
+  {
+    "algorithm": "qft",
+    "qubits": 10,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.0178310625
+  },
+  {
+    "algorithm": "qft",
+    "qubits": 11,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.02551771875
+  },
+  {
+    "algorithm": "qft",
+    "qubits": 12,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.037654859375
+  },
+  {
+    "algorithm": "qft",
+    "qubits": 13,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.051644773437499986
+  },
+  {
+    "algorithm": "qft",
+    "qubits": 14,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.07231069140624999
+  },
+  {
+    "algorithm": "qnn",
+    "qubits": 4,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.0013676908283063614
+  },
+  {
+    "algorithm": "qnn",
+    "qubits": 5,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.0021741179465934175
+  },
+  {
+    "algorithm": "qnn",
+    "qubits": 6,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.0025767303967801367
+  },
+  {
+    "algorithm": "qnn",
+    "qubits": 7,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.00429291851138339
+  },
+  {
+    "algorithm": "qnn",
+    "qubits": 8,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.0058739875739828055
+  },
+  {
+    "algorithm": "qnn",
+    "qubits": 9,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.009286662642404048
+  },
+  {
+    "algorithm": "qnn",
+    "qubits": 10,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.01068354597643052
+  },
+  {
+    "algorithm": "qnn",
+    "qubits": 11,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.013020210377211896
+  },
+  {
+    "algorithm": "qnn",
+    "qubits": 12,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.018224223462998616
+  },
+  {
+    "algorithm": "qnn",
+    "qubits": 13,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.027729064813593135
+  },
+  {
+    "algorithm": "qnn",
+    "qubits": 14,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.03974990074162615
+  },
+  {
+    "algorithm": "randomcircuit",
+    "qubits": 4,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.0006371428575483468
+  },
+  {
+    "algorithm": "randomcircuit",
+    "qubits": 5,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.0011358178679830716
+  },
+  {
+    "algorithm": "randomcircuit",
+    "qubits": 6,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.002248000000000038
+  },
+  {
+    "algorithm": "randomcircuit",
+    "qubits": 7,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.0015820923293811842
+  },
+  {
+    "algorithm": "randomcircuit",
+    "qubits": 8,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.002824436183446726
+  },
+  {
+    "algorithm": "randomcircuit",
+    "qubits": 9,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.003248705880621115
+  },
+  {
+    "algorithm": "randomcircuit",
+    "qubits": 10,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.00428548038399363
+  },
+  {
+    "algorithm": "randomcircuit",
+    "qubits": 11,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.01671651845889751
+  },
+  {
+    "algorithm": "randomcircuit",
+    "qubits": 12,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.023851112461245466
+  },
+  {
+    "algorithm": "randomcircuit",
+    "qubits": 13,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.029739204536608888
+  },
+  {
+    "algorithm": "randomcircuit",
+    "qubits": 14,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.027116472388122845
+  },
+  {
+    "algorithm": "vqe_real_amp",
+    "qubits": 4,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.0015599258536383236
+  },
+  {
+    "algorithm": "vqe_real_amp",
+    "qubits": 5,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.002455432571507244
+  },
+  {
+    "algorithm": "vqe_real_amp",
+    "qubits": 6,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.0033731980645452767
+  },
+  {
+    "algorithm": "vqe_real_amp",
+    "qubits": 7,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.004623618999024252
+  },
+  {
+    "algorithm": "vqe_real_amp",
+    "qubits": 8,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.006120674151355527
+  },
+  {
+    "algorithm": "vqe_real_amp",
+    "qubits": 9,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.008546613065302583
+  },
+  {
+    "algorithm": "vqe_real_amp",
+    "qubits": 10,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.011882911436395839
+  },
+  {
+    "algorithm": "vqe_real_amp",
+    "qubits": 11,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.011942006188906042
+  },
+  {
+    "algorithm": "vqe_real_amp",
+    "qubits": 12,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.02044400920245098
+  },
+  {
+    "algorithm": "vqe_real_amp",
+    "qubits": 13,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.028741538381499374
+  },
+  {
+    "algorithm": "vqe_real_amp",
+    "qubits": 14,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.04377489301235809
+  }
+]
