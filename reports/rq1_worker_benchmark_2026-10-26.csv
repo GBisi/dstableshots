@@ -1,0 +1,4 @@
+workers,max_groups,run_id,scientific_sha256,wall_seconds,avg_job_cpu_cores,peak_job_cpu_cores,peak_job_rss_mib,avg_job_rss_mib,min_host_available_gib,avg_host_cpu_percent,peak_host_cpu_percent
+1,12,rq1-parallel-compare-v1-1w,4139bbef70661c8805f965a0f1ca1eaef1e8f9dd2048916729ce7fb7d59a8688,45.841,1.7545,14.314,3361.086,2559.6098,904.641,1.0474,2.7
+4,12,rq1-parallel-compare-v1-4w,4139bbef70661c8805f965a0f1ca1eaef1e8f9dd2048916729ce7fb7d59a8688,24.257,3.2805,12.803,2667.586,1565.4411,905.653,1.9545,6.1
+8,12,rq1-parallel-compare-v1-8w,4139bbef70661c8805f965a0f1ca1eaef1e8f9dd2048916729ce7fb7d59a8688,28.54,2.1295,7.656,2561.984,1645.5248,906.195,1.8462,4.1
