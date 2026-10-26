@@ -45,6 +45,13 @@ def get_args():
         p.error("run-id must contain only letters, digits, '-' and '_'")
     if args.publish and (args.fixture or args.max_groups or args.max_subsets or args.skip_circuit_check):
         p.error("Publishing is forbidden for fixtures, partial runs, or skipped circuit verification")
+    if args.publish and (
+        args.budgets != [2000, 10000, 40000] or args.repeats != 3
+        or args.min_subset != 2 or args.max_subset != 4
+        or args.lambda_consensus != 5.0 or args.shrinkage != 0.5
+        or args.random_seed != 20261026 or args.split_seed != 20261026
+    ):
+        p.error("--publish requires exact RQ0-v1 parameters; register an amendment for changes")
     return args
 
 def run(args):
