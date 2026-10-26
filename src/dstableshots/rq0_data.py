@@ -20,9 +20,37 @@ def original_path(root: Path, alg: str, size: int, seed: int, backend: str, run_
     raise FileNotFoundError(f"Original circuit missing: {d}")
 
 def load_original(path: Path):
+    """Load QASM 2, QASM 3, or QPY based on the saved circuit's true format.
+
+    QSimBench++ preferentially exports QASM 3 with the same '.qasm' suffix
+    used by its QASM 2 fallback. Never infer the version from the suffix.
+    """
     if path.suffix == ".qasm":
-        from qiskit import qasm2
-        return qasm2.load(str(path))
+        import re
+        source = path.read_text(encoding="utf-8")
+        match = re.search(r"(?m)^\s*OPENQASM\s+([23])(?:\.\d+)?\s*;", source)
+        if not match:
+            raise ValueError(f"Missing or unsupported OPENQASM header in {path}")
+        version = match.group(1)
+        if version == "2":
+            from qiskit import qasm2
+            return qasm2.load(str(path))
+        from qiskit import qasm3
+        try:
+            return qasm3.load(str(path))
+        except Exception as standard_error:
+            # The native parser handles some programs unsupported by the
+            # optional reference importer, but has its own limitations.
+            try:
+                return qasm3.load_experimental(str(path))
+            except Exception as native_error:
+                raise RuntimeError(
+                    f"Cannot load OpenQASM 3 circuit {path}. "
+                    "Install the optional importer with "
+                    "python -m pip install 'qiskit[qasm3-import]'. "
+                    f"Standard importer: {standard_error!r}; "
+                    f"native importer: {native_error!r}"
+                ) from native_error
     if path.suffix == ".qpy":
         from qiskit import qpy
         with path.open("rb") as f:

@@ -4,7 +4,7 @@ This guide uses the preregistered protocol in [RQ0_v1.md](../protocols/RQ0_v1.md
 
 ## Prerequisites
 
-- Python >=3.10 and enough RAM/disk for the restored QSimBench++ campaign and generated output.
+- Python >=3.10 and enough RAM/disk for the restored QSimBench++ campaign and generated output. The environment needs the OpenQASM 3 importer (installed automatically by the current pyproject.toml); previous installations should rerun `python -m pip install -e '.[dev]'`. Qiskit also offers a native experimental QASM 3 fallback.
 - Git clone of this repository with push access, and working authentication (SSH key or credential helper). The publishing script uses standard local git, never an embedded token.
 - Checked-out QSimBench++ dataset snapshot at commit 90920baa018f408725bc58b1570199b163b90a06.
 - Restore the QSimBench++ archive according to its README (compressed chunks in Git are **not** the ready-to-query Parquet tables).
@@ -32,6 +32,8 @@ python scripts/run_rq0.py \
 This synthetic fixture is **not** real benchmark evidence; the runner refuses to publish fixture results.
 
 ## First source-data integration smoke test
+
+The QSimBench++ archive contains **OpenQASM 3, OpenQASM 2 and QPY** originals. The loader detects the QASM version from the file header instead of assuming that every `.qasm` is QASM 2. A dataset-wide one-subset smoke run is recommended to exercise every algorithm family. Do not reuse run IDs after a failed run: partial output folders are intentionally retained.
 
 Point to the restored QSimBench++ dataset directory (the one containing tables/ and artifacts/):
 
