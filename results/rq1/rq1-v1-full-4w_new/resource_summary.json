@@ -1,0 +1,30 @@
+{
+  "sample_interval_seconds": 2.0,
+  "sample_count": 539,
+  "workers_requested": 4,
+  "wall_seconds": 1136.159,
+  "job_rss_mib_avg_sampled": 2638.5825,
+  "job_rss_mib_peak_sampled": 3891.629,
+  "job_cpu_cores_avg_sampled": 3.1652,
+  "job_cpu_cores_peak_sampled": 13.512,
+  "host_cpu_percent_avg_sampled": 1.6317,
+  "host_cpu_percent_peak_sampled": 6.0,
+  "host_memory_used_percent_avg_sampled": 10.2486,
+  "host_memory_used_percent_peak_sampled": 10.6,
+  "host_memory_available_gib_min_sampled": 900.864,
+  "host_memory_available_gib_avg_sampled": 904.2368,
+  "worker_cpu_seconds_total": 3468.08,
+  "parent_cpu_seconds": 119.212,
+  "job_cpu_seconds_total_reported": 3587.292,
+  "worker_cpu_seconds_in_parent": false,
+  "worker_peak_rss_mib_max_reported": 2122.195,
+  "worker_reports_received": 88,
+  "definitions": {
+    "job_cpu_cores": "Sampled cumulative process CPU time divided by elapsed wall time, in CPU-core equivalents.",
+    "job_rss_mib": "Sum of RSS of parent and descendants; shared pages can be counted multiple times.",
+    "host_cpu_percent": "Entire host, including other users and jobs; 100% means all logical CPUs busy.",
+    "host_memory_available_gib": "Available physical host memory, including memory reclaimable by the kernel.",
+    "sampled_peak": "Maximum sampled value; short-lived peaks may be missed.",
+    "reported_worker_peak": "Maximum per-worker ru_maxrss (Linux), not simultaneous aggregate peak."
+  }
+}
