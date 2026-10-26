@@ -1,0 +1,95 @@
+# Running RQ0 (fidelity versus total shots)
+
+This guide uses the preregistered protocol in [RQ0_v1.md](../protocols/RQ0_v1.md). It performs **no calibration-circuit execution** and does **not** simulate wall-clock or queue latency.
+
+## Prerequisites
+
+- Python >=3.10 and enough RAM/disk for the restored QSimBench++ campaign and generated output.
+- Git clone of this repository with push access, and working authentication (SSH key or credential helper). The publishing script uses standard local git, never an embedded token.
+- Checked-out QSimBench++ dataset snapshot at commit 90920baa018f408725bc58b1570199b163b90a06.
+- Restore the QSimBench++ archive according to its README (compressed chunks in Git are **not** the ready-to-query Parquet tables).
+
+From a local checkout of GBisi/dstableshots:
+
+~~~bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e ".[dev]"
+python -m pytest -q
+~~~
+
+## Smoke test (must succeed before the real campaign)
+
+~~~bash
+python scripts/run_rq0.py \
+  --fixture tests/fixture_rq0.json \
+  --run-id rq0-smoke-local \
+  --budgets 20,40 \
+  --repeats 2 \
+  --max-subset 3
+~~~
+
+This synthetic fixture is **not** real benchmark evidence; the runner refuses to publish fixture results.
+
+## First source-data integration smoke test
+
+Point to the restored QSimBench++ dataset directory (the one containing tables/ and artifacts/):
+
+~~~bash
+python scripts/run_rq0.py \
+  --dataset ../datasets/mqt_4_14_cpu \
+  --run-id rq0-source-smoke \
+  --max-groups 1 \
+  --max-subsets 3 \
+  --repeats 1
+~~~
+
+Inspect the ideal-reference diagnostics, original-circuit equivalence checks, and outputs. This does not publish because it is truncated.
+
+## Full experiment and automatic push
+
+Choose a **fresh** run ID each time. This command executes the full analysis, writes a report and plots, commits compact results, and pushes them to the currently checked-out Git branch:
+
+~~~bash
+python scripts/run_rq0.py \
+  --dataset ../datasets/mqt_4_14_cpu \
+  --run-id rq0-v1-full \
+  --budgets 2000,10000,40000 \
+  --repeats 3 \
+  --min-subset 2 \
+  --max-subset 4 \
+  --lambda-consensus 5 \
+  --shrinkage 0.5 \
+  --publish
+~~~
+
+**Authentication:** check that `git push` works before running. If push fails, the script raises an error and the compact results remain committed locally; fix authentication and push manually. The script will not fabricate a remote success response.
+
+**Git cleanliness:** the publisher refuses to stage results when unrelated modifications to *tracked* files are present. It commits only the generated results directory.
+
+## Output layout
+
+- Local, ignored: outputs/rq0/<run-id>/observations.csv.gz — every matched synthetic sampling cell and policy.
+- Committed: results/rq0/<run-id>/manifest.json — experiment parameters and provenance.
+- Committed: results/rq0/<run-id>/reference_diagnostics.json — pooled 500k eligibility and empirical-vs-exact reference TVD.
+- Committed: results/rq0/<run-id>/summary.csv — means, medians, p95, success at ideal-TVD<=0.05.
+- Committed: results/rq0/<run-id>/stratified.csv — per-algorithm/per-size summaries.
+- Committed: results/rq0/<run-id>/paired_effects.csv — paired deltas vs uniform and algorithm-size cluster bootstrap intervals.
+- Committed: results/rq0/<run-id>/fidelity_vs_shots_equal.png and fidelity_vs_shots_unequal.png.
+- Committed: results/rq0/<run-id>/REPORT.md.
+
+To regenerate the compact analysis without rerunning sampling:
+
+~~~bash
+python scripts/analyze_rq0.py --run-id rq0-v1-full
+~~~
+
+This regeneration does not automatically push revised reports; review changes and use git add/commit/push as appropriate.
+
+## Scientific caveats
+
+1. These are conditional synthetic draws from archived 100k aggregate counts, not chronological QPU-shot traces.
+2. A valid pooled 500k empirical ideal reference is **secondary**, not the primary exact ideal reference. Only pool when the saved original circuits have equivalent exact distributions.
+3. Quasi-uniform high-dimensional distributions can have substantial empirical-reference error even at 500k shots.
+4. Lambda=5 and rho=0.5 are frozen exploratory policy constants. The test data must not be used to quietly retune them.
+5. The repository's first protocol proposed an oracle-mixture study. The registered RQ0_v1 supersedes that RQ0 design: **no oracle-weight policy and no separate calibration circuits**.
