@@ -126,9 +126,14 @@ class ResourceMonitor:
             "host_memory_available_gib_avg_sampled": metric("host_memory_available_gib", statistics.mean),
             "worker_cpu_seconds_total": round(sum(r["cpu_seconds"] for r in self.worker_reports), 3),
             "parent_cpu_seconds": round(float(parent_cpu_seconds), 3),
+            # With --workers=1 run_group executes in the parent, so those
+            # group CPU-seconds overlap the parent's CPU accounting.
             "job_cpu_seconds_total_reported": round(
-                sum(r["cpu_seconds"] for r in self.worker_reports) + parent_cpu_seconds, 3
+                parent_cpu_seconds if parallel_workers == 1 else
+                sum(r["cpu_seconds"] for r in self.worker_reports) + parent_cpu_seconds,
+                3,
             ),
+            "worker_cpu_seconds_in_parent": parallel_workers == 1,
             "worker_peak_rss_mib_max_reported": round(
                 max((r["peak_rss_mib"] for r in self.worker_reports), default=0.0), 3
             ),
