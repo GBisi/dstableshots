@@ -87,6 +87,20 @@ def simulate_distributed(
     locally_paused = np.zeros(m,dtype=bool)
     weights = np.full(m,1/m)
     maxrounds = int(np.max((limit + batch - 1)//batch))
+    if method == "F":
+        # F has no online decisions, so skip unnecessary intermediate snapshots.
+        for j, stream in enumerate(streams):
+            counts[j] = np.bincount(stream[:limit[j]], minlength=k)
+            taken[j] = limit[j]
+        if merger == "consensus_frozen":
+            initial = np.stack([
+                np.bincount(stream[:pilot], minlength=k) for stream in streams
+            ])
+            weights = estimate_all(initial)["consensus"][1]
+        return {"estimate": _merge(counts,taken,weights), "shots": int(taken.sum()),
+                "per_device_shots": taken.copy(), "stop_reason": "cap",
+                "local_stopped": 0, "rounds": maxrounds-pilot//batch+1,
+                "weights": weights.copy(), "global_delta": None}
     stable_rounds = 0
     reason = "cap"
     for round_index in range(maxrounds):
@@ -145,6 +159,11 @@ def simulate_single(stream: np.ndarray, cap: int, epsilon: float,
     counts = np.zeros(outcomes if outcomes is not None else int(stream.max(initial=0))+1,dtype=np.int64)
     if len(stream) < cap:
         raise ValueError("Insufficient single-QPU stream")
+    if not adaptive:
+        counts=np.bincount(stream[:cap],minlength=len(counts))
+        return {"estimate":counts/cap,"shots":cap,"stop_reason":"cap",
+                "per_device_shots":np.array([cap]),"local_stopped":0,
+                "rounds":(cap+batch-1)//batch,"global_delta":None}
     shots = 0; reason = "cap"
     while shots < cap:
         upto = min(shots+batch,cap)

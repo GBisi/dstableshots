@@ -1,4 +1,4 @@
-> **Protocol status update (2026-10-26):** The RQ0 oracle-mixture / calibration baseline design below is superseded by [the frozen, deployable-only RQ0 protocol](protocols/RQ0_v1.md). RQ1 and RQ2 here remain proposals. The active study uses uniform averaging, shot pooling, and target-only TVD consensus, with no calibration circuits or oracle weights. See [execution guide](docs/RQ0_EXECUTION.md).
+> **Protocol status update (2026-10-26):** The provisional RQ0 and RQ1 designs below have been superseded by the frozen protocols [RQ0_v1](protocols/RQ0_v1.md) and [RQ1_v1](protocols/RQ1_v1.md). RQ0 has completed experimental results; RQ1 scripts and CPU/RAM profiling are now registered, but the full RQ1 dataset run has not yet been executed. RQ2 remains proposed. Scientific objectives remain ideal fidelity and total executed shots only.
 
 # Distributed StableShots — Research protocol (v0.1)
 

@@ -1,20 +1,31 @@
 # Distributed StableShots (DSS)
 
-**Fidelity versus total shot cost** for distributed quantum-circuit measurement. Latency, queues, money and provider pricing are out of scope.
+Research into **ideal output-distribution fidelity versus total executed shots** for heterogeneous noisy quantum backends. Latency, queues, financial cost and provider pricing are out of scope.
 
-## Active research: RQ0 (frozen protocol v1)
+## RQ0: completed and published
 
-- [RQ0 experimental protocol](protocols/RQ0_v1.md) — deployable, target-circuit-only policies **A: uniform**, **B: raw count pooling**, **C: leave-one-out TVD consensus**, and **C-R: shrinkage consensus**. No calibration circuits or oracle-optimized weights.
-- [Execution guide](docs/RQ0_EXECUTION.md) — install, validate, run against a restored QSimBench++ campaign, analyze and **automatically git-push compact final results**.
-- [RQ0 runner](scripts/run_rq0.py), [analyzer](scripts/analyze_rq0.py), and [tests](tests/test_rq0_core.py).
-- [QSimBench++ source](https://github.com/GBisi/qsimbenchplusplus) — 100k aggregate noisy simulated shots per backend/seed, with five ideal runs enabling an equivalence-checked 500k pooled empirical reference. Exact ideal probabilities are primary where applicable.
+The calibration-free aggregation study evaluated uniform merging, count pooling, TVD consensus and robust consensus on QSimBench++'s eight noisy fake backends.
 
-**Status as of 2026-10-26:** RQ0 code implemented and validated with unit tests and a synthetic fixture; full archived QSimBench++ run and its results **not yet executed or published**. QSimBench++ archive and DuckDB/Qiskit were unavailable to the assistant's test container. No claims of observed fidelity gains are made.
+- [Frozen RQ0 protocol](protocols/RQ0_v1.md)
+- [RQ0 execution guide](docs/RQ0_EXECUTION.md)
+- [Completed RQ0 held-out results and CPU/RAM profile](results/rq0/rq0-v1-full-4w/REPORT.md)
+- [RQ0 paired policy comparisons](results/rq0/rq0-v1-full-4w/paired_effects.csv)
 
-## Longer-term program: RQ1 and RQ2
+## RQ1: registered, code available; full results not yet executed
 
-See the [initial research agenda](RESEARCH_PROTOCOL.md) for distributed stopping (RQ1) and stability-aware allocation (RQ2). Its original oracle-mixture RQ0 design has been **superseded** by [RQ0_v1](protocols/RQ0_v1.md).
+RQ1 compares **F (fixed shots)**, **L (independent local stopping)**, **G (global stopping)**, **H (hierarchical stopping)**, and fixed/StableShots single-QPU controls. Main merging rule is uniform; secondary is 200-shot-pilot **frozen** consensus. CPU and RAM are monitored for shared-DGX capacity planning, **not** as scientific performance objectives.
 
-Large raw observations remain local and ignored under outputs/. Completed, validated full runs can push compact summaries and reports under results/rq0/<run-id>/ using authenticated Git.
+- [Frozen RQ1 experimental protocol](protocols/RQ1_v1.md)
+- [RQ1 installation, smoke tests, full run and GitHub push](docs/RQ1_EXECUTION.md)
+- [RQ1 runner](scripts/run_rq1.py), [stopping core](src/dstableshots/rq1_core.py), [analysis](src/dstableshots/rq1_report.py)
+- [1/4/8 worker CPU/RAM benchmark script](scripts/benchmark_rq1_workers.py)
 
-Research changes after inspecting held-out results must be recorded as protocol amendments.
+**Status 2026-10-26:** RQ1 synthetic fixture and serial/parallel consistency have been tested in the development environment. Source-dataset RQ1 integration and full DGX RQ1 execution must be run on the user's DGX before any experimental conclusion is asserted.
+
+The primary data source is [QSimBench++](https://github.com/GBisi/qsimbenchplusplus), the immutable \`mqt_4_14_cpu\` archive pinned to commit \`90920baa018f408725bc58b1570199b163b90a06\`. Its aggregate counts have no real shot order; RQ1 is synthetic conditional replay.
+
+## Next: RQ2
+
+Local-convergence-informed **shot reallocation** remains a separate future study under the [original research agenda](RESEARCH_PROTOCOL.md). RQ1 intentionally skips unused local shot reservations rather than reallocating them.
+
+Large raw observations are ignored under \`outputs/\`. Only completed, fully validated scientific runs may automatically commit and push compact results under \`results/\`. Protocol changes after viewing held-out outcomes require amendments.
