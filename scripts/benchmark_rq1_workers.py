@@ -46,10 +46,12 @@ def main():
                      "run_id":run_id,"scientific_sha256":current_hash,
                      "wall_seconds":result["wall_seconds"],
                      "avg_job_cpu_cores":result["job_cpu_cores_avg_sampled"],
+                     "peak_job_cpu_cores":result["job_cpu_cores_peak_sampled"],
                      "peak_job_rss_mib":result["job_rss_mib_peak_sampled"],
                      "avg_job_rss_mib":result["job_rss_mib_avg_sampled"],
                      "min_host_available_gib":result["host_memory_available_gib_min_sampled"],
-                     "avg_host_cpu_percent":result["host_cpu_percent_avg_sampled"]})
+                     "avg_host_cpu_percent":result["host_cpu_percent_avg_sampled"],
+                     "peak_host_cpu_percent":result["host_cpu_percent_peak_sampled"]})
     out=ROOT/"outputs"/"rq1_worker_benchmarks"/args.run_prefix
     out.mkdir(parents=True,exist_ok=True)
     with (out/"worker_comparison.csv").open("w",newline="") as f:
