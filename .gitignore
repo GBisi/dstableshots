@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.egg-info/
+# Keep bulky per-observation outputs local; publish aggregate reports only.
+outputs/
