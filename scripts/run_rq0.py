@@ -152,6 +152,17 @@ def run(args):
                                 scenarios += 1
     if not scenarios:
         raise RuntimeError("No experimental scenarios produced")
+    if args.publish:
+        expected_groups = 8 * 11
+        expected_scenarios = expected_groups * 5 * 154 * 2 * len(args.budgets) * args.repeats
+        expected_single = expected_groups * 5 * 8 * len(args.budgets) * args.repeats
+        if (groups_seen != expected_groups or scenarios != expected_scenarios
+                or single_observations != expected_single):
+            raise RuntimeError(
+                f"Full-run coverage check failed: groups={groups_seen}, "
+                f"scenarios={scenarios}, singles={single_observations}. "
+                f"Expected {expected_groups}, {expected_scenarios}, {expected_single}. "
+                "No results will be pushed.")
     (target / "reference_diagnostics.json").write_text(json.dumps(diagnostics, indent=2), encoding="utf-8")
     config.update({"utc_finished": datetime.now(timezone.utc).isoformat(),
                    "groups_evaluated": groups_seen, "scenarios": scenarios,
