@@ -95,3 +95,45 @@ This regeneration does not automatically push revised reports; review changes an
 3. Quasi-uniform high-dimensional distributions can have substantial empirical-reference error even at 500k shots.
 4. Lambda=5 and rho=0.5 are frozen exploratory policy constants. The test data must not be used to quietly retune them.
 5. The repository's first protocol proposed an oracle-mixture study. The registered RQ0_v1 supersedes that RQ0 design: **no oracle-weight policy and no separate calibration circuits**.
+
+## Bounded parallel RQ0 on shared DGX (recommended)
+
+The machine has a large number of logical CPUs, but it is shared. Begin with **4 workers** and keep scientific parameters unchanged. RQ0 uses **CPU processes**, not GPUs. Each worker evaluates one algorithm-size group, writes a gzip shard locally, and the main process merges shards in deterministic group order before the usual analysis and optional Git push.
+
+Run `python -m pip install -e '.[dev]'` after pulling this change because `psutil` is now required. Test first:
+
+~~~bash
+python -m pytest -q
+
+python scripts/run_rq0.py \
+  --dataset /raid/g.bisicchia/qsimbenchplusplus-data/mqt_4_14_cpu \
+  --run-id rq0-parallel-smoke-4w \
+  --workers 4 --max-groups 8 --max-subsets 3 \
+  --budgets 2000 --repeats 1
+~~~
+
+Full registered run, including monitoring and automatic push:
+
+~~~bash
+cd /raid/g.bisicchia/dstableshots
+source .venv/bin/activate
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+python -u scripts/run_rq0.py \
+  --dataset /raid/g.bisicchia/qsimbenchplusplus-data/mqt_4_14_cpu \
+  --run-id rq0-v1-full \
+  --workers 4 --monitor-interval 2 \
+  --budgets 2000,10000,40000 --repeats 3 \
+  --min-subset 2 --max-subset 4 \
+  --lambda-consensus 5 --shrinkage 0.5 \
+  --publish
+~~~
+
+**Telemetry in published output:**
+
+- `resource_summary.json`: average and sampled peak whole-job RAM (MiB), CPU cores consumed (1 core = 100% of a single logical CPU), average/peak whole-host CPU load, mean/min host available RAM, worker peak RSS and total worker CPU seconds, sample count and wall duration.
+- `resource_timeseries.csv`: time series for plotting resource use. The main report includes a short executive resource summary.
+
+RSS sums the resident sets of the parent and worker processes and may count shared pages multiple times. Host utilization includes **other users' jobs**. Peaks are sampled every 2 s, so instantaneous spikes between samples can be missed; `ru_maxrss` provides a separate lifetime peak for each worker. Telemetry never changes sampled counts, seeds, ideal references, or aggregation weights.
+
+If an RQ0 run has already started, **do not launch a duplicate run**. Check `pgrep -af 'scripts/run_rq0.py'`; let an existing run finish or stop it deliberately before choosing a new run ID. The runner intentionally refuses to overwrite results.
+
