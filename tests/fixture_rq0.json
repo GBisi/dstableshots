@@ -1,0 +1,13 @@
+{
+  "groups": [
+    {
+      "algorithm": "demo", "size": 1, "pooled_ideal": [0.7, 0.3],
+      "runs": [
+        {"seed": 0, "ideal_probabilities": [0.7, 0.3],
+         "backends": {"A": [80,20], "B": [75,25], "C": [20,80], "D": [70,30]}},
+        {"seed": 1, "ideal_probabilities": [0.7, 0.3],
+         "backends": {"A": [80,20], "B": [75,25], "C": [20,80], "D": [70,30]}}
+      ]
+    }
+  ]
+}
