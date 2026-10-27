@@ -166,8 +166,9 @@ def run_group(index, group, args, directory):
 
 
 def publish(directory):
-    from dstableshots.rq1_publish import publish_results
-    commit_sha=publish_results(ROOT,directory)
+    from dstableshots.git_publish import publish_results
+    commit_sha=publish_results(
+        ROOT,directory,commit_message=f"results(rq1): publish {directory.name}")
     print(f"Published: {directory.relative_to(ROOT)} at {commit_sha}",flush=True)
 
 

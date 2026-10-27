@@ -284,24 +284,13 @@ def run(args):
         publish(published)
 
 def publish(path: Path):
-    rel = path.relative_to(REPO).as_posix()
-    def git(*args):
-        return subprocess.run(["git", *args], cwd=REPO, check=True,
-                              capture_output=True, text=True).stdout.strip()
-    if not (REPO / ".git").exists():
-        raise RuntimeError("--publish requires a real git checkout")
-    branch = git("branch", "--show-current")
-    if not branch:
-        raise RuntimeError("--publish requires an attached branch")
-    if git("status", "--porcelain", "--untracked-files=no"):
-        raise RuntimeError("--publish requires a clean tracked worktree")
-    git("add", "--", rel)
-    git("commit", "-m", f"results(rq0): publish {path.name} summary and report")
-    try:
-        git("push", "origin", f"HEAD:refs/heads/{branch}")
-    except subprocess.CalledProcessError as exc:
-        raise RuntimeError("Committed locally but push failed; authenticate and push manually.\n" + exc.stderr) from exc
-    print(f"Published to origin branch {branch}: {rel}")
+    from dstableshots.git_publish import publish_results
+    sha = publish_results(
+        REPO, path,
+        commit_message=f"results(rq0): publish {path.name} summary and report",
+    )
+    print(f"Published RQ0 results at {sha}: {path.relative_to(REPO)}")
+
 
 if __name__ == "__main__":
     try:
