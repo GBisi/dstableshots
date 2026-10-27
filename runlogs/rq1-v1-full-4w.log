@@ -1,0 +1,116 @@
+[1] ae/4 rows=10080
+[2] ae/5 rows=10080
+[3] ae/6 rows=10080
+[4] ae/7 rows=10080
+[5] ae/8 rows=10080
+[6] ae/9 rows=10080
+[7] ae/10 rows=10080
+[8] ae/11 rows=10080
+[9] ae/12 rows=10080
+[10] ae/13 rows=10080
+[11] ae/14 rows=10080
+[12] bv/4 rows=10080
+[13] bv/5 rows=10080
+[14] bv/6 rows=10080
+[15] bv/7 rows=10080
+[16] bv/8 rows=10080
+[17] bv/9 rows=10080
+[18] bv/10 rows=10080
+[19] bv/11 rows=10080
+[20] bv/12 rows=10080
+[21] bv/13 rows=10080
+[22] bv/14 rows=10080
+[23] dj/4 rows=10080
+[24] dj/5 rows=10080
+[25] dj/6 rows=10080
+[26] dj/7 rows=10080
+[27] dj/8 rows=10080
+[28] dj/9 rows=10080
+[29] dj/10 rows=10080
+[30] dj/11 rows=10080
+[31] dj/12 rows=10080
+[32] dj/13 rows=10080
+[33] dj/14 rows=10080
+[34] qaoa/4 rows=10080
+[35] qaoa/5 rows=10080
+[36] qaoa/6 rows=10080
+[37] qaoa/7 rows=10080
+[38] qaoa/8 rows=10080
+[39] qaoa/9 rows=10080
+[40] qaoa/10 rows=10080
+[41] qaoa/11 rows=10080
+[42] qaoa/12 rows=10080
+[43] qaoa/13 rows=10080
+[44] qaoa/14 rows=10080
+[45] qft/4 rows=10080
+[46] qft/5 rows=10080
+[47] qft/6 rows=10080
+[48] qft/7 rows=10080
+[49] qft/8 rows=10080
+[50] qft/9 rows=10080
+[51] qft/10 rows=10080
+[52] qft/11 rows=10080
+[53] qft/12 rows=10080
+[54] qft/13 rows=10080
+[55] qft/14 rows=10080
+[56] qnn/4 rows=10080
+[57] qnn/5 rows=10080
+[58] qnn/6 rows=10080
+[59] qnn/7 rows=10080
+[60] qnn/8 rows=10080
+[61] qnn/9 rows=10080
+[62] qnn/10 rows=10080
+[63] qnn/11 rows=10080
+[64] qnn/12 rows=10080
+[65] qnn/13 rows=10080
+[66] qnn/14 rows=10080
+[67] randomcircuit/4 rows=10080
+[68] randomcircuit/5 rows=10080
+[69] randomcircuit/6 rows=10080
+[70] randomcircuit/7 rows=10080
+[71] randomcircuit/8 rows=10080
+[72] randomcircuit/9 rows=10080
+[73] randomcircuit/10 rows=10080
+[74] randomcircuit/11 rows=10080
+[75] randomcircuit/12 rows=10080
+[76] randomcircuit/13 rows=10080
+[77] randomcircuit/14 rows=10080
+[78] vqe_real_amp/4 rows=10080
+[79] vqe_real_amp/5 rows=10080
+[80] vqe_real_amp/6 rows=10080
+[81] vqe_real_amp/7 rows=10080
+[82] vqe_real_amp/8 rows=10080
+[83] vqe_real_amp/9 rows=10080
+[84] vqe_real_amp/10 rows=10080
+[85] vqe_real_amp/11 rows=10080
+[86] vqe_real_amp/12 rows=10080
+[87] vqe_real_amp/13 rows=10080
+[88] vqe_real_amp/14 rows=10080
+Complete: 887040 rows; results: /raid/g.bisicchia/dstableshots/results/rq1/rq1-v1-full-4w_new
+Traceback (most recent call last):
+  File "/raid/g.bisicchia/dstableshots/scripts/run_rq1.py", line 160, in publish
+    git("push","origin",f"HEAD:refs/heads/{branch}")
+  File "/raid/g.bisicchia/dstableshots/scripts/run_rq1.py", line 149, in git
+    return subprocess.run(["git",*args],cwd=ROOT,check=True,
+  File "/usr/lib/python3.10/subprocess.py", line 526, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'push', 'origin', 'HEAD:refs/heads/main']' returned non-zero exit status 1.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/raid/g.bisicchia/dstableshots/scripts/run_rq1.py", line 255, in <module>
+    main(args_parser())
+  File "/raid/g.bisicchia/dstableshots/scripts/run_rq1.py", line 252, in main
+    publish(published)
+  File "/raid/g.bisicchia/dstableshots/scripts/run_rq1.py", line 162, in publish
+    raise RuntimeError("Results were committed locally but push failed: " + exc.stderr) from exc
+RuntimeError: Results were committed locally but push failed: To https://github.com/GBisi/dstableshots.git
+ ! [rejected]        HEAD -> main (fetch first)
+error: failed to push some refs to 'https://github.com/GBisi/dstableshots.git'
+hint: Updates were rejected because the remote contains work that you do
+hint: not have locally. This is usually caused by another repository pushing
+hint: to the same ref. You may want to first integrate the remote changes
+hint: (e.g., 'git pull ...') before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+

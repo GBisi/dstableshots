@@ -1,0 +1,7 @@
+ERROR: Run ID already exists; choose a new immutable run-id
+Traceback (most recent call last):
+  File "/raid/g.bisicchia/dstableshots/scripts/run_rq0.py", line 308, in <module>
+    run(get_args())
+  File "/raid/g.bisicchia/dstableshots/scripts/run_rq0.py", line 166, in run
+    raise FileExistsError("Run ID already exists; choose a new immutable run-id")
+FileExistsError: Run ID already exists; choose a new immutable run-id

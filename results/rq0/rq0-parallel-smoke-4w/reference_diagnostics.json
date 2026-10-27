@@ -1,0 +1,58 @@
+[
+  {
+    "algorithm": "ae",
+    "qubits": 4,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.001272544061239149
+  },
+  {
+    "algorithm": "ae",
+    "qubits": 5,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.002687781005763046
+  },
+  {
+    "algorithm": "ae",
+    "qubits": 6,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.0026795230933370304
+  },
+  {
+    "algorithm": "ae",
+    "qubits": 7,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.0027796830207982236
+  },
+  {
+    "algorithm": "ae",
+    "qubits": 8,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.0019707164068407564
+  },
+  {
+    "algorithm": "ae",
+    "qubits": 9,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.002806438510268283
+  },
+  {
+    "algorithm": "ae",
+    "qubits": 10,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.004970983536844465
+  },
+  {
+    "algorithm": "ae",
+    "qubits": 11,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.002830026085998404
+  }
+]

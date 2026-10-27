@@ -1,0 +1,13 @@
+split,allocation,budget,subset_size,policy,n_clusters,n_scenarios,mean_delta_tvd_vs_uniform,cluster_ci95_low,cluster_ci95_high
+test,equal,2000,2,consensus,7,105,0.0,0.0,0.0
+test,equal,2000,2,pool,7,105,0.0,0.0,0.0
+test,equal,2000,2,robust_consensus,7,105,0.0,0.0,0.0
+test,unequal,2000,2,consensus,7,105,0.0,0.0,0.0
+test,unequal,2000,2,pool,7,105,-0.0032823799646704813,-0.01060728788668433,0.004458872894977134
+test,unequal,2000,2,robust_consensus,7,105,0.0,0.0,0.0
+validation,equal,2000,2,consensus,1,15,0.0,,
+validation,equal,2000,2,pool,1,15,0.0,,
+validation,equal,2000,2,robust_consensus,1,15,0.0,,
+validation,unequal,2000,2,consensus,1,15,0.0,,
+validation,unequal,2000,2,pool,1,15,-0.00017899218462666538,,
+validation,unequal,2000,2,robust_consensus,1,15,0.0,,

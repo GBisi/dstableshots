@@ -1,0 +1,28 @@
+{
+  "run_id": "rq1-parallel-compare-v1-8w",
+  "utc_started": "2026-10-26T14:42:11.247156+00:00",
+  "dataset_archive_commit": "90920baa018f408725bc58b1570199b163b90a06",
+  "source": "qsimbenchplusplus_mqt_4_14_cpu",
+  "source_path": "/raid/g.bisicchia/qsimbenchplusplus-data/mqt_4_14_cpu",
+  "budgets": [
+    2000,
+    10000
+  ],
+  "repeats": 1,
+  "epsilons": [
+    0.005
+  ],
+  "subsets_per_size": 2,
+  "workers": 8,
+  "monitor_interval_seconds": 2,
+  "seed": 20261026,
+  "split_seed": 20261026,
+  "protocol": "protocols/RQ1_v1.md",
+  "partial": true,
+  "circuit_check": true,
+  "disclaimer": "Synthetic iid stream replay conditioned on recorded noisy counts; no real shot order",
+  "utc_finished": "2026-10-26T14:42:38.907971+00:00",
+  "groups_evaluated": 12,
+  "observations": 7680,
+  "selected_subsets_per_seed": 6
+}

@@ -1,0 +1,9 @@
+[
+  {
+    "algorithm": "ae",
+    "qubits": 4,
+    "pooled_reference_available": true,
+    "ideal_total_shots": 500000,
+    "pooled_reference_tvd_to_exact": 0.001272544061239149
+  }
+]
