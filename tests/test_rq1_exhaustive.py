@@ -37,6 +37,7 @@ def test_exhaustive_fixture_and_parallel_equality():
             manifest=json.loads((published/"manifest.json").read_text())
             assert manifest["subset_mode"]=="exhaustive"
             assert manifest["distinct_subsets"]==11  # C(4,2)+C(4,3)+C(4,4)
+            assert manifest["selected_subsets_per_seed"]==11
             assert manifest["nested_add_one_qpu_edges"]==16
             assert manifest["matched_trial_units"]==2
             with gzip.open(local/"observations.csv.gz","rt",newline="") as f:
@@ -55,6 +56,9 @@ def test_exhaustive_fixture_and_parallel_equality():
                 marginal=list(csv.DictReader(f))
             assert len(marginal)>0
             assert {int(r["source_size"]) for r in marginal}=={2,3}
+            assert (published/"by_algorithm_size.csv").exists()
+            assert (published/"single_summary.csv").exists()
+            assert (published/"single_by_backend.csv").exists()
             assert (published/"resource_summary.json").exists()
             results.append(obs)
         assert results[0]==results[1]

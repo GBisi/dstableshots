@@ -24,6 +24,17 @@ RQ1 compares **F (fixed shots)**, **L (independent local stopping)**, **G (globa
 
 The primary data source is [QSimBench++](https://github.com/GBisi/qsimbenchplusplus), the immutable \`mqt_4_14_cpu\` archive pinned to commit \`90920baa018f408725bc58b1570199b163b90a06\`. Its aggregate counts have no real shot order; RQ1 is synthetic conditional replay.
 
+## RQ1-E: exploratory exhaustive backend-subset sensitivity
+
+A post-hoc extension of RQ1 enumerates **all 247 combinations of 2–8 noisy backends**, plus eight individual QPU controls, at common total-shot ceilings. It studies subset-size effects, the identity of selected QPUs, and all **960 matched nested S-to-S+QPU** comparisons, while preserving the original stopping and merging policies. Signed fidelity degradation is measured **relative to matched fixed-shot ideal TVD**, with 1%/5% tolerance rates. Ideal distributions are not used by deployable policies.
+
+- [Exhaustive protocol](protocols/RQ1_exhaustive_subsets_v1.md)
+- [DGX execution and CPU/RAM runbook](docs/RQ1_EXHAUSTIVE_EXECUTION.md)
+- [Streaming size/membership analysis](src/dstableshots/rq1_exhaustive_report.py)
+- [Exhaustive subset fixture tests](tests/test_rq1_exhaustive.py)
+
+**Status:** Implemented in GitHub, real-data DGX smoke and full results **not yet executed**. Full evaluation requires 15,776,640 policy rows, four initial workers and disk-space checks. The completed RQ1 results remain immutable and must not be misrepresented as exhaustive.
+
 ## Next: RQ2
 
 Local-convergence-informed **shot reallocation** remains a separate future study under the [original research agenda](RESEARCH_PROTOCOL.md). RQ1 intentionally skips unused local shot reservations rather than reallocating them.
