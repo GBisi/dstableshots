@@ -57,6 +57,7 @@ def test_exhaustive_fixture_and_parallel_equality():
             assert len(marginal)>0
             assert {int(r["source_size"]) for r in marginal}=={2,3}
             assert (published/"by_algorithm_size.csv").exists()
+            assert (published/"composition_dispersion.csv").exists()
             assert (published/"single_summary.csv").exists()
             assert (published/"single_by_backend.csv").exists()
             assert (published/"resource_summary.json").exists()

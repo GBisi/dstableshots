@@ -46,7 +46,7 @@ For each matched trial and subset, calculate \`d_F=TVD(P_F(B),P_exact_ideal)\` a
 - **Relative degradation tolerance:** \`delta_a<=0.01*d_F\` and \`delta_a<=0.05*d_F\`; report proportions across all trials **and only among those that actually saved shots**.
 - **Shot usage:** mean actual shots, mean shot-saving %, and probability of stopping before B.
 - **Subset-size sensitivity:** aggregate over **all** \`C(8,m)\` possible subsets of each m; compare to F with exactly B total shots.
-- **Exact-subset sensitivity:** per named subset, algorithm family, budget, epsilon and merger; never choose an apparent oracle winner as a deployable policy.
+- **Exact-subset sensitivity:** per named subset, algorithm family, budget, epsilon and merger; quantify within-workload standard deviation/range across all same-size combinations in each matched replay. Never choose an apparent oracle winner as a deployable policy.
 - **Nested comparisons:** for matched S→S+q, report \`TVD(P_method,S+q,P*) - TVD(P_method,S,P*)\`, actual-shot difference and fraction of comparisons with lower ideal-reference TVD. Negative differences indicate improvement under the fixed-total-shot condition. Include F, L, G and H.
 - **Uncertainty:** cluster bootstrap by algorithm–qubit-size group, never pretend overlapping subsets/seeded replays are independent workloads. Report 95% intervals at size and nested-edge levels.
 
