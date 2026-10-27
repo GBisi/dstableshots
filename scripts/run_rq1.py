@@ -156,22 +156,9 @@ def run_group(index, group, args, directory):
 
 
 def publish(directory):
-    def git(*args):
-        return subprocess.run(["git",*args],cwd=ROOT,check=True,
-                              capture_output=True,text=True).stdout.strip()
-    branch=git("branch","--show-current")
-    if not branch:
-        raise RuntimeError("No active git branch")
-    if git("status","--porcelain","--untracked-files=no"):
-        raise RuntimeError("Tracked worktree is dirty; won't publish")
-    rel=directory.relative_to(ROOT).as_posix()
-    git("add","--",rel)
-    git("commit","-m",f"results(rq1): publish {directory.name}")
-    try:
-        git("push","origin",f"HEAD:refs/heads/{branch}")
-    except subprocess.CalledProcessError as exc:
-        raise RuntimeError("Results were committed locally but push failed: " + exc.stderr) from exc
-    print("Published:",rel,flush=True)
+    from dstableshots.rq1_publish import publish_results
+    commit_sha=publish_results(ROOT,directory)
+    print(f"Published: {directory.relative_to(ROOT)} at {commit_sha}",flush=True)
 
 
 def main(args):
