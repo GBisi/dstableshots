@@ -78,6 +78,35 @@ class Running:
 
 
 @dataclass(slots=True)
+class Dispersion:
+    """Within one matched replay: spread over ALL subsets of identical size."""
+    n: int = 0
+    sum_std_fixed_tvd: float = 0.0
+    sum_std_policy_tvd: float = 0.0
+    sum_range_policy_tvd: float = 0.0
+    sum_std_delta_tvd: float = 0.0
+    sum_std_executed_shots: float = 0.0
+
+    def add(self, values):
+        # values: policy ideal TVD, signed policy-to-fixed TVD, actual shots, fixed TVD
+        vals=np.asarray(values,dtype=float)
+        self.n+=1
+        self.sum_std_fixed_tvd+=float(vals[:,3].std())
+        self.sum_std_policy_tvd+=float(vals[:,0].std())
+        self.sum_range_policy_tvd+=float(np.ptp(vals[:,0]))
+        self.sum_std_delta_tvd+=float(vals[:,1].std())
+        self.sum_std_executed_shots+=float(vals[:,2].std())
+
+    def result(self):
+        return {"n_replay_units":self.n,
+                "mean_within_size_std_fixed_ideal_tvd":self.sum_std_fixed_tvd/self.n,
+                "mean_within_size_std_policy_ideal_tvd":self.sum_std_policy_tvd/self.n,
+                "mean_within_size_range_policy_ideal_tvd":self.sum_range_policy_tvd/self.n,
+                "mean_within_size_std_signed_delta_tvd":self.sum_std_delta_tvd/self.n,
+                "mean_within_size_std_executed_shots":self.sum_std_executed_shots/self.n}
+
+
+@dataclass(slots=True)
 class Edge:
     n: int = 0
     ideal_delta_sum: float = 0.0
@@ -153,6 +182,7 @@ def compute(raw, *, max_subset_size=8, epsilons=(.005,.01)):
     delta_samples=defaultdict(lambda:array("f"))
     edge_stats=defaultdict(Edge)
     edge_cluster=defaultdict(Edge)
+    dispersion_stats=defaultdict(Dispersion)
     count_trials=0
     for trial, records in read_trials(raw,max_subset_size,epsilons):
         split,algorithm,qubits,seed,budget,repeat=trial
@@ -173,6 +203,7 @@ def compute(raw, *, max_subset_size=8, epsilons=(.005,.01)):
         elif observed!=backends:
             raise ValueError("Backend set changed between workload trials")
         audit_group(records,all_subsets,epsilons,merged)
+        across_combinations=defaultdict(list)
         for (subset,eps,merger),by_method in records.items():
             size=len(subset)
             fixed=by_method["F"][1]
@@ -187,8 +218,13 @@ def compute(raw, *, max_subset_size=8, epsilons=(.005,.01)):
                 workload_stats[(split,algorithm,qubits,merger,budget,eps,size,method)].add(
                     shots,budget,error,fixed)
                 cluster_stats[(common,algorithm,qubits)].add(shots,budget,error,fixed)
+                across_combinations[(size,eps,merger,method)].append(
+                    (error,error-fixed,shots,fixed))
                 if method!="F":
                     delta_samples[common].append(error-fixed)
+        for (size,eps,merger,method),observations in across_combinations.items():
+            dispersion_stats[(split,algorithm,qubits,merger,budget,eps,size,method)].add(
+                observations)
         # One matched S -> S + QPU edge per replay and architecture.
         for subset,extended,added in edges:
             for eps in epsilons:
@@ -207,7 +243,8 @@ def compute(raw, *, max_subset_size=8, epsilons=(.005,.01)):
     return dict(sizes=size_stats,subsets=subset_stats,families=family_stats,
                 workloads=workload_stats,
                 clusters=cluster_stats,deltas=delta_samples,edges=edge_stats,
-                edge_clusters=edge_cluster,units=count_trials,
+                edge_clusters=edge_cluster,dispersion=dispersion_stats,
+                units=count_trials,
                 subsets_evaluated=len(all_subsets),nested_edges=len(edges),backends=backends)
 
 
@@ -321,6 +358,13 @@ def analyze_exhaustive(local:Path, out:Path):
     _csv(out/"by_algorithm_size.csv",[*BY_WORKLOAD_KEYS,*STAT_COLS],
          [dict(zip(BY_WORKLOAD_KEYS,key))|r.result(key[4])
           for key,r in sorted(computed["workloads"].items())])
+    dispersion_keys=("split","algorithm","qubits","merger","budget","epsilon","subset_size","method")
+    dispersion_fields=("n_replay_units","mean_within_size_std_fixed_ideal_tvd",
+       "mean_within_size_std_policy_ideal_tvd","mean_within_size_range_policy_ideal_tvd",
+       "mean_within_size_std_signed_delta_tvd","mean_within_size_std_executed_shots")
+    _csv(out/"composition_dispersion.csv",[*dispersion_keys,*dispersion_fields],
+         [dict(zip(dispersion_keys,key))|stats.result()
+          for key,stats in sorted(computed["dispersion"].items())])
     edge_ci=_cluster_intervals_for_edges(computed["edge_clusters"])
     _csv(out/"marginal_add_one_qpu.csv",[*EDGE_KEYS,
          "n","mean_ideal_tvd_change_on_add","mean_executed_shots_change_on_add",
@@ -373,6 +417,7 @@ def analyze_exhaustive(local:Path, out:Path):
         "- by_exact_subset.csv: backend combination and algorithm-family breakdown.",
         "- by_algorithm.csv: family-specific m-way sensitivity.",
         "- by_algorithm_size.csv: algorithm/qubit-size-specific m-way sensitivity.",
+        "- composition_dispersion.csv: for each workload and subset size, the mean spread across all member combinations in matched replays.",
         "- marginal_add_one_qpu.csv: all paired nested S -> S+q edges; negative ideal-TVD change indicates a fidelity improvement.",
         "- resource_summary.json and resource_timeseries.csv: job and host CPU/RAM instrumentation.",
         "","## Scientific safeguards","",
