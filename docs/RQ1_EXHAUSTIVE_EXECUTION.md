@@ -1,0 +1,99 @@
+# Run RQ1-E exhaustive QPU-subset sensitivity (2–8 QPUs)
+
+See [RQ1-E v1 protocol](../protocols/RQ1_exhaustive_subsets_v1.md). Exploratory post-hoc extension of RQ1; no changes to original RQ1 outputs, stopping decisions or CPU/RAM metric definitions.
+
+## Setup and preflight on DGX
+
+~~~bash
+cd /raid/g.bisicchia/dstableshots
+git pull --ff-only
+source .venv/bin/activate
+python -m pip install -e ".[dev]"
+python -m pytest -q
+df -h / /raid
+du -sh outputs/rq1 results/rq1
+pgrep -af 'scripts/run_rq1.py'
+~~~
+
+Check filesystem free space. The last recorded login showed **94.6% full \`/\`**; exhaustive raw replay produces many millions of rows and should not be launched if shared storage is under pressure.
+
+## Validate fixture (not scientific)
+
+~~~bash
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+python scripts/run_rq1.py \
+  --fixture tests/fixture_rq1.json \
+  --subset-mode exhaustive --max-subset-size 8 \
+  --run-id rq1e-fixture-smoke-v1 \
+  --budgets 2000 --repeats 1 --epsilons 0.005 \
+  --workers 2
+~~~
+
+The fixture has only four fake backend labels. It therefore has **11 multi-backend subsets** (6 pairs, 4 triples and 1 quadruple), not 247. This must be reflected in the fixture report; no fixture may be published as a scientific run.
+
+## Actual QSimBench++ source smoke
+
+~~~bash
+nice -n 10 python -u scripts/run_rq1.py \
+  --dataset /raid/g.bisicchia/qsimbenchplusplus-data/mqt_4_14_cpu \
+  --subset-mode exhaustive --max-subset-size 8 \
+  --run-id rq1e-source-smoke-v1 \
+  --workers 4 --max-groups 2 \
+  --budgets 2000,10000 --repeats 1 --epsilons 0.005
+~~~
+
+Expected for two source algorithm–size groups: **39,840 policy rows**. Verify \`results/rq1_exhaustive/rq1e-source-smoke-v1/REPORT.md\` covers 247 combinations per workload and 960 nested add-one-QPU links. These are smoke-only results and are never pushed automatically.
+
+## Full exhaustive RQ1-E (only after validating smoke and available storage)
+
+Use a fresh \`tmux\` session and an unused immutable run ID. This is a **large campaign**; do not start in an ordinary SSH process or run it alongside another full experiment. Avoid starting if the root filesystem or shared \`/raid\` partition is close to full.
+
+~~~bash
+tmux new -s rq1e-full
+~~~
+
+Inside:
+
+~~~bash
+cd /raid/g.bisicchia/dstableshots
+source .venv/bin/activate
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+mkdir -p runlogs
+set -o pipefail
+nice -n 10 python -u scripts/run_rq1.py \
+  --dataset /raid/g.bisicchia/qsimbenchplusplus-data/mqt_4_14_cpu \
+  --subset-mode exhaustive --max-subset-size 8 \
+  --run-id rq1e-v1-all-subsets-4w \
+  --workers 4 --monitor-interval 2 \
+  --budgets 2000,10000,40000 \
+  --repeats 3 --epsilons 0.005,0.01 \
+  --publish \
+  2>&1 | tee runlogs/rq1e-v1-all-subsets-4w.log
+~~~
+
+Progress monitor from another SSH terminal:
+
+~~~bash
+tail -n 15 runlogs/rq1e-v1-all-subsets-4w.log
+df -h / /raid
+pgrep -af 'scripts/run_rq1.py'
+~~~
+
+Detach \`Ctrl+B\`, \`D\` without stopping. Do not launch duplicate immutable IDs. If the final \`git push\` is rejected because main advanced during the long execution, the script has already committed local compact results; \`git fetch origin && git rebase origin/main && git push origin HEAD:main\` after checking the worktree. Never force-push.
+
+## Results
+
+- **Raw (ignored):** \`outputs/rq1_exhaustive/<run-id>/observations.csv.gz\`.
+- **Compact published:** \`results/rq1_exhaustive/<run-id>/\`.
+
+Report files:
+
+- \`REPORT.md\`: subset-count curve; fixed-budget ideal TVD; stopping savings and relative-degradation tolerances.
+- \`by_subset_size.csv\`: all 2..8-QPU sizes, F/L/G/H, primary/sensitivity thresholds, merger, bootstrap intervals.
+- \`by_exact_subset.csv\`: named backend combinations, algorithm-family strata and stopping outcomes.
+- \`by_algorithm.csv\`: algorithm-family sensitivity by subset size.
+- \`marginal_add_one_qpu.csv\`: matched \`S -> S+q\` effects on ideal TVD and executed shots, including confidence intervals.
+- \`resource_summary.json\`, \`resource_timeseries.csv\`: CPU and RAM telemetry.
+- \`manifest.json\`, \`reference_diagnostics.json\`: source provenance and exact ideal reference checks.
+
+Report comparative ideal-TV D changes, not the obsolete absolute ideal-TV D <=0.05 success target. At B=2000 and subset size >=5, early stopping is structurally impossible because each QPU has fewer than the six 50-shot post-pilot-eligible checkpoints required for the detector.
