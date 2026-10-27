@@ -44,6 +44,8 @@ def args_parser():
     ap.add_argument("--workers",type=int,default=4)
     ap.add_argument("--monitor-interval",type=float,default=2)
     ap.add_argument("--max-groups",type=int,help="smoke only")
+    ap.add_argument("--group-keys",default=None,
+                    help="Comma-delimited algorithm/qubits, e.g. ae/4,qft/14; smoke/benchmark only")
     ap.add_argument("--skip-circuit-check",action="store_true",help="smoke only")
     ap.add_argument("--random-seed",type=int,default=20261026)
     ap.add_argument("--split-seed",type=int,default=20261026)
@@ -59,7 +61,15 @@ def args_parser():
         ap.error("Exhaustive maximum subset size must be 2..8")
     if not args.run_id.replace("-","").replace("_","").isalnum():
         ap.error("Invalid run ID")
-    if args.publish and (args.fixture or args.max_groups or args.skip_circuit_check):
+    if args.group_keys:
+        items=[item.strip() for item in args.group_keys.split(",") if item.strip()]
+        if not items or any("/" not in item for item in items) or len(items)!=len(set(items)):
+            ap.error("Invalid or duplicated --group-keys")
+        try:
+            args.group_keys=frozenset((alg,int(n)) for alg,n in (item.rsplit("/",1) for item in items))
+        except ValueError:
+            ap.error("--group-keys must be algorithm/number pairs")
+    if args.publish and (args.fixture or args.max_groups or args.group_keys or args.skip_circuit_check):
         ap.error("Cannot publish a fixture, truncated experiment or unverified circuits")
     if args.publish and (args.budgets!=[2000,10000,40000] or args.epsilons!=[0.005,0.01]
                          or args.repeats!=3 or args.subsets_per_size!=4
@@ -185,10 +195,14 @@ def main(args):
         "workers":args.workers,
         "monitor_interval_seconds":args.monitor_interval,"seed":args.random_seed,
         "split_seed":args.split_seed,"protocol":"protocols/RQ1_v1.md",
-        "partial":bool(args.fixture or args.max_groups),"circuit_check":not args.skip_circuit_check,
+        "partial":bool(args.fixture or args.max_groups or args.group_keys),
+        "group_keys":sorted(f"{a}/{n}" for a,n in args.group_keys) if args.group_keys else None,
+        "circuit_check":not args.skip_circuit_check,
         "disclaimer":"Synthetic iid stream replay conditioned on recorded noisy counts; no real shot order"}
     (local/"manifest.json").write_text(json.dumps(cfg,indent=2))
     group_iter=fixture_groups(args.fixture) if args.fixture else qsimbench_groups(args.dataset,args.max_groups)
+    if args.group_keys:
+        group_iter=(g for g in group_iter if (g["algorithm"],int(g["size"])) in args.group_keys)
     monitor=ResourceMonitor(interval=args.monitor_interval).start()
     cpu_started=time.process_time();done=[]
     def collect(item):
