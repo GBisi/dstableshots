@@ -211,6 +211,49 @@ def compute(raw, *, max_subset_size=8, epsilons=(.005,.01)):
                 subsets_evaluated=len(all_subsets),nested_edges=len(edges),backends=backends)
 
 
+SINGLE_KEYS = ("split","backend","algorithm","budget","epsilon","method")
+SINGLE_OVERALL_KEYS = ("split","budget","epsilon","method")
+
+def analyze_single(raw, out):
+    """Single-QPU F/StableShots controls use exactly the same noisy streams."""
+    previous=None
+    grouped={}
+    single_by_backend=defaultdict(Running)
+    single_all=defaultdict(Running)
+    rows_count=0
+    def finish(key,values):
+        nonlocal rows_count
+        if key is None:return
+        if set(values)!={"F-single","SS-single"}:
+            raise ValueError("Missing paired single-QPU control")
+        split,algorithm,qubits,backend,budget,repeat,epsilon,seed=key
+        fixed=values["F-single"][1]
+        for method,(shots,error) in values.items():
+            single_by_backend[(split,backend,algorithm,budget,epsilon,method)].add(
+                shots,budget,error,fixed)
+            single_all[(split,budget,epsilon,method)].add(shots,budget,error,fixed)
+        rows_count+=2
+    with gzip.open(raw,"rt",newline="",encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            if r["merger"]!="single":continue
+            key=(r["split"],r["algorithm"],int(r["qubits"]),r["subset"],
+                 int(r["budget"]),int(r["repeat"]),float(r["epsilon"]),int(r["dataset_seed"]))
+            if previous!=key:
+                finish(previous,grouped)
+                previous=key;grouped={}
+            if r["method"] in grouped:
+                raise ValueError("Duplicate single policy")
+            grouped[r["method"]]=(int(r["shots"]),float(r["ideal_tvd"]))
+        finish(previous,grouped)
+    _csv(out/"single_by_backend.csv",[*SINGLE_KEYS,*STAT_COLS],
+         [dict(zip(SINGLE_KEYS,key))|value.result(key[3])
+          for key,value in sorted(single_by_backend.items())])
+    _csv(out/"single_summary.csv",[*SINGLE_OVERALL_KEYS,*STAT_COLS],
+         [dict(zip(SINGLE_OVERALL_KEYS,key))|value.result(key[1])
+          for key,value in sorted(single_all.items())])
+    return rows_count
+
+
 def _csv(path,headers,data):
     with path.open("w",newline="",encoding="utf-8") as f:
         w=csv.DictWriter(f,fieldnames=headers)
@@ -264,6 +307,11 @@ def analyze_exhaustive(local:Path, out:Path):
              "n_clusters","delta_ci_low","delta_ci_high","within5_ci_low","within5_ci_high",
              "shots_ci_low","shots_ci_high"]
     _csv(out/"by_subset_size.csv",columns,size_rows)
+    single_rows=analyze_single(local/"observations.csv.gz",out)
+    if config["partial"] is False:
+        expected_single=88*5*len(config["budgets"])*config["repeats"]*len(config["epsilons"])*8*2
+        if single_rows!=expected_single:
+            raise ValueError(f"Incomplete single QPU controls: {single_rows} vs {expected_single}")
     _csv(out/"by_exact_subset.csv",[*BY_SUBSET_KEYS,*STAT_COLS],
          [dict(zip(BY_SUBSET_KEYS,key))|r.result(key[3])
           for key,r in sorted(computed["subsets"].items())])
@@ -321,6 +369,7 @@ def analyze_exhaustive(local:Path, out:Path):
                          f"{valid(h['within_relative_5pct_early'])} |")
     lines += ["","## Data files","",
         "- by_subset_size.csv: m=2..8, per-policy cost, ideal degradation, tolerance compliance and clustered uncertainty.",
+        "- single_summary.csv and single_by_backend.csv: m=1 fixed and StableShots controls (separate stopping rule).",
         "- by_exact_subset.csv: backend combination and algorithm-family breakdown.",
         "- by_algorithm.csv: family-specific m-way sensitivity.",
         "- by_algorithm_size.csv: algorithm/qubit-size-specific m-way sensitivity.",
