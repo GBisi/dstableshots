@@ -71,12 +71,16 @@ def args_parser():
             ap.error("--group-keys must be algorithm/number pairs")
     if args.publish and (args.fixture or args.max_groups or args.group_keys or args.skip_circuit_check):
         ap.error("Cannot publish a fixture, truncated experiment or unverified circuits")
-    if args.publish and (args.budgets!=[2000,10000,40000] or args.epsilons!=[0.005,0.01]
-                         or args.repeats!=3 or args.subsets_per_size!=4
-                         or args.random_seed!=20261026 or args.split_seed!=20261026):
-        ap.error("Publishing requires frozen RQ1 v1 parameters")
-    if args.publish and args.subset_mode=="exhaustive" and args.max_subset_size!=8:
-        ap.error("Publishing exhaustive RQ1 requires all 2..8-QPU subsets")
+    if args.publish:
+        frozen_common=(args.epsilons==[0.005,0.01] and args.repeats==3
+                       and args.random_seed==20261026 and args.split_seed==20261026)
+        if not frozen_common:
+            ap.error("Publishing requires frozen epsilon, repeats and replay seeds")
+        if args.subset_mode=="sampled":
+            if args.budgets!=[2000,10000,40000] or args.subsets_per_size!=4:
+                ap.error("Publishing sampled RQ1 requires original v1 budgets and subsets")
+        elif args.budgets!=[10000,20000,40000,60000,80000,100000] or args.max_subset_size!=8:
+            ap.error("Publishing exhaustive RQ1-E requires all six ceilings (10k to 100k) and subsets of sizes 2..8")
     return args
 
 
@@ -200,7 +204,7 @@ def main(args):
         "workers":args.workers,
         "monitor_interval_seconds":args.monitor_interval,"seed":args.random_seed,
         "split_seed":args.split_seed,
-        "protocol":("protocols/RQ1_exhaustive_subsets_v1.md"
+        "protocol":("protocols/RQ1_exhaustive_subsets_v1_1.md"
                     if args.subset_mode=="exhaustive" else "protocols/RQ1_v1.md"),
         "partial":bool(args.fixture or args.max_groups or args.group_keys),
         "group_keys":sorted(f"{a}/{n}" for a,n in args.group_keys) if args.group_keys else None,
