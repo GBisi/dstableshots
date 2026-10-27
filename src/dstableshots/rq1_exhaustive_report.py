@@ -22,6 +22,7 @@ from .rq0_data import NOISY_BACKENDS
 KEYS = ("split", "merger", "budget", "epsilon", "subset_size", "method")
 BY_SUBSET_KEYS = ("split", "algorithm", "merger", "budget", "epsilon", "subset", "subset_size", "method")
 BY_FAMILY_KEYS = ("split", "algorithm", "merger", "budget", "epsilon", "subset_size", "method")
+BY_WORKLOAD_KEYS = ("split", "algorithm", "qubits", "merger", "budget", "epsilon", "subset_size", "method")
 EDGE_KEYS = ("split", "merger", "budget", "epsilon", "source_size", "added_qpu", "method")
 STAT_COLS = (
     "n", "mean_shots", "savings_pct", "mean_ideal_tvd", "mean_fixed_ideal_tvd",
@@ -147,6 +148,7 @@ def compute(raw, *, max_subset_size=8, epsilons=(.005,.01)):
     size_stats=defaultdict(Running)
     subset_stats=defaultdict(Running)
     family_stats=defaultdict(Running)
+    workload_stats=defaultdict(Running)
     cluster_stats=defaultdict(Running)
     delta_samples=defaultdict(lambda:array("f"))
     edge_stats=defaultdict(Edge)
@@ -182,6 +184,8 @@ def compute(raw, *, max_subset_size=8, epsilons=(.005,.01)):
                     shots,budget,error,fixed)
                 family_stats[(split,algorithm,merger,budget,eps,size,method)].add(
                     shots,budget,error,fixed)
+                workload_stats[(split,algorithm,qubits,merger,budget,eps,size,method)].add(
+                    shots,budget,error,fixed)
                 cluster_stats[(common,algorithm,qubits)].add(shots,budget,error,fixed)
                 if method!="F":
                     delta_samples[common].append(error-fixed)
@@ -201,6 +205,7 @@ def compute(raw, *, max_subset_size=8, epsilons=(.005,.01)):
         if count_trials%100==0:
             print(f"Analyzed {count_trials} circuit/seed/budget/replay units",flush=True)
     return dict(sizes=size_stats,subsets=subset_stats,families=family_stats,
+                workloads=workload_stats,
                 clusters=cluster_stats,deltas=delta_samples,edges=edge_stats,
                 edge_clusters=edge_cluster,units=count_trials,
                 subsets_evaluated=len(all_subsets),nested_edges=len(edges),backends=backends)
@@ -265,6 +270,9 @@ def analyze_exhaustive(local:Path, out:Path):
     _csv(out/"by_algorithm.csv",[*BY_FAMILY_KEYS,*STAT_COLS],
          [dict(zip(BY_FAMILY_KEYS,key))|r.result(key[3])
           for key,r in sorted(computed["families"].items())])
+    _csv(out/"by_algorithm_size.csv",[*BY_WORKLOAD_KEYS,*STAT_COLS],
+         [dict(zip(BY_WORKLOAD_KEYS,key))|r.result(key[4])
+          for key,r in sorted(computed["workloads"].items())])
     edge_ci=_cluster_intervals_for_edges(computed["edge_clusters"])
     _csv(out/"marginal_add_one_qpu.csv",[*EDGE_KEYS,
          "n","mean_ideal_tvd_change_on_add","mean_executed_shots_change_on_add",
@@ -315,6 +323,7 @@ def analyze_exhaustive(local:Path, out:Path):
         "- by_subset_size.csv: m=2..8, per-policy cost, ideal degradation, tolerance compliance and clustered uncertainty.",
         "- by_exact_subset.csv: backend combination and algorithm-family breakdown.",
         "- by_algorithm.csv: family-specific m-way sensitivity.",
+        "- by_algorithm_size.csv: algorithm/qubit-size-specific m-way sensitivity.",
         "- marginal_add_one_qpu.csv: all paired nested S -> S+q edges; negative ideal-TVD change indicates a fidelity improvement.",
         "- resource_summary.json and resource_timeseries.csv: job and host CPU/RAM instrumentation.",
         "","## Scientific safeguards","",

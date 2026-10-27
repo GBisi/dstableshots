@@ -149,7 +149,8 @@ def run_group(index, group, args, directory):
                                     count_rows+=1
     usage=resource.getrusage(resource.RUSAGE_SELF)
     return {"index":index,"shard":str(shard),"algorithm":alg,"qubits":qubits,
-            "rows":count_rows,"subsets":count_subsets,"reference":diag,
+            "rows":count_rows,"subsets":count_subsets,
+            "seeds":len(counts_by_seed),"reference":diag,
             "cpu_seconds":time.process_time()-start,
             "peak_rss_mib":usage.ru_maxrss/1024.0}
 
@@ -253,7 +254,7 @@ def main(args):
     cfg.update({"utc_finished":datetime.now(timezone.utc).isoformat(),
                 "groups_evaluated":len(by_index),"observations":nrows,
                 "selected_subsets_per_seed":(
-                    sum(1 for _ in subsets(NOISY_BACKENDS,2,args.max_subset_size))
+                    by_index[0]["subsets"]//by_index[0]["seeds"]
                     if args.subset_mode=="exhaustive" else args.subsets_per_size*3)})
     (local/"manifest.json").write_text(json.dumps(cfg,indent=2))
     if args.subset_mode=="exhaustive":
