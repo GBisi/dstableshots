@@ -406,7 +406,7 @@ def analyze_exhaustive(local:Path, out:Path):
                 x["epsilon"]==.005 and x["subset_size"]==size and x["method"]=="H"),None)
         if h is not None and f is not None:
             valid=lambda v:"N/A" if v=="" else f"{v:.1%}"
-            lines.append(f"| {size} | {len(list(combinations(range(len(computed["backends"])),size)))} | "
+            lines.append(f"| {size} | {len(list(combinations(range(len(computed['backends'])),size)))} | "
                          f"{f['mean_ideal_tvd']:.5f} | {h['mean_shots']:.0f} | "
                          f"{h['savings_pct']:.1f}% | {h['mean_signed_delta_tvd']:+.6f} | "
                          f"{valid(h['within_relative_1pct_early'])} | "
