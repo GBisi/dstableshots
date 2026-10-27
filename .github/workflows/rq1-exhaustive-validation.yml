@@ -1,0 +1,46 @@
+name: RQ1 exhaustive Python 3.10 validation
+
+on:
+  push:
+    paths:
+      - "scripts/run_rq1.py"
+      - "scripts/benchmark_rq1_exhaustive_workers.py"
+      - "scripts/recover_rq1_exhaustive_report.py"
+      - "src/dstableshots/rq1_exhaustive_report.py"
+      - "src/dstableshots/rq1_core.py"
+      - "tests/test_rq1_exhaustive.py"
+      - ".github/workflows/rq1-exhaustive-validation.yml"
+  pull_request:
+    paths:
+      - "scripts/run_rq1.py"
+      - "scripts/benchmark_rq1_exhaustive_workers.py"
+      - "scripts/recover_rq1_exhaustive_report.py"
+      - "src/dstableshots/rq1_exhaustive_report.py"
+      - "src/dstableshots/rq1_core.py"
+      - "tests/test_rq1_exhaustive.py"
+      - ".github/workflows/rq1-exhaustive-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compile-and-fixture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Compile all Python modules before replay
+        run: python -m compileall -q src scripts tests
+      - name: Install project and test dependencies
+        run: python -m pip install -e ".[dev]"
+      - name: Test exhaustive subset fixture and safe Git publisher
+        env:
+          OMP_NUM_THREADS: "1"
+          OPENBLAS_NUM_THREADS: "1"
+          MKL_NUM_THREADS: "1"
+          NUMEXPR_NUM_THREADS: "1"
+        run: python -m pytest -q tests/test_rq1_exhaustive.py tests/test_rq1_publish.py tests/test_git_publication_contract.py
