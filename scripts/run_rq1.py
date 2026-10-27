@@ -37,6 +37,10 @@ def args_parser():
     ap.add_argument("--repeats",type=int,default=3)
     ap.add_argument("--epsilons",default="0.005,0.01")
     ap.add_argument("--subsets-per-size",type=int,default=4)
+    ap.add_argument("--subset-mode",choices=("sampled","exhaustive"),default="sampled",
+                    help="Exhaustive is a separate exploratory RQ1 subset-sensitivity campaign")
+    ap.add_argument("--max-subset-size",type=int,default=8,
+                    help="Exhaustive maximum number of QPUs, 2..8; full publication requires 8")
     ap.add_argument("--workers",type=int,default=4)
     ap.add_argument("--monitor-interval",type=float,default=2)
     ap.add_argument("--max-groups",type=int,help="smoke only")
@@ -51,6 +55,8 @@ def args_parser():
         ap.error("Invalid worker/repeat/subset count")
     if args.monitor_interval<=0 or any(v<=0 for v in args.epsilons) or any(b<800 for b in args.budgets):
         ap.error("Invalid monitor/epsilon/budget parameter")
+    if args.subset_mode=="exhaustive" and not 2<=args.max_subset_size<=8:
+        ap.error("Exhaustive maximum subset size must be 2..8")
     if not args.run_id.replace("-","").replace("_","").isalnum():
         ap.error("Invalid run ID")
     if args.publish and (args.fixture or args.max_groups or args.skip_circuit_check):
@@ -59,6 +65,8 @@ def args_parser():
                          or args.repeats!=3 or args.subsets_per_size!=4
                          or args.random_seed!=20261026 or args.split_seed!=20261026):
         ap.error("Publishing requires frozen RQ1 v1 parameters")
+    if args.publish and args.subset_mode=="exhaustive" and args.max_subset_size!=8:
+        ap.error("Publishing exhaustive RQ1 requires all 2..8-QPU subsets")
     return args
 
 
@@ -111,7 +119,9 @@ def run_group(index, group, args, directory):
             if not args.fixture and set(noisy)!=set(NOISY_BACKENDS):
                 raise ValueError("Missing noisy backends")
             ideal=exact_by_seed[seed]; names=tuple(sorted(noisy))
-            selected=selected_subsets(names,alg,qubits,args.subsets_per_size)
+            selected=(list(subsets(names,2,args.max_subset_size))
+                      if getattr(args,"subset_mode","sampled")=="exhaustive"
+                      else selected_subsets(names,alg,qubits,args.subsets_per_size))
             count_subsets+=len(selected)
             split="validation" if stable_seed(args.split_seed,alg,qubits)%5==0 else "test"
             for budget in args.budgets:
@@ -164,8 +174,15 @@ def publish(directory):
 
 
 def main(args):
-    local=ROOT/"outputs"/"rq1"/args.run_id
-    published=ROOT/"results"/"rq1"/args.run_id
+    namespace="rq1_exhaustive" if args.subset_mode=="exhaustive" else "rq1"
+    local=ROOT/"outputs"/namespace/args.run_id
+    published=ROOT/"results"/namespace/args.run_id
+    if args.subset_mode=="exhaustive" and args.publish:
+        free_gib=shutil.disk_usage(ROOT).free/(1024**3)
+        if free_gib<25:
+            raise RuntimeError(f"Refusing exhaustive run with only {free_gib:.1f} GiB free; need >=25 GiB")
+    print(f"RQ1 subset mode: {args.subset_mode}; workers: {args.workers}; "
+          f"max subset size: {args.max_subset_size}",flush=True)
     if local.exists() or published.exists():
         raise FileExistsError("Run ID already exists; choose a fresh name")
     local.mkdir(parents=True)
@@ -175,7 +192,9 @@ def main(args):
         "source":"fixture" if args.fixture else "qsimbenchplusplus_mqt_4_14_cpu",
         "source_path":str((args.fixture or args.dataset).resolve()),
         "budgets":args.budgets,"repeats":args.repeats,"epsilons":args.epsilons,
-        "subsets_per_size":args.subsets_per_size,"workers":args.workers,
+        "subsets_per_size":args.subsets_per_size,"subset_mode":args.subset_mode,
+        "max_subset_size":args.max_subset_size,
+        "workers":args.workers,
         "monitor_interval_seconds":args.monitor_interval,"seed":args.random_seed,
         "split_seed":args.split_seed,"protocol":"protocols/RQ1_v1.md",
         "partial":bool(args.fixture or args.max_groups),"circuit_check":not args.skip_circuit_check,
@@ -212,8 +231,10 @@ def main(args):
     nrows=sum(x["rows"] for x in by_index)
     if args.publish:
         expected_groups=88
+        subset_count=(sum(1 for _ in subsets(NOISY_BACKENDS,2,args.max_subset_size))
+                      if args.subset_mode=="exhaustive" else args.subsets_per_size*3)
         expected_rows=expected_groups*5*len(args.budgets)*args.repeats*len(args.epsilons)*(
-            8*2 + (args.subsets_per_size*3)*2*4)
+            8*2 + subset_count*2*4)
         if len(by_index)!=expected_groups or nrows!=expected_rows:
             raise RuntimeError(f"Incomplete RQ1 coverage; groups {len(by_index)} != 88, rows {nrows} != {expected_rows}")
     combined=local/"observations.csv.gz"
@@ -231,9 +252,15 @@ def main(args):
         for x in by_index],indent=2))
     cfg.update({"utc_finished":datetime.now(timezone.utc).isoformat(),
                 "groups_evaluated":len(by_index),"observations":nrows,
-                "selected_subsets_per_seed":args.subsets_per_size*3})
+                "selected_subsets_per_seed":(
+                    sum(1 for _ in subsets(NOISY_BACKENDS,2,args.max_subset_size))
+                    if args.subset_mode=="exhaustive" else args.subsets_per_size*3)})
     (local/"manifest.json").write_text(json.dumps(cfg,indent=2))
-    analyze(local,published)
+    if args.subset_mode=="exhaustive":
+        from dstableshots.rq1_exhaustive_report import analyze_exhaustive
+        analyze_exhaustive(local,published)
+    else:
+        analyze(local,published)
     resources=monitor.finish(published,parent_cpu_seconds=time.process_time()-cpu_started,
                              parallel_workers=args.workers)
     with (published/"REPORT.md").open("a",encoding="utf-8") as f:
