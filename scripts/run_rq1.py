@@ -173,6 +173,10 @@ def publish(directory):
 
 
 def main(args):
+    # Fail before any expensive replay if the report module cannot import.
+    # The previous benchmark was lost only at the final report import.
+    if args.subset_mode=="exhaustive":
+        from dstableshots.rq1_exhaustive_report import analyze_exhaustive
     namespace="rq1_exhaustive" if args.subset_mode=="exhaustive" else "rq1"
     local=ROOT/"outputs"/namespace/args.run_id
     published=ROOT/"results"/namespace/args.run_id
@@ -259,11 +263,17 @@ def main(args):
                     by_index[0]["subsets"]//by_index[0]["seeds"]
                     if args.subset_mode=="exhaustive" else args.subsets_per_size*3)})
     (local/"manifest.json").write_text(json.dumps(cfg,indent=2))
-    if args.subset_mode=="exhaustive":
-        from dstableshots.rq1_exhaustive_report import analyze_exhaustive
-        analyze_exhaustive(local,published)
-    else:
-        analyze(local,published)
+    try:
+        if args.subset_mode=="exhaustive":
+            analyze_exhaustive(local,published)
+        else:
+            analyze(local,published)
+    except BaseException:
+        # Keep telemetry even if postprocessing fails. Existing raw streams,
+        # manifest and compact partial output remain available for recovery.
+        monitor.finish(local,parent_cpu_seconds=time.process_time()-cpu_started,
+                       parallel_workers=args.workers)
+        raise
     resources=monitor.finish(published,parent_cpu_seconds=time.process_time()-cpu_started,
                              parallel_workers=args.workers)
     with (published/"REPORT.md").open("a",encoding="utf-8") as f:
