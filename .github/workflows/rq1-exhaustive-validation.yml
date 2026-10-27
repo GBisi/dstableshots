@@ -9,6 +9,7 @@ on:
       - "src/dstableshots/rq1_exhaustive_report.py"
       - "src/dstableshots/rq1_core.py"
       - "tests/test_rq1_exhaustive.py"
+      - "tests/test_rq1_exhaustive_pubgate.py"
       - ".github/workflows/rq1-exhaustive-validation.yml"
   pull_request:
     paths:
@@ -18,6 +19,7 @@ on:
       - "src/dstableshots/rq1_exhaustive_report.py"
       - "src/dstableshots/rq1_core.py"
       - "tests/test_rq1_exhaustive.py"
+      - "tests/test_rq1_exhaustive_pubgate.py"
       - ".github/workflows/rq1-exhaustive-validation.yml"
   workflow_dispatch:
 
@@ -43,4 +45,4 @@ jobs:
           OPENBLAS_NUM_THREADS: "1"
           MKL_NUM_THREADS: "1"
           NUMEXPR_NUM_THREADS: "1"
-        run: python -m pytest -q tests/test_rq1_exhaustive.py tests/test_rq1_publish.py tests/test_git_publication_contract.py
+        run: python -m pytest -q tests/test_rq1_exhaustive.py tests/test_rq1_exhaustive_pubgate.py tests/test_rq1_publish.py tests/test_git_publication_contract.py
