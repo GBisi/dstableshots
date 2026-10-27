@@ -140,13 +140,9 @@ def audit_group(by_group, expected_subsets, epsilons, mergers):
 def compute(raw, *, max_subset_size=8, epsilons=(.005,.01)):
     if not 2<=max_subset_size<=8:
         raise ValueError("max_subset_size must be in 2..8")
-    backends=tuple(sorted(NOISY_BACKENDS))
-    subsets_by_size={k:list(combinations(backends,k)) for k in range(2,max_subset_size+1)}
-    all_subsets=[s for size in subsets_by_size.values() for s in size]
-    expected_set=set(all_subsets)
-    edges=[(subset,tuple(sorted((*subset,added))),added) for subset in all_subsets
-           if len(subset) < max_subset_size
-           for added in backends if added not in subset]
+    backends = None
+    all_subsets = []
+    edges = []
     merged=("uniform","consensus_frozen")
     size_stats=defaultdict(Running)
     subset_stats=defaultdict(Running)
@@ -158,6 +154,22 @@ def compute(raw, *, max_subset_size=8, epsilons=(.005,.01)):
     count_trials=0
     for trial, records in read_trials(raw,max_subset_size,epsilons):
         split,algorithm,qubits,seed,budget,repeat=trial
+        observed=tuple(sorted({q for subset,_,_ in records for q in subset}))
+        if backends is None:
+            if not observed:
+                raise ValueError("No noisy devices in trial")
+            # Allow smaller fake devices only for smoke tests.
+            if len(observed)==len(NOISY_BACKENDS) and observed!=tuple(sorted(NOISY_BACKENDS)):
+                raise ValueError("Unexpected full-campaign noisy backends")
+            backends=observed
+            effective_max=min(max_subset_size,len(backends))
+            all_subsets=[tuple(x) for k in range(2,effective_max+1)
+                         for x in combinations(backends,k)]
+            edges=[(sub,tuple(sorted((*sub,added))),added)
+                   for sub in all_subsets if len(sub)<effective_max
+                   for added in backends if added not in sub]
+        elif observed!=backends:
+            raise ValueError("Backend set changed between workload trials")
         audit_group(records,all_subsets,epsilons,merged)
         for (subset,eps,merger),by_method in records.items():
             size=len(subset)
@@ -191,7 +203,7 @@ def compute(raw, *, max_subset_size=8, epsilons=(.005,.01)):
     return dict(sizes=size_stats,subsets=subset_stats,families=family_stats,
                 clusters=cluster_stats,deltas=delta_samples,edges=edge_stats,
                 edge_clusters=edge_cluster,units=count_trials,
-                subsets_evaluated=len(expected_set),nested_edges=len(edges))
+                subsets_evaluated=len(all_subsets),nested_edges=len(edges),backends=backends)
 
 
 def _csv(path,headers,data):
@@ -230,8 +242,12 @@ def analyze_exhaustive(local:Path, out:Path):
     max_size=config["max_subset_size"]
     computed=compute(local/"observations.csv.gz",
                      max_subset_size=max_size,epsilons=tuple(config["epsilons"]))
-    if config["groups_evaluated"]==88 and computed["units"]!=88*5*3*len(config["budgets"]):
+    if config["groups_evaluated"]==88 and computed["units"]!=88*5*config["repeats"]*len(config["budgets"]):
         raise AssertionError("Incomplete 88-group trial coverage")
+    if config["source"] != "fixture" and computed["backends"] != tuple(sorted(NOISY_BACKENDS)):
+        raise ValueError("Full source-data analysis requires eight canonical noisy backends")
+    if config.get("partial") is False and computed["subsets_evaluated"]!=247:
+        raise ValueError("Full exploratory study requires all 247 subsets")
     cis=_cluster_intervals(computed["clusters"])
     size_rows=[]
     for key,r in sorted(computed["sizes"].items()):
@@ -281,7 +297,7 @@ def analyze_exhaustive(local:Path, out:Path):
         "| QPUs | Subsets | F mean TVD | H mean shots | H savings | H signed TVD increase | H within 1% if early | H within 5% if early |",
         "|---:|---:|---:|---:|---:|---:|---:|---:|"
     ]
-    for size in range(2,max_size+1):
+    for size in range(2,min(max_size,len(computed["backends"]))+1):
         f=next((x for x in size_rows if x["split"]=="test" and
                 x["merger"]=="consensus_frozen" and x["budget"]==40000 and
                 x["epsilon"]==.005 and x["subset_size"]==size and x["method"]=="F"),None)
@@ -290,7 +306,7 @@ def analyze_exhaustive(local:Path, out:Path):
                 x["epsilon"]==.005 and x["subset_size"]==size and x["method"]=="H"),None)
         if h is not None and f is not None:
             valid=lambda v:"N/A" if v=="" else f"{v:.1%}"
-            lines.append(f"| {size} | {len(list(combinations(range(8),size)))} | "
+            lines.append(f"| {size} | {len(list(combinations(range(len(computed["backends"])),size)))} | "
                          f"{f['mean_ideal_tvd']:.5f} | {h['mean_shots']:.0f} | "
                          f"{h['savings_pct']:.1f}% | {h['mean_signed_delta_tvd']:+.6f} | "
                          f"{valid(h['within_relative_1pct_early'])} | "
@@ -304,7 +320,7 @@ def analyze_exhaustive(local:Path, out:Path):
         "","## Scientific safeguards","",
         "- No oracle best-subset choice: descriptive comparisons only; deployable subset selection requires another independent validation design.",
         "- Different subset sizes share noisy data and overlap; bootstrap by algorithm-size workload, not subset.",
-        "- Fixed pilot: 200 shots/QPU; at low total ceilings, larger subsets can have too little post-pilot runway for stopping.",
+        "- Fixed pilot: 200 shots/QPU; at B=2000 and m>=5 there are fewer than six eligible checks per QPU, so detector-based early stopping cannot occur by construction.",
         "- Streams are synthetic iid resampling from archived noisy fake-device histograms, not live hardware.",
         "- Keep the original RQ1 v1 and relative-degradation v1c results immutable.",
         ""]
