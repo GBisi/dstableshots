@@ -1,6 +1,6 @@
 # RQ1-E v1 — Exploratory exhaustive backend-subset and QPU-count sensitivity
 
-**Defined 2026-10-27, after inspection of RQ0 and RQ1.** This is an explicitly **post-hoc exploratory extension**, not a retroactive preregistered endpoint of RQ1 v1. Preserve [RQ1 v1](RQ1_v1.md), its [paired relative-degradation reanalysis](RQ1_relative_degradation_v1c.md), and published outputs unchanged. RQ2 (adaptive allocation) remains separate.
+**Defined 2026-10-27, after inspection of RQ0 and RQ1.** **Parameter-review note:** the inherited 2k/10k/40k ceiling grid is under discussion; do not run the full study until a separate protocol amendment freezes revised ceilings. See [parameter decision note](../docs/RQ1E_PARAMETER_DECISION.md). This is an explicitly **post-hoc exploratory extension**, not a retroactive preregistered endpoint of RQ1 v1. Preserve [RQ1 v1](RQ1_v1.md), its [paired relative-degradation reanalysis](RQ1_relative_degradation_v1c.md), and published outputs unchanged. RQ2 (adaptive allocation) remains separate.
 
 ## Research questions
 

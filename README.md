@@ -33,7 +33,7 @@ A post-hoc extension of RQ1 enumerates **all 247 combinations of 2–8 noisy bac
 - [Streaming size/membership analysis](src/dstableshots/rq1_exhaustive_report.py)
 - [Exhaustive subset fixture tests](tests/test_rq1_exhaustive.py)
 
-**Status:** Implemented in GitHub, real-data DGX smoke and full results **not yet executed**. Full evaluation requires 15,776,640 policy rows, four initial workers and disk-space checks. The completed RQ1 results remain immutable and must not be misrepresented as exhaustive.
+**Status:** Implemented in GitHub, real-data DGX smoke and full results **not yet executed**. The shot-budget grid is being reviewed: [RQ1-E parameter options](docs/RQ1E_PARAMETER_DECISION.md). The safe Git publishing helper now handles one non-fast-forward retry, and an [exhaustive 4/8/12/16-worker benchmark](scripts/benchmark_rq1_exhaustive_workers.py) is available. Full evaluation requires 15,776,640 policy rows, four initial workers and disk-space checks. The completed RQ1 results remain immutable and must not be misrepresented as exhaustive.
 
 ## Next: RQ2
 

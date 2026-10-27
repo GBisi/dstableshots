@@ -44,6 +44,27 @@ nice -n 10 python -u scripts/run_rq1.py \
 
 Expected for two source algorithm–size groups: **39,840 policy rows**. Verify \`results/rq1_exhaustive/rq1e-source-smoke-v1/REPORT.md\` covers 247 combinations per workload and 960 nested add-one-QPU links. These are smoke-only results and are never pushed automatically.
 
+## Finalize parameters and benchmark stronger parallelism
+
+**Do not launch the full command below yet.** The inherited B=2000 ceiling makes stopping structurally impossible for subsets of 5–8 QPUs. Review the [parameter decision note](RQ1E_PARAMETER_DECISION.md) first. The current frozen publication guard has not been changed; the full command remains a reference until we agree on new budgets.
+
+The old non-fast-forward push failure is now handled by `rq1_publish.publish_results`: one guarded automatic fetch/rebase/retry of only the newly created results commit. Divergent local history, conflicts, authentication errors, or repeated remote changes stop safely and leave local results intact. A separate local-bare-repository regression test is available:
+
+~~~bash
+python -m pytest -q tests/test_rq1_publish.py tests/test_rq1_exhaustive.py
+~~~
+
+For exhaustive worker scaling, use the dedicated representative benchmark (24 groups: eight algorithms × sizes 4/9/14) before choosing workers:
+
+~~~bash
+nice -n 10 python scripts/benchmark_rq1_exhaustive_workers.py \
+  --dataset /raid/g.bisicchia/qsimbenchplusplus-data/mqt_4_14_cpu \
+  --workers 4,8,12,16 --budget 10000 \
+  --run-prefix rq1e-workers-decision-v1
+~~~
+
+Output: `outputs/rq1_worker_benchmarks/rq1e-workers-decision-v1/worker_comparison.csv`. The four configurations run sequentially and validate the exact scientific output hash; no partial run is published.
+
 ## Full exhaustive RQ1-E (only after validating smoke and available storage)
 
 Use a fresh \`tmux\` session and an unused immutable run ID. This is a **large campaign**; do not start in an ordinary SSH process or run it alongside another full experiment. Avoid starting if the root filesystem or shared \`/raid\` partition is close to full.
@@ -79,7 +100,7 @@ df -h / /raid
 pgrep -af 'scripts/run_rq1.py'
 ~~~
 
-Detach \`Ctrl+B\`, \`D\` without stopping. Do not launch duplicate immutable IDs. If the final \`git push\` is rejected because main advanced during the long execution, the script has already committed local compact results; \`git fetch origin && git rebase origin/main && git push origin HEAD:main\` after checking the worktree. Never force-push.
+Detach \`Ctrl+B\`, \`D\` without stopping. Do not launch duplicate immutable IDs. The runner now attempts a safe one-time fetch/rebase/retry if the remote advanced, and leaves the local commit intact on conflicts or authentication errors. Inspect the error and Git state before manually retrying. Never force-push.
 
 ## Results
 
