@@ -199,7 +199,9 @@ def main(args):
         "max_subset_size":args.max_subset_size,
         "workers":args.workers,
         "monitor_interval_seconds":args.monitor_interval,"seed":args.random_seed,
-        "split_seed":args.split_seed,"protocol":"protocols/RQ1_v1.md",
+        "split_seed":args.split_seed,
+        "protocol":("protocols/RQ1_exhaustive_subsets_v1.md"
+                    if args.subset_mode=="exhaustive" else "protocols/RQ1_v1.md"),
         "partial":bool(args.fixture or args.max_groups or args.group_keys),
         "group_keys":sorted(f"{a}/{n}" for a,n in args.group_keys) if args.group_keys else None,
         "circuit_check":not args.skip_circuit_check,

@@ -44,6 +44,41 @@ nice -n 10 python -u scripts/run_rq1.py \
 
 Expected for two source algorithm–size groups: **39,840 policy rows**. Verify \`results/rq1_exhaustive/rq1e-source-smoke-v1/REPORT.md\` covers 247 combinations per workload and 960 nested add-one-QPU links. These are smoke-only results and are never pushed automatically.
 
+## Recovering the October 27 benchmark reporting failure
+
+The original `rq1e-workers-decision-v1-4w` benchmark ran the costly
+source replay but failed on a Python 3.10 f-string in the reporter.
+**Do not delete the original output.** The raw observations and manifest should
+still be at `outputs/rq1_exhaustive/rq1e-workers-decision-v1-4w/`.
+
+After `git pull --ff-only` and activating the venv, check reporter compilation
+and fixture integration before any new full replay:
+
+~~~bash
+python -m compileall -q src scripts tests
+python -m pytest -q tests/test_rq1_exhaustive.py tests/test_rq1_publish.py tests/test_git_publication_contract.py
+
+python scripts/recover_rq1_exhaustive_report.py \
+  --run-id rq1e-workers-decision-v1-4w
+~~~
+
+Recovery only recomputes the **compact scientific report**; it never resamples
+shots. The original crash prevented saving CPU/RAM telemetry, so that
+specific 4-worker run **cannot enter an unbiased resource benchmark**. Leave
+it archived and use the new benchmark prefix below for fresh worker comparisons.
+
+~~~bash
+nice -n 10 python scripts/benchmark_rq1_exhaustive_workers.py \
+  --dataset /raid/g.bisicchia/qsimbenchplusplus-data/mqt_4_14_cpu \
+  --workers 4,8,12,16 --budget 10000 \
+  --run-prefix rq1e-workers-decision-v2
+~~~
+
+The replay runner now pre-imports the report module before any calculations and
+writes resource telemetry under its local output directory when later reporting
+fails. A GitHub Actions workflow compiles the entire codebase under Python 3.10
+and runs the exhaustive fixture test.
+
 ## Finalize parameters and benchmark stronger parallelism
 
 **Do not launch the full command below yet.** The inherited B=2000 ceiling makes stopping structurally impossible for subsets of 5–8 QPUs. Review the [parameter decision note](RQ1E_PARAMETER_DECISION.md) first. The current frozen publication guard has not been changed; the full command remains a reference until we agree on new budgets.
