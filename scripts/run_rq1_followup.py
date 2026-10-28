@@ -25,7 +25,7 @@ def run(args):
     manifest=dict(run_id=args.run_id,protocol="protocols/RQ1_followup_v1.md",
                   dataset=str(args.dataset or args.fixture),source_commit="90920baa018f408725bc58b1570199b163b90a06" if args.dataset else None,
                   budgets=args.budgets,repeats=args.repeats,epsilons=args.epsilons,
-                  patience=args.patience,subset_per_size=args.subsets_per_size,
+                  patience=args.patience,policies=args.policies,subset_per_size=args.subsets_per_size,
                   seed=args.seed,partial=bool(args.fixture or args.max_groups),
                   note="Exploratory synthetic iid replay; actual-cost comparator selected after stopping")
     (target/"manifest.json").write_text(json.dumps(manifest,indent=2)+"\n")
@@ -58,7 +58,7 @@ def run(args):
                             for eps in args.epsilons:
                                 for merge in ("uniform","consensus_frozen"):
                                     for patience in args.patience:
-                                        for policy in ("G","H-pause","H-monitor"):
+                                        for policy in args.policies:
                                             if policy=="H-monitor":
                                                 result=monitoring_only_h(
                                                     members,cap,eps,merger=merge,
@@ -98,6 +98,9 @@ if __name__=="__main__":
     p.add_argument("--budgets",default="10000,40000")
     p.add_argument("--epsilons",default="0.005")
     p.add_argument("--patience",default="3,5")
+    p.add_argument("--policies",default="G,H-pause,H-monitor",
+                   help="Comma-separated subset of G,H-pause,H-monitor. "
+                        "Use G,H-pause for full follow-up; H-monitor is a validation control.")
     p.add_argument("--repeats",type=int,default=3)
     p.add_argument("--subsets-per-size",type=int,default=4)
     p.add_argument("--max-groups",type=int,default=None)
@@ -106,6 +109,10 @@ if __name__=="__main__":
     a.budgets=sorted({int(x) for x in a.budgets.split(",")})
     a.epsilons=sorted({float(x) for x in a.epsilons.split(",")})
     a.patience=sorted({int(x) for x in a.patience.split(",")})
+    a.policies=tuple(x.strip() for x in a.policies.split(","))
+    if (not a.policies or len(a.policies)!=len(set(a.policies)) or
+            any(x not in {"G","H-pause","H-monitor"} for x in a.policies)):
+        p.error("--policies must contain distinct members of G,H-pause,H-monitor")
     if not a.run_id.replace("-","").replace("_","").isalnum() or a.repeats<1 or a.subsets_per_size<1:
         p.error("Invalid run identification or repeat count")
     if not a.budgets or min(a.budgets)<1600 or min(a.epsilons)<=0 or min(a.patience)<1:

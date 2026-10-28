@@ -32,3 +32,21 @@ def test_patience_five_delays_not_necessarily_improves_accuracy():
     p5=monitoring_only_h(streams,4000,patience=5,outcomes=4)
     assert p5["shots"]>p3["shots"]
     assert p3["shots"]>=900
+
+
+def test_monitor_only_identical_to_global_for_fixed_weight_random_streams():
+    # Convexity makes all-local stopping logically redundant when weights are fixed.
+    for m in (2, 3, 4):
+        rng = np.random.default_rng(112 + m)
+        streams = [rng.choice(8, size=5000,
+                   p=rng.dirichlet(np.ones(8))).astype(np.int32) for _ in range(m)]
+        for merger in ("uniform", "consensus_frozen"):
+            for patience in (3, 5):
+                h = monitoring_only_h(streams, 6000, .005,
+                    merger=merger, patience=patience, outcomes=8)
+                g = simulate_distributed(streams, 6000, .005, "G", merger,
+                    patience=patience, outcomes=8)
+                assert h["shots"] == g["shots"]
+                assert h["stop_reason"] == g["stop_reason"]
+                np.testing.assert_array_equal(h["per_device_shots"], g["per_device_shots"])
+                np.testing.assert_allclose(h["estimate"], g["estimate"], rtol=0, atol=1e-15)
