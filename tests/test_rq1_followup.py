@@ -1,0 +1,34 @@
+import numpy as np
+from dstableshots.rq1_core import simulate_distributed
+from dstableshots.rq1_followup import monitoring_only_h, fixed_at_actual_shots
+
+def test_monitor_only_does_not_pause_and_matches_global_on_constant_streams():
+    streams=[np.zeros(2000,dtype=np.int32) for _ in range(3)]
+    x=monitoring_only_h(streams,3000,outcomes=4)
+    g=simulate_distributed(streams,3000,.005,"G",outcomes=4)
+    assert x["shots"]==g["shots"]
+    assert np.array_equal(x["per_device_shots"],g["per_device_shots"])
+
+def test_monitor_only_vs_pausing_on_asymmetric_streams():
+    rng=np.random.default_rng(3)
+    streams=[np.zeros(10000,dtype=np.int32),rng.integers(0,4,10000,dtype=np.int32)]
+    only=monitoring_only_h(streams,10000,epsilon=.005,outcomes=4)
+    pause=simulate_distributed(streams,10000,.005,"H",outcomes=4)
+    assert only["shots"]<=10000 and pause["shots"]<=10000
+    assert only["per_device_shots"][0]>=pause["per_device_shots"][0]
+    assert all(x>=200 for x in only["per_device_shots"])
+
+def test_matched_fixed_is_exact_cost_and_not_oracle():
+    streams=[np.array([j%4]*2000,dtype=np.int32) for j in range(4)]
+    out=fixed_at_actual_shots(streams,1800,merger="consensus_frozen",outcomes=4)
+    assert out["shots"]==1800
+    assert sum(out["weights"])==1
+    assert np.isclose(out["estimate"].sum(),1)
+    assert all(out["per_device_shots"]==450)
+
+def test_patience_five_delays_not_necessarily_improves_accuracy():
+    streams=[np.zeros(3000,dtype=np.int32) for _ in range(2)]
+    p3=monitoring_only_h(streams,4000,patience=3,outcomes=4)
+    p5=monitoring_only_h(streams,4000,patience=5,outcomes=4)
+    assert p5["shots"]>p3["shots"]
+    assert p3["shots"]>=900
