@@ -2,6 +2,10 @@
 
 This work extends RQ1; it does **not** overwrite or amend frozen experiments. In particular, new held-out source results are exploratory because prior RQ1 held-out outcomes were inspected. A distinct new campaign is necessary for independent confirmatory analysis.
 
+## Local/DGX validation only
+
+GitHub Actions is not used for this follow-up. Run all compilation, unit/integration tests, and fixture smoke tests explicitly in a local environment or on DGX, inspecting the command exit status and logs before executing the source campaign. No GitHub Actions status is a release gate for this study.
+
 ## Validate
 
 ```bash
