@@ -1,0 +1,27 @@
+# RQ1 follow-up execution (exploratory)
+
+This work extends RQ1; it does **not** overwrite or amend frozen experiments. In particular, new held-out source results are exploratory because prior RQ1 held-out outcomes were inspected. A distinct new campaign is necessary for independent confirmatory analysis.
+
+## Validate
+
+```bash
+python -m pip install -e ".[dev]"
+PYTHONPATH=src python -m pytest -q tests/test_rq1_core.py tests/test_rq1_followup.py
+PYTHONPATH=src python scripts/run_rq1_followup.py --fixture tests/fixture_rq1.json --run-id rq1f-fixture --budgets 2000 --repeats 1 --max-groups 1
+```
+
+## Source-data example
+
+```bash
+PYTHONPATH=src python scripts/run_rq1_followup.py \
+  --dataset /raid/g.bisicchia/qsimbenchplusplus-data/mqt_4_14_cpu \
+  --run-id rq1f-20261028-full \
+  --budgets 10000,20000,40000,60000 \
+  --epsilons 0.005,0.01 --patience 3,5 --repeats 3
+```
+
+The runner intentionally has no --publish switch. Its raw results are written under ignored `outputs/rq1_followup/<run-id>/`. Inspect and compute cluster-robust contrasts before proposing publication. The source-data run is single-process and may be computationally expensive; use bounded workers in a separately audited runner rather than assuming DGX capacity.
+
+## Interpretation
+
+H-monitor compares the effect of extra local stopping evidence without local suspension against G. H-pause versus H-monitor isolates local pausing. Each policy also receives a retrospective, exactly equal-total-shot F-cost comparator using shared stream prefixes. F-cost's shot budget depends on the adaptive outcome and **cannot be treated as a deployable fixed policy**. All comparisons use exact ideal distribution only for evaluation. The 200-shot/device pilot is included in cost and consensus weights are frozen. Primary fidelity outcome: policy ideal TVD minus F-cost ideal TVD. Report confidence intervals using algorithm-size clusters, and evaluate the H-monitor/G and H-pause/H-monitor paired contrasts with shared trial keys.
