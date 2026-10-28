@@ -33,9 +33,13 @@ A post-hoc extension of RQ1 enumerates **all 247 combinations of 2–8 noisy bac
 - [Streaming size/membership analysis](src/dstableshots/rq1_exhaustive_report.py)
 - [Exhaustive subset fixture tests](tests/test_rq1_exhaustive.py)
 
-**Status 2026-10-28:** The exhaustive six-ceiling RQ1-E simulation is complete (31,553,280 recorded policy observations, 247 multi-QPU subsets). See [completed exploratory results](results/rq1_exhaustive/rq1e-v11-six-ceilings-16w/REPORT.md). This extension is post-hoc and not an independent confirmation of the original hypothesis. The shot-budget grid is being reviewed: [RQ1-E parameter options](docs/RQ1E_PARAMETER_DECISION.md). The safe Git publishing helper now handles one non-fast-forward retry, and an [exhaustive 4/8/12/16-worker benchmark](scripts/benchmark_rq1_exhaustive_workers.py) is available. Full evaluation requires 15,776,640 policy rows, four initial workers and disk-space checks. The completed RQ1 results remain immutable and must not be misrepresented as exhaustive.
+**Status 2026-10-28:** The exhaustive six-ceiling RQ1-E simulation is complete (31,553,280 recorded policy observations, 247 multi-QPU subsets). See [completed exploratory results](results/rq1_exhaustive/rq1e-v11-six-ceilings-16w/REPORT.md). This extension is post-hoc and not an independent confirmation of the original hypothesis. The historical [RQ1-E parameter decision note](docs/RQ1E_PARAMETER_DECISION.md) explains the grid review that preceded the frozen six-ceiling protocol. The completed run used 16 workers; its raw observations remain locally archived rather than published to GitHub. Original RQ1 and RQ1-E results are distinct, immutable experiments.
 
-## RQ1 mechanism follow-up (new, not executed)\n\nThe [RQ1 follow-up protocol](protocols/RQ1_followup_v1.md) isolates hierarchical monitoring from local suspension, tests patience five alongside patience three, and adds an offline fixed-at-actual-cost comparator. These are new controls; existing frozen RQ1/RQ1-E results and definitions remain unchanged.\n\n## Next: RQ2
+## RQ1 mechanism follow-up (new, not executed)
+
+The [RQ1 follow-up protocol](protocols/RQ1_followup_v1.md) and [execution guide](docs/RQ1_FOLLOWUP_EXECUTION.md) introduce an opt-in [runner](scripts/run_rq1_followup.py) that isolates hierarchical monitoring from local suspension, tests patience five alongside patience three, and adds an offline fixed-at-actual-cost comparator. These are new controls; existing frozen RQ1/RQ1-E results and definitions remain unchanged.
+
+## Next: RQ2
 
 Local-convergence-informed **shot reallocation** remains a separate future study under the [original research agenda](RESEARCH_PROTOCOL.md). RQ1 intentionally skips unused local shot reservations rather than reallocating them.
 
