@@ -1,0 +1,72 @@
+{
+  "format": "dstableshots-raw-targz-v1",
+  "rq": "rq2",
+  "run_id": "rq2-benchmark-ae14-8qpu-60k",
+  "source_path": "outputs/rq2/rq2-benchmark-ae14-8qpu-60k",
+  "note": "Lossless bytes; concat all parts in order, then tar -xzf",
+  "original_files": [
+    {
+      "path": "manifest.json",
+      "bytes": 888,
+      "sha256": "09c905c0cb0530b5d0bc3107cb7e342b1b80dafb55b9c819aecaf5ba4514f891"
+    },
+    {
+      "path": "observations.csv.gz",
+      "bytes": 8683,
+      "sha256": "a7750634b32ff3b0486e4491270f907d0d0d5d46098b23b221cc9f0b432310f8"
+    }
+  ],
+  "archive_sha256": "1b8eaee8a9f7f8c5e152b39f4b63e7527fcebe820f541a2a7d68fa6642aa7ea3",
+  "archive_bytes": 9504,
+  "parts": [
+    {
+      "name": "raw.tar.gz.part-00000",
+      "bytes": 9504,
+      "sha256": "1b8eaee8a9f7f8c5e152b39f4b63e7527fcebe820f541a2a7d68fa6642aa7ea3"
+    }
+  ],
+  "source_manifest": {
+    "run_id": "rq2-benchmark-ae14-8qpu-60k",
+    "protocol": "protocols/RQ2_v1.md",
+    "dataset": "/raid/g.bisicchia/qsimbenchplusplus-data/mqt_4_14_cpu",
+    "source_commit": "90920baa018f408725bc58b1570199b163b90a06",
+    "group_index": 10,
+    "subset_start": 254,
+    "subset_count": 1,
+    "budgets": [
+      60000
+    ],
+    "repeats": 1,
+    "epsilons": [
+      0.005,
+      0.01
+    ],
+    "patience": [
+      3,
+      5
+    ],
+    "policies": [
+      "static_uniform",
+      "static_pilot",
+      "DSS_HA",
+      "VAR_HA"
+    ],
+    "mergers": [
+      "uniform",
+      "consensus_frozen"
+    ],
+    "seed": 20261029,
+    "status": "complete",
+    "partial": true,
+    "note": "Synthetic iid replay, not live QPU streams",
+    "algorithm": "ae",
+    "qubits": 14,
+    "source_qpus": 8,
+    "possible_subsets": 255,
+    "selected_subsets": 1,
+    "subset_end_exclusive": 255,
+    "groups_evaluated": 1,
+    "source_seeds_evaluated": 5,
+    "observations": 200
+  }
+}
