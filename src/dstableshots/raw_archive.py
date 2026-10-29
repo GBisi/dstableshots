@@ -5,6 +5,7 @@ pipeline. Each original byte is SHA-256 indexed and restorable.
 """
 from __future__ import annotations
 
+import fcntl
 import gzip
 import hashlib
 import json
@@ -193,12 +194,19 @@ def archive_and_publish(root,source,rq,run_id,*,chunk_bytes=DEFAULT_CHUNK_BYTES)
     """
     from .git_publish import git,publish_results
     root=Path(root).resolve()
-    branch=git(root,"symbolic-ref","--quiet","--short","HEAD").stdout.strip()
-    if branch!="main":
-        raise RuntimeError("Auto-publishing raw data requires checked-out main")
-    if git(root,"status","--porcelain","--untracked-files=no").stdout.strip():
-        raise RuntimeError("Tracked modifications/staged changes; refusing publish")
-    directory=archive_raw(root,source,rq,run_id,chunk_bytes=chunk_bytes)
-    sha=publish_results(root,directory,
-                        commit_message=f"raw({rq}): archive complete {run_id}")
-    return directory,sha
+    # Serialize Git write operations from independent DGX shard jobs.
+    lock_name=git(root,"rev-parse","--git-path","dstableshots-raw-publish.lock").stdout.strip()
+    lock_path=Path(lock_name)
+    if not lock_path.is_absolute():
+        lock_path=root/lock_path
+    with lock_path.open("a+") as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX)
+        branch=git(root,"symbolic-ref","--quiet","--short","HEAD").stdout.strip()
+        if branch!="main":
+            raise RuntimeError("Auto-publishing raw data requires checked-out main")
+        if git(root,"status","--porcelain","--untracked-files=no").stdout.strip():
+            raise RuntimeError("Tracked modifications/staged changes; refusing publish")
+        directory=archive_raw(root,source,rq,run_id,chunk_bytes=chunk_bytes)
+        sha=publish_results(root,directory,
+                            commit_message=f"raw({rq}): archive complete {run_id}")
+        return directory,sha

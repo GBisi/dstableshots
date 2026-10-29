@@ -44,7 +44,8 @@ def run(args):
                   subset_count=args.subset_count,budgets=args.budgets,
                   repeats=args.repeats,epsilons=args.epsilons,
                   patience=args.patience,policies=args.policies,
-                  mergers=args.mergers,seed=args.seed,status="incomplete",
+                  mergers=args.mergers,seed=args.seed,
+                  record_traces=bool(args.record_traces),status="incomplete",
                   partial=True,note="Synthetic iid replay, not live QPU streams")
     def save_manifest():
         (target/"manifest.json").write_text(json.dumps(manifest,indent=2)+"\n")
