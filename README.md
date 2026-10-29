@@ -55,12 +55,14 @@ configuration, so **only bounded group/subset shards should be tested until
 smoke tests and a resource benchmark pass**. No QSimBench++ RQ2 results
 have been generated for the bounded single-pair smoke test (120 observations),
 which passed local/DGX integration tests. The full RQ2 source campaign
-has not been run; benchmark and partition the workload before scaling.
+has not been run. The resumable campaign controller is registered and
+awaits DGX unit tests and a one-shard end-to-end smoke test.
 
 - [Causal allocation core](src/dstableshots/rq2_core.py)
 - [Shard runner](scripts/run_rq2.py)
 - [DGX unit tests, fixture and real-source smoke instructions](docs/RQ2_EXECUTION.md)
 - [Allocation invariance tests](tests/test_rq2_core.py)
+- [Resumable, 1,408-shard campaign controller and capacity gates](docs/RQ2_CAMPAIGN.md)
 
 Raw run files remain under the ignored \`outputs/\` working directory,
 while **all files of each successfully completed real-source run** are
