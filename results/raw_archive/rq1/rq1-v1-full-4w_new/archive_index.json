@@ -1,0 +1,63 @@
+{
+  "format": "dstableshots-raw-targz-v1",
+  "rq": "rq1",
+  "run_id": "rq1-v1-full-4w_new",
+  "source_path": "outputs/rq1/rq1-v1-full-4w_new",
+  "note": "Lossless bytes; concat all parts in order, then tar -xzf",
+  "original_files": [
+    {
+      "path": "manifest.json",
+      "bytes": 838,
+      "sha256": "28eea2d76ec99e2949b4142590df47c4f6b1788e12a519d4c67fc36b114aa49c"
+    },
+    {
+      "path": "observations.csv.gz",
+      "bytes": 8358641,
+      "sha256": "4cdaaa16517e780a5deda4c7de44d6d22225d407943e772e0019848ed1e71140"
+    },
+    {
+      "path": "reference_diagnostics.json",
+      "bytes": 16161,
+      "sha256": "acbd8761f1948fc59b1a1de5ffcc6a7509c5c821024c8da1fdff90f6f57f424d"
+    }
+  ],
+  "archive_sha256": "9f767a25a69bfa3c34e1a415d83b8b8e463199a2f5cac70a0d298b0386cce931",
+  "archive_bytes": 8202983,
+  "parts": [
+    {
+      "name": "raw.tar.gz.part-00000",
+      "bytes": 8202983,
+      "sha256": "9f767a25a69bfa3c34e1a415d83b8b8e463199a2f5cac70a0d298b0386cce931"
+    }
+  ],
+  "source_manifest": {
+    "run_id": "rq1-v1-full-4w_new",
+    "utc_started": "2026-10-26T14:45:37.623379+00:00",
+    "dataset_archive_commit": "90920baa018f408725bc58b1570199b163b90a06",
+    "source": "qsimbenchplusplus_mqt_4_14_cpu",
+    "source_path": "/raid/g.bisicchia/qsimbenchplusplus-data/mqt_4_14_cpu",
+    "budgets": [
+      2000,
+      10000,
+      40000
+    ],
+    "repeats": 3,
+    "epsilons": [
+      0.005,
+      0.01
+    ],
+    "subsets_per_size": 4,
+    "workers": 4,
+    "monitor_interval_seconds": 2.0,
+    "seed": 20261026,
+    "split_seed": 20261026,
+    "protocol": "protocols/RQ1_v1.md",
+    "partial": false,
+    "circuit_check": true,
+    "disclaimer": "Synthetic iid stream replay conditioned on recorded noisy counts; no real shot order",
+    "utc_finished": "2026-10-26T15:04:18.630881+00:00",
+    "groups_evaluated": 88,
+    "observations": 887040,
+    "selected_subsets_per_seed": 12
+  }
+}
