@@ -11,6 +11,7 @@ from dstableshots.rq0_core import stable_seed, tvd
 from dstableshots.rq0_data import qsimbench_groups, fixture_groups, references_and_counts
 from dstableshots.rq1_core import sample_stream, simulate_distributed
 from dstableshots.rq1_followup import monitoring_only_h, fixed_at_actual_shots
+from dstableshots.raw_archive import archive_and_publish
 from run_rq1 import selected_subsets
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -87,7 +88,12 @@ def run(args):
             print(f"Completed {alg}/{qubits}; rows {rows}",flush=True)
     manifest.update(groups_evaluated=groups,observations=rows)
     (target/"manifest.json").write_text(json.dumps(manifest,indent=2)+"\n")
-    print(f"Exploratory observations saved to {target}; no auto-publication",flush=True)
+    print(f"Exploratory observations saved to {target}",flush=True)
+    if args.dataset:
+        archive,sha=archive_and_publish(ROOT,target,"rq1followup",args.run_id)
+        print(f"Raw archive pushed to main: {archive} {sha}",flush=True)
+    else:
+        print("Fixture retained locally",flush=True)
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """RQ2 bounded deterministic shard: exhaustive subsets, fixed and stop arms.
 
-No GitHub Actions; no automatic publication. Run on DGX after unit tests.
+Successful source-data shards are losslessly archived and pushed to main.
+Fixtures remain local. No GitHub Actions.
 """
 import argparse
 import csv
@@ -14,6 +15,7 @@ from dstableshots.rq0_core import stable_seed, tvd
 from dstableshots.rq0_data import fixture_groups, qsimbench_groups, references_and_counts
 from dstableshots.rq1_core import sample_stream
 from dstableshots.rq2_core import MERGERS, POLICIES, simulate_allocation
+from dstableshots.raw_archive import archive_and_publish
 
 ROOT=Path(__file__).resolve().parents[1]
 SOURCE_COMMIT="90920baa018f408725bc58b1570199b163b90a06"
@@ -128,7 +130,12 @@ def run(args):
     manifest.update(status="complete",groups_evaluated=1,
                     source_seeds_evaluated=len(counts),observations=rows)
     save_manifest()
-    print(f"RQ2 shard completed: {target}; no auto-publication",flush=True)
+    print(f"RQ2 shard completed: {target}; rows={rows}",flush=True)
+    if args.dataset:
+        archive,sha=archive_and_publish(ROOT,target,"rq2",args.run_id)
+        print(f"Raw archive pushed to main: {archive} {sha}",flush=True)
+    else:
+        print("Fixture retained locally",flush=True)
     return manifest
 
 

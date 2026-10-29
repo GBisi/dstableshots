@@ -1,6 +1,6 @@
 import gzip
+import hashlib
 import json
-import subprocess
 from pathlib import Path
 
 import pytest
@@ -16,7 +16,8 @@ def make_source(tmp_path):
     (output/"observations.csv.gz").write_bytes(gzip.compress(
         b"policy,shots\nG,800\nH,700\n",mtime=0))
     (output/"nested").mkdir()
-    (output/"nested"/"trace.bin").write_bytes(bytes(range(256))*100)
+    (output/"nested"/"trace.bin").write_bytes(
+        b"".join(hashlib.sha256(str(i).encode()).digest() for i in range(512)))
     return output
 
 
