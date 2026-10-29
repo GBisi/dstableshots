@@ -1,0 +1,31 @@
+{
+  "run_id": "rq1f-2policy-full",
+  "protocol": "protocols/RQ1_followup_v1.md",
+  "dataset": "/raid/g.bisicchia/qsimbenchplusplus-data/mqt_4_14_cpu",
+  "source_commit": "90920baa018f408725bc58b1570199b163b90a06",
+  "budgets": [
+    10000,
+    20000,
+    40000,
+    60000
+  ],
+  "repeats": 3,
+  "epsilons": [
+    0.005,
+    0.01
+  ],
+  "patience": [
+    3,
+    5
+  ],
+  "policies": [
+    "G",
+    "H-pause"
+  ],
+  "subset_per_size": 4,
+  "seed": 20261026,
+  "partial": false,
+  "note": "Exploratory synthetic iid replay; actual-cost comparator selected after stopping",
+  "groups_evaluated": 88,
+  "observations": 1013760
+}
