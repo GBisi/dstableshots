@@ -160,3 +160,19 @@ No GitHub Actions or PR workflows. Local/DGX validation only. Raw
 records remain under ignored `outputs/rq2/`; **no auto-push**.
 Only publish compact validated results explicitly to `main`
 after scientific checks, without modifying archived RQ1 results.
+
+
+## Reproducibility storage amendment (2026-10-29)
+
+The original v1 note said raw outputs would not be automatically published.
+Per the updated user requirement, completed **real-source RQ2 shards** now
+must losslessly archive every file in their run output directory, split
+the resulting compressed tar stream into <=32 MiB parts, verify SHA-256
+checksums and commit/push the archive directly to `main`.
+Incomplete results and synthetic fixture tests are not auto-published.
+An interrupted Git push does **not** warrant rerunning an already complete
+experiment; the raw local output and archive are preserved.
+This is a data-storage amendment only: scientific allocation algorithms,
+experimental arms, metrics, and frozen comparison rules are unchanged.
+The QSimBench++ source snapshot remains separately pinned; its original
+backend count archive is not duplicated into every per-run package.

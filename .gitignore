@@ -3,5 +3,6 @@ __pycache__/
 .pytest_cache/
 *.pyc
 *.egg-info/
-# Keep bulky per-observation outputs local; publish aggregate reports only.
+# Raw working outputs stay ignored; complete verified compressed archives
+# are versioned under results/raw_archive/<rq>/<run-id>/.
 outputs/

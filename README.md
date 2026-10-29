@@ -35,11 +35,11 @@ A post-hoc extension of RQ1 enumerates **all 247 combinations of 2–8 noisy bac
 
 **Status 2026-10-28:** The exhaustive six-ceiling RQ1-E simulation is complete (31,553,280 recorded policy observations, 247 multi-QPU subsets). See [completed exploratory results](results/rq1_exhaustive/rq1e-v11-six-ceilings-16w/REPORT.md). This extension is post-hoc and not an independent confirmation of the original hypothesis. The historical [RQ1-E parameter decision note](docs/RQ1E_PARAMETER_DECISION.md) explains the grid review that preceded the frozen six-ceiling protocol. The completed run used 16 workers; its raw observations remain locally archived rather than published to GitHub. Original RQ1 and RQ1-E results are distinct, immutable experiments.
 
-## RQ1 mechanism follow-up (new, not executed)
+## RQ1 mechanism follow-up (completed; published)
 
 The [RQ1 follow-up protocol](protocols/RQ1_followup_v1.md) and [execution guide](docs/RQ1_FOLLOWUP_EXECUTION.md) introduce an opt-in [runner](scripts/run_rq1_followup.py) that isolates hierarchical monitoring from local suspension, tests patience five alongside patience three, and adds an offline fixed-at-actual-cost comparator. These are new controls; existing frozen RQ1/RQ1-E results and definitions remain unchanged.
 
-## RQ2: exhaustive-subset adaptive allocation (implementation pending DGX validation)
+## RQ2: exhaustive-subset adaptive allocation (fixture and source smoke passed)
 
 [Registered RQ2 v1 protocol](protocols/RQ2_v1.md) separates **A: exactly
 equal total-shot budgets** (primary allocation-quality comparison) from
@@ -53,11 +53,22 @@ single-QPU controls (255 nonempty subsets), across 88 workload groups.
 It requires more than 52 million observational rows for the full factorial
 configuration, so **only bounded group/subset shards should be tested until
 smoke tests and a resource benchmark pass**. No QSimBench++ RQ2 results
-have yet been generated or validated.
+have been generated for the bounded single-pair smoke test (120 observations),
+which passed local/DGX integration tests. The full RQ2 source campaign
+has not been run; benchmark and partition the workload before scaling.
 
 - [Causal allocation core](src/dstableshots/rq2_core.py)
 - [Shard runner](scripts/run_rq2.py)
 - [DGX unit tests, fixture and real-source smoke instructions](docs/RQ2_EXECUTION.md)
 - [Allocation invariance tests](tests/test_rq2_core.py)
 
-Large raw observations are ignored under \`outputs/\`. Only completed, fully validated scientific runs may automatically commit and push compact results under \`results/\`. Protocol changes after viewing held-out outcomes require amendments.
+Raw run files remain under the ignored \`outputs/\` working directory,
+while **all files of each successfully completed real-source run** are
+losslessly compressed, split into 32-MiB parts, SHA-256 indexed, and
+committed/pushed directly to \`main\` under
+\`results/raw_archive/<rq>/<run-id>/\`. The shared
+[raw archiver](scripts/publish_raw.py) can backfill prior completed RQ0,
+RQ1, RQ1-E, RQ1-follow-up and RQ2 outputs without rerunning experiments.
+Fixture tests do not publish. Git repository size will grow with the
+full RQ2 factorial; benchmark storage before scaling. No GitHub Actions
+or PRs are used by this raw-publication mechanism.

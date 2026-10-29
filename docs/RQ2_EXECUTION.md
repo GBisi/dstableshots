@@ -49,8 +49,12 @@ Expected source smoke: five source seeds × one pair × four policies ×
 two mergers × (one A + two B settings) = **120 rows**.
 
 Outputs are isolated in ignored `outputs/rq2/<run-id>/`: a manifest,
-compressed observations, and optional detailed trace. The runner does
-not commit, push, or invoke GitHub Actions. Manifests are marked
+compressed observations, and optional detailed trace. After a **successful real-source shard**, the runner archives every file
+under that run's ignored outputs folder, verifies SHA-256 checksums, splits
+the compressed archive into <=32-MiB Git blobs and directly commits/pushes
+it to `main`. Fixture runs remain local; no GitHub Actions or PRs.
+If the push fails, the raw source data and local archive are not deleted.
+Investigate git authentication or network errors without rerunning. Manifests are marked
 `status=incomplete` until a shard finishes. Existing RQ1/E output and
 logs must not be deleted.
 
@@ -68,3 +72,54 @@ groups across subset sizes 2..8; assess runtime/RSS; test interruption,
 restart with a new run ID and completed shard collection; verify all
 observational invariants and pilot/checkpoint timings. No further
 full-run advice is justified until these gates pass.
+
+
+## Completed real-source smoke test: publish without rerunning
+
+The initial source smoke `rq2-source-first-pair` generated 120 records
+prior to installing automatic publication. First update `main`, validate
+the new archiver, then publish the **existing** output folder:
+
+```bash
+cd /raid/g.bisicchia/dstableshots
+source .venv/bin/activate
+git switch main
+git pull --ff-only origin main
+python -m pytest -q tests/test_raw_archive.py tests/test_rq2_core.py
+python scripts/publish_raw.py \
+  --rq rq2 \
+  --source outputs/rq2/rq2-source-first-pair \
+  --run-id rq2-source-first-pair
+python scripts/publish_raw.py --verify \
+  results/raw_archive/rq2/rq2-source-first-pair
+```
+
+To backfill the previously completed **full** RQ1 follow-up (raw
+1,013,760-observation CSV, not only its published summaries):
+
+```bash
+python scripts/publish_raw.py \
+  --rq rq1followup \
+  --source outputs/rq1_followup/rq1f-2policy-full \
+  --run-id rq1f-2policy-full
+```
+
+Other existing RQ0/RQ1/RQ1-E completed runs use the same command with
+`--rq rq0`, `rq1` or `rq1e` and their **actual** output folders
+under `outputs/`. Do not guess an archived source path: first list
+local completed manifests. Each archive includes all files under its
+specific source folder (manifest, observations, diagnostics, traces and
+any other files there). Logs stored separately under `runlogs/` are
+not included; retain or archive those separately if relevant.
+
+On authentication failure, the local raw output remains available.
+If the archive commit was created but the push failed, inspect
+`git status -sb` and `git log --oneline -3`, then retry
+`git push origin main`. Do not rerun a completed experiment or
+force-push. If the archive was created but no commit exists, review and
+stage **only** that archive path before manually committing.
+
+The full 52.6-million-row campaign will produce a large cumulative Git
+history. Benchmark both compute and compressed repository growth before
+launching all shards. Every fragment is <100 MB (32 MiB by default),
+with original-file and archive SHA-256 checksums and restoration support.
