@@ -133,7 +133,8 @@ def verify_archive(directory, *, destination=None):
         raise ValueError("Archive has no files or segments")
     digest=hashlib.sha256()
     total=0
-    with tempfile.TemporaryDirectory(prefix="dstableshots-verify-") as tmp:
+    with tempfile.TemporaryDirectory(prefix="dstableshots-verify-",
+                                     dir=directory.parent) as tmp:
         archive=Path(tmp)/"raw.tar.gz"
         with archive.open("wb") as out:
             for part in segments:
