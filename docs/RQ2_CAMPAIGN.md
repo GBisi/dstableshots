@@ -45,9 +45,9 @@ Expected **1,408 shards**, **52,588,800 observations**, and mode
 \`\`\`bash
 python -u scripts/run_rq2_campaign.py \
  --dataset /raid/g.bisicchia/qsimbenchplusplus-data/mqt_4_14_cpu \
- --campaign-id rq2-campaign-pilot-g10-8qpu \
+ --campaign-id rq2-campaign-pilot-g10-7qpu \
  --group-start 10 --group-stop 11 \
- --subset-start 254 --subset-stop 255 --chunk-size 1 \
+ --subset-start 253 --subset-stop 254 --chunk-size 1 \
  --budgets 60000 --repeats 1 \
  --execute --max-new-shards 1
 \`\`\`
@@ -55,8 +55,8 @@ python -u scripts/run_rq2_campaign.py \
 That **new campaign ID** intentionally runs a new deterministic source
 replay (not a rerun of existing benchmark \`rq2-benchmark-ae14-8qpu-60k\`);
 it checks the orchestration pipeline using the full four-detector grid.
-Expected: 200 observations with new source-stream seed derivation bound
-to the same global seed and ceiling, then automatic SHA-256-verified
+Expected: 200 observations from five source seeds, one seven-QPU
+subset and four detector configurations, then automatic SHA-256-verified
 raw publication.
 
 Run the identical command again to verify resume skips the archived

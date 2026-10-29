@@ -8,6 +8,7 @@ import argparse
 import csv
 import gzip
 import json
+import subprocess
 from itertools import combinations
 from pathlib import Path
 
@@ -19,6 +20,13 @@ from dstableshots.raw_archive import archive_and_publish
 from dstableshots.rq2_audit import audit_run
 
 ROOT=Path(__file__).resolve().parents[1]
+
+
+def code_revision():
+    p=subprocess.run(["git","rev-parse","HEAD"],cwd=ROOT,
+                     capture_output=True,text=True,check=True)
+    return p.stdout.strip()
+
 SOURCE_COMMIT="90920baa018f408725bc58b1570199b163b90a06"
 FIELDS=("arm","split","algorithm","qubits","dataset_seed","subset",
         "subset_qpus","budget","repeat","merger","policy","epsilon",
@@ -45,7 +53,8 @@ def run(args):
                   repeats=args.repeats,epsilons=args.epsilons,
                   patience=args.patience,policies=args.policies,
                   mergers=args.mergers,seed=args.seed,
-                  record_traces=bool(args.record_traces),status="incomplete",
+                  record_traces=bool(args.record_traces),
+                  code_commit=code_revision(),status="incomplete",
                   partial=True,note="Synthetic iid replay, not live QPU streams")
     def save_manifest():
         (target/"manifest.json").write_text(json.dumps(manifest,indent=2)+"\n")
