@@ -282,6 +282,11 @@ def run(args):
     print(f"Summary and report: {published}")
     if args.publish:
         publish(published)
+    if args.dataset:
+        # Archival is an independent storage step, not a science-policy change.
+        from dstableshots.raw_archive import archive_and_publish
+        package,sha=archive_and_publish(REPO,target,"rq0",args.run_id)
+        print(f"RQ0 complete raw archive pushed to main: {package} {sha}",flush=True)
 
 def publish(path: Path):
     from dstableshots.git_publish import publish_results

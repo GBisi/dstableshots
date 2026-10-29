@@ -296,6 +296,13 @@ def main(args):
     print(f"Complete: {nrows} rows; results: {published}",flush=True)
     if args.publish:
         publish(published)
+    if args.dataset:
+        # Preserve original frozen RQ1 science; transport all resulting raw
+        # outputs only after analysis and successful completion.
+        from dstableshots.raw_archive import archive_and_publish
+        package,sha=archive_and_publish(ROOT,local,
+            "rq1e" if args.subset_mode=="exhaustive" else "rq1",args.run_id)
+        print(f"RQ1 raw archive pushed to main: {package} {sha}",flush=True)
 
 if __name__=="__main__":
     main(args_parser())
