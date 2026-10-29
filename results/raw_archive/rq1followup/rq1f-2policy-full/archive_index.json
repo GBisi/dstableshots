@@ -1,0 +1,84 @@
+{
+  "format": "dstableshots-raw-targz-v1",
+  "rq": "rq1followup",
+  "run_id": "rq1f-2policy-full",
+  "source_path": "outputs/rq1_followup/rq1f-2policy-full",
+  "note": "Lossless bytes; concat all parts in order, then tar -xzf",
+  "original_files": [
+    {
+      "path": "manifest.json",
+      "bytes": 624,
+      "sha256": "07f6d8ef4dad9a5727c55be4212ba78c70e9e18aa7369ba4e9e383438ce46797"
+    },
+    {
+      "path": "observations.csv",
+      "bytes": 135907962,
+      "sha256": "ccda83029a358df55ab28f9ca1a3e93a0f99ab91d8eba198b75f9eb978d40690"
+    },
+    {
+      "path": "report_preview/REPORT.md",
+      "bytes": 1867,
+      "sha256": "55f6e40c8e22050f4906e2bf6c6b9fdec0e74f5f7992b65aecc6460fe261bd1b"
+    },
+    {
+      "path": "report_preview/manifest.json",
+      "bytes": 624,
+      "sha256": "07f6d8ef4dad9a5727c55be4212ba78c70e9e18aa7369ba4e9e383438ce46797"
+    },
+    {
+      "path": "report_preview/paired_effects.csv",
+      "bytes": 29079,
+      "sha256": "a2deaa8a6e30916979c5a76bdd821195d02748b460ee3e1c8f304462d6146b4e"
+    },
+    {
+      "path": "report_preview/stratified.csv",
+      "bytes": 596633,
+      "sha256": "43503dfce6292c6dbed8d7d0ed22020bcbe2fdf6773a0e6f8c2c38bb039a4f03"
+    },
+    {
+      "path": "report_preview/summary.csv",
+      "bytes": 18254,
+      "sha256": "cc41d159d0a005cc084dea576848b51a7841298ed4e46bfca3f119572b483262"
+    }
+  ],
+  "archive_sha256": "8c4507f95be9f4b57a758716401b26c69fdddfc837cde3a87a01af27ad56c8a5",
+  "archive_bytes": 9317003,
+  "parts": [
+    {
+      "name": "raw.tar.gz.part-00000",
+      "bytes": 9317003,
+      "sha256": "8c4507f95be9f4b57a758716401b26c69fdddfc837cde3a87a01af27ad56c8a5"
+    }
+  ],
+  "source_manifest": {
+    "run_id": "rq1f-2policy-full",
+    "protocol": "protocols/RQ1_followup_v1.md",
+    "dataset": "/raid/g.bisicchia/qsimbenchplusplus-data/mqt_4_14_cpu",
+    "source_commit": "90920baa018f408725bc58b1570199b163b90a06",
+    "budgets": [
+      10000,
+      20000,
+      40000,
+      60000
+    ],
+    "repeats": 3,
+    "epsilons": [
+      0.005,
+      0.01
+    ],
+    "patience": [
+      3,
+      5
+    ],
+    "policies": [
+      "G",
+      "H-pause"
+    ],
+    "subset_per_size": 4,
+    "seed": 20261026,
+    "partial": false,
+    "note": "Exploratory synthetic iid replay; actual-cost comparator selected after stopping",
+    "groups_evaluated": 88,
+    "observations": 1013760
+  }
+}
