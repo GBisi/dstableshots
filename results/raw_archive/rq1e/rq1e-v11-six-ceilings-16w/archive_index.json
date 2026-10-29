@@ -1,0 +1,119 @@
+{
+  "format": "dstableshots-raw-targz-v1",
+  "rq": "rq1e",
+  "run_id": "rq1e-v11-six-ceilings-16w",
+  "source_path": "outputs/rq1_exhaustive/rq1e-v11-six-ceilings-16w",
+  "note": "Lossless bytes; concat all parts in order, then tar -xzf",
+  "original_files": [
+    {
+      "path": "manifest.json",
+      "bytes": 982,
+      "sha256": "43f61125744fb62ce23f0abf92efde68bbd505e29d9591dfcccf85514cdf5bf1"
+    },
+    {
+      "path": "observations.csv.gz",
+      "bytes": 353098987,
+      "sha256": "05d077d31b391789c44b30bde26cdee28c2bc6c1e46828f7424fec86545d8f6a"
+    },
+    {
+      "path": "reference_diagnostics.json",
+      "bytes": 16161,
+      "sha256": "acbd8761f1948fc59b1a1de5ffcc6a7509c5c821024c8da1fdff90f6f57f424d"
+    }
+  ],
+  "archive_sha256": "eee3efd50e59c379b405a7ea7b167dc46241a9b2882e2717a50bdca9df4b6d09",
+  "archive_bytes": 350797362,
+  "parts": [
+    {
+      "name": "raw.tar.gz.part-00000",
+      "bytes": 33554432,
+      "sha256": "1d85d25837d9e9e0e1d76c1fd5e438fe0c111669360cab97d5fa789c6a91c9ea"
+    },
+    {
+      "name": "raw.tar.gz.part-00001",
+      "bytes": 33554432,
+      "sha256": "fafab978a1a6cec622cbf547bc48936cf0d0940b3b112f546dffbb5b2e81e924"
+    },
+    {
+      "name": "raw.tar.gz.part-00002",
+      "bytes": 33554432,
+      "sha256": "14fbaaf3954de4256c16e371a2ad9893d2e5ff8497444dd5d9bef919be0e6552"
+    },
+    {
+      "name": "raw.tar.gz.part-00003",
+      "bytes": 33554432,
+      "sha256": "147b5ed351a1e9dfc27c10bbf878d25a395eb9aad6c487566e30aefef887bd92"
+    },
+    {
+      "name": "raw.tar.gz.part-00004",
+      "bytes": 33554432,
+      "sha256": "168ecb16eb2b0bb9453794ec4b0e59aa8a75ebe0943fb1e3d474954035e442a0"
+    },
+    {
+      "name": "raw.tar.gz.part-00005",
+      "bytes": 33554432,
+      "sha256": "2caf4933a00b2862b34144739aa8cd9024d5be031b052cdcc3290c244625ae45"
+    },
+    {
+      "name": "raw.tar.gz.part-00006",
+      "bytes": 33554432,
+      "sha256": "9bb43b9b12c9c02dbac6bdbd6a88bbf2634113a9c4922003684b2cd3451a3894"
+    },
+    {
+      "name": "raw.tar.gz.part-00007",
+      "bytes": 33554432,
+      "sha256": "9bc22277c89c788c1be181c317cf5155f7346362a924aeb72f7dee7326a37c10"
+    },
+    {
+      "name": "raw.tar.gz.part-00008",
+      "bytes": 33554432,
+      "sha256": "6bd05f90286a726fc5248cf7d29e48541489d0f88d2d5fc800405d06d5869577"
+    },
+    {
+      "name": "raw.tar.gz.part-00009",
+      "bytes": 33554432,
+      "sha256": "65544973eedf3f93affedb0707b8e5a90e976634b8dac9af982eeeccaaaf28ca"
+    },
+    {
+      "name": "raw.tar.gz.part-00010",
+      "bytes": 15253042,
+      "sha256": "b1b9decaf05985f4badce13dbee9ab238c002eda86967b6de8ad2fc3ea2f3bed"
+    }
+  ],
+  "source_manifest": {
+    "run_id": "rq1e-v11-six-ceilings-16w",
+    "utc_started": "2026-10-27T11:09:30.394199+00:00",
+    "dataset_archive_commit": "90920baa018f408725bc58b1570199b163b90a06",
+    "source": "qsimbenchplusplus_mqt_4_14_cpu",
+    "source_path": "/raid/g.bisicchia/qsimbenchplusplus-data/mqt_4_14_cpu",
+    "budgets": [
+      10000,
+      20000,
+      40000,
+      60000,
+      80000,
+      100000
+    ],
+    "repeats": 3,
+    "epsilons": [
+      0.005,
+      0.01
+    ],
+    "subsets_per_size": 4,
+    "subset_mode": "exhaustive",
+    "max_subset_size": 8,
+    "workers": 16,
+    "monitor_interval_seconds": 2.0,
+    "seed": 20261026,
+    "split_seed": 20261026,
+    "protocol": "protocols/RQ1_exhaustive_subsets_v1_1.md",
+    "partial": false,
+    "group_keys": null,
+    "circuit_check": true,
+    "disclaimer": "Synthetic iid stream replay conditioned on recorded noisy counts; no real shot order",
+    "utc_finished": "2026-10-28T00:30:08.343659+00:00",
+    "groups_evaluated": 88,
+    "observations": 31553280,
+    "selected_subsets_per_seed": 247
+  }
+}
