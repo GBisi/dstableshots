@@ -123,3 +123,38 @@ The full 52.6-million-row campaign will produce a large cumulative Git
 history. Benchmark both compute and compressed repository growth before
 launching all shards. Every fragment is <100 MB (32 MiB by default),
 with original-file and archive SHA-256 checksums and restoration support.
+
+## Structural-audit gate (added after the 14-qubit stress test)
+
+Each **new** successfully completed RQ2 source-data shard now calls the
+streaming structural audit before Git archival/publication, and includes its
+`audit.json` in the losslessly published run output. This checks complete
+A/B design cells, all executed shots and pilots, exact-B Experiment A,
+merge-weight freezing, and global stopping on 200-total-shot checkpoints.
+The check is a structural verification, not a scientific or statistical
+significance test.
+
+Before launching any larger shard, verify the new validator and the
+existing **already-published** stress-test data without rerunning it:
+
+```bash
+cd /raid/g.bisicchia/dstableshots
+source .venv/bin/activate
+git switch main
+git pull --ff-only origin main
+python -m compileall -q src scripts tests
+python -m pytest -q tests/test_rq2_audit.py tests/test_rq2_core.py tests/test_raw_archive.py
+python scripts/audit_rq2.py outputs/rq2/rq2-benchmark-ae14-8qpu-60k
+python scripts/publish_raw.py --verify \
+  results/raw_archive/rq2/rq2-benchmark-ae14-8qpu-60k
+```
+
+Expected audit: **one subset, five source seeds, 40 scheduler/merger
+trials and 200 observation records**. The former source shard remains
+untouched; new shards have their audit report captured in their raw
+archives automatically.
+
+Full-experiment gate remains blocked until this verification and
+bounded per-subset-size capacity testing pass. No automatic full 88-group
+scheduling is enabled. Do not run RQ2 auto-publishing from multiple
+shells at once: each successfully completed shard commits to `main`.

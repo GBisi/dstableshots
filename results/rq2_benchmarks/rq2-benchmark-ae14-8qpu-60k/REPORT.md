@@ -18,7 +18,7 @@
   [complete source archive](../../raw_archive/rq2/rq2-benchmark-ae14-8qpu-60k/archive_index.json).
 - The lossless package contains manifest and observations.csv.gz,
   9,504 compressed bytes in one Git fragment. Its indexed SHA-256 is
-  `fetched-from-archive-index` (verify from the archive index rather than copying from this note).
+  `dbed08ad7cc6c1eb90ed77d44645261b89598da41cc17b165a5cb8f653ab32fe` (verify from the archive index rather than copying from this note).
 
 ## Interpretation
 
