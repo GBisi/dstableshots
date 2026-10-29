@@ -39,8 +39,25 @@ A post-hoc extension of RQ1 enumerates **all 247 combinations of 2–8 noisy bac
 
 The [RQ1 follow-up protocol](protocols/RQ1_followup_v1.md) and [execution guide](docs/RQ1_FOLLOWUP_EXECUTION.md) introduce an opt-in [runner](scripts/run_rq1_followup.py) that isolates hierarchical monitoring from local suspension, tests patience five alongside patience three, and adds an offline fixed-at-actual-cost comparator. These are new controls; existing frozen RQ1/RQ1-E results and definitions remain unchanged.
 
-## Next: RQ2
+## RQ2: exhaustive-subset adaptive allocation (implementation pending DGX validation)
 
-Local-convergence-informed **shot reallocation** remains a separate future study under the [original research agenda](RESEARCH_PROTOCOL.md). RQ1 intentionally skips unused local shot reservations rather than reallocating them.
+[Registered RQ2 v1 protocol](protocols/RQ2_v1.md) separates **A: exactly
+equal total-shot budgets** (primary allocation-quality comparison) from
+**B: global stopping at common total-shot checkpoints** (secondary fidelity–
+shot-cost trade-off). It compares static uniform, static pilot-informed,
+DSS-HA local-convergence priority, and VAR-HA marginal sampling-variance
+priority with fixed uniform or pilot-frozen consensus merger weights.
+
+The design covers **all 247 subsets with 2–8 of eight QPUs**, plus eight
+single-QPU controls (255 nonempty subsets), across 88 workload groups.
+It requires more than 52 million observational rows for the full factorial
+configuration, so **only bounded group/subset shards should be tested until
+smoke tests and a resource benchmark pass**. No QSimBench++ RQ2 results
+have yet been generated or validated.
+
+- [Causal allocation core](src/dstableshots/rq2_core.py)
+- [Shard runner](scripts/run_rq2.py)
+- [DGX unit tests, fixture and real-source smoke instructions](docs/RQ2_EXECUTION.md)
+- [Allocation invariance tests](tests/test_rq2_core.py)
 
 Large raw observations are ignored under \`outputs/\`. Only completed, fully validated scientific runs may automatically commit and push compact results under \`results/\`. Protocol changes after viewing held-out outcomes require amendments.
