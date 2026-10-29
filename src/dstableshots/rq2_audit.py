@@ -7,13 +7,13 @@ from __future__ import annotations
 
 import csv
 import gzip
-import hashlib
 import json
 import math
 from itertools import combinations, product
 from pathlib import Path
 
 from .rq0_data import NOISY_BACKENDS
+from .raw_archive import sha256_file
 from .rq2_core import POLICIES, MERGERS
 
 KEY=("dataset_seed","subset","budget","repeat","merger","policy")
@@ -217,5 +217,4 @@ def audit_run(folder: Path) -> dict:
                 shard_range=[start,end],source_seeds=len(source_seeds),
                 unique_subsets=len(found_subsets),trials=n_trials,
                 observations=rows,detector_settings=len(config),
-                sha256_observations=hashlib.sha256(
-                    (folder/"observations.csv.gz").read_bytes()).hexdigest())
+                sha256_observations=sha256_file(folder/"observations.csv.gz"))
