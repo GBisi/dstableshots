@@ -1,0 +1,78 @@
+{
+  "format": "dstableshots-raw-targz-v1",
+  "rq": "rq0",
+  "run_id": "rq0-v1-full-4w",
+  "source_path": "outputs/rq0/rq0-v1-full-4w",
+  "note": "Lossless bytes; concat all parts in order, then tar -xzf",
+  "original_files": [
+    {
+      "path": "manifest.json",
+      "bytes": 878,
+      "sha256": "f2ad652606884a5580ce942b01263970f221c5422b80f60c2c0e19e4e75d7b0d"
+    },
+    {
+      "path": "observations.csv.gz",
+      "bytes": 106480378,
+      "sha256": "a7c8ddcc817ce43818626075a440511e95cd0be6fba119e3ba9f56aa4840bc0e"
+    },
+    {
+      "path": "reference_diagnostics.json",
+      "bytes": 16161,
+      "sha256": "acbd8761f1948fc59b1a1de5ffcc6a7509c5c821024c8da1fdff90f6f57f424d"
+    }
+  ],
+  "archive_sha256": "b6c7d3641bb07943ded8d0b696fc5b2701010a7f2c068198264437c2fac8f09e",
+  "archive_bytes": 106484265,
+  "parts": [
+    {
+      "name": "raw.tar.gz.part-00000",
+      "bytes": 33554432,
+      "sha256": "2faefc717170031f86fc33f227a35f9205df09a2209c1757efc74876b9403f60"
+    },
+    {
+      "name": "raw.tar.gz.part-00001",
+      "bytes": 33554432,
+      "sha256": "76cf0255741a5510fc33957984431eefacaa80954ceb0e50a9937603c081d7f3"
+    },
+    {
+      "name": "raw.tar.gz.part-00002",
+      "bytes": 33554432,
+      "sha256": "3fbf070f9d6d11101686083f2b2d79ef315d05011085cc6b928cc57864ac7606"
+    },
+    {
+      "name": "raw.tar.gz.part-00003",
+      "bytes": 5820969,
+      "sha256": "50b408b9bacbe601f21a70e0b62b08746d44575d7fd578d9ad43934563f7e3ff"
+    }
+  ],
+  "source_manifest": {
+    "run_id": "rq0-v1-full-4w",
+    "utc_started": "2026-10-26T13:33:20.903356+00:00",
+    "source": "qsimbenchplusplus_mqt_4_14_cpu",
+    "source_path": "/raid/g.bisicchia/qsimbenchplusplus-data/mqt_4_14_cpu",
+    "dataset_archive_commit": "90920baa018f408725bc58b1570199b163b90a06",
+    "budgets": [
+      2000,
+      10000,
+      40000
+    ],
+    "repeats": 3,
+    "min_subset": 2,
+    "max_subset": 4,
+    "lambda_consensus": 5.0,
+    "shrinkage": 0.5,
+    "random_seed": 20261026,
+    "split_seed": 20261026,
+    "reference": "exact ideal per seed; pooled 500k secondary if equivalent",
+    "cost": "total target-circuit shots across all QPUs",
+    "partial": false,
+    "workers": 4,
+    "monitor_interval_seconds": 2.0,
+    "circuit_check": true,
+    "protocol": "protocols/RQ0_v1.md",
+    "utc_finished": "2026-10-26T13:51:14.364956+00:00",
+    "groups_evaluated": 88,
+    "scenarios": 1219680,
+    "observations": 4910400
+  }
+}
