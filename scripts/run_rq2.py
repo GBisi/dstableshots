@@ -16,6 +16,7 @@ from dstableshots.rq0_data import fixture_groups, qsimbench_groups, references_a
 from dstableshots.rq1_core import sample_stream
 from dstableshots.rq2_core import MERGERS, POLICIES, simulate_allocation
 from dstableshots.raw_archive import archive_and_publish
+from dstableshots.rq2_audit import audit_run
 
 ROOT=Path(__file__).resolve().parents[1]
 SOURCE_COMMIT="90920baa018f408725bc58b1570199b163b90a06"
@@ -130,6 +131,9 @@ def run(args):
     manifest.update(status="complete",groups_evaluated=1,
                     source_seeds_evaluated=len(counts),observations=rows)
     save_manifest()
+    audit=audit_run(target)
+    (target/"audit.json").write_text(json.dumps(audit,indent=2)+"\n")
+    print(f"RQ2 shard audited: {audit['trials']} trials; {audit['observations']} rows",flush=True)
     print(f"RQ2 shard completed: {target}; rows={rows}",flush=True)
     if args.dataset:
         archive,sha=archive_and_publish(ROOT,target,"rq2",args.run_id)
