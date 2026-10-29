@@ -34,3 +34,32 @@ The runner intentionally has no --publish switch. Its raw results are written un
 ## Interpretation
 
 Under the fixed-weight synchronized configuration, H-monitor is analytically equivalent to G; comparing them is a validation check, not an independent stopping contrast. H-pause versus G isolates the local pausing mechanism. Each policy also receives a retrospective, exactly equal-total-shot F-cost comparator using shared stream prefixes. F-cost's shot budget depends on the adaptive outcome and **cannot be treated as a deployable fixed policy**. All comparisons use exact ideal distribution only for evaluation. The 200-shot/device pilot is included in cost and consensus weights are frozen. Primary fidelity outcome: policy ideal TVD minus F-cost ideal TVD. Report confidence intervals using algorithm-size clusters, and evaluate the H-monitor/G and H-pause/H-monitor paired contrasts with shared trial keys.
+
+
+## Report completed full run (local only; no GitHub Actions)
+
+A completed run already exists in outputs/rq1_followup/rq1f-2policy-full
+(1,013,760 observations; 88 groups). Do not rerun.
+
+Use the offline analyzer to validate paired rows and produce a compact report
+inside an ignored preview directory. It will reject incomplete or corrupted
+input; preview destination must be new.
+
+~~~bash
+cd /raid/g.bisicchia/dstableshots
+source .venv/bin/activate
+python -m pytest -q tests/test_rq1_followup_report.py
+python scripts/report_rq1_followup.py \
+  --input-dir outputs/rq1_followup/rq1f-2policy-full \
+  --output-dir outputs/rq1_followup/rq1f-2policy-full/report_preview \
+  --bootstrap 1200
+cat outputs/rq1_followup/rq1f-2policy-full/report_preview/REPORT.md
+~~~
+
+The output package contains REPORT.md, summary.csv, paired_effects.csv,
+stratified.csv and manifest.json. Inspect scientifically before publishing.
+
+Once reviewed, manually copy only those files under
+results/rq1_followup/rq1f-2policy-full and stage that exact directory,
+then review git diff --cached before committing to the research branch.
+Never use git add .; do not stage existing RQ1-E outputs or runlogs.
