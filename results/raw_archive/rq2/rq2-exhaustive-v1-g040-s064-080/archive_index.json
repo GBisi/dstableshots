@@ -1,0 +1,82 @@
+{
+  "format": "dstableshots-raw-targz-v1",
+  "rq": "rq2",
+  "run_id": "rq2-exhaustive-v1-g040-s064-080",
+  "source_path": "outputs/rq2/rq2-exhaustive-v1-g040-s064-080",
+  "note": "Lossless bytes; concat all parts in order, then tar -xzf",
+  "original_files": [
+    {
+      "path": "audit.json",
+      "bytes": 320,
+      "sha256": "d546bd0998c537e04f58469998de40ce71966cf85d91af54024062f0d1811d82"
+    },
+    {
+      "path": "manifest.json",
+      "bytes": 1016,
+      "sha256": "2311d4f170ae3ded004fe6a8c98d3d1afaa385630a7e16c27b29aca128f9e39f"
+    },
+    {
+      "path": "observations.csv.gz",
+      "bytes": 678313,
+      "sha256": "445629efa02ba400e574e191c05af5c780152546b7445e0dc311acd56c4e3c49"
+    }
+  ],
+  "archive_sha256": "3723c93b1df8e6e0e974df647a3cfd43559b5eb90288ca73fabec88ee8b61b58",
+  "archive_bytes": 671489,
+  "parts": [
+    {
+      "name": "raw.tar.gz.part-00000",
+      "bytes": 671489,
+      "sha256": "3723c93b1df8e6e0e974df647a3cfd43559b5eb90288ca73fabec88ee8b61b58"
+    }
+  ],
+  "source_manifest": {
+    "run_id": "rq2-exhaustive-v1-g040-s064-080",
+    "protocol": "protocols/RQ2_v1.md",
+    "dataset": "/raid/g.bisicchia/qsimbenchplusplus-data/mqt_4_14_cpu",
+    "source_commit": "90920baa018f408725bc58b1570199b163b90a06",
+    "group_index": 40,
+    "subset_start": 64,
+    "subset_count": 16,
+    "budgets": [
+      10000,
+      20000,
+      40000,
+      60000
+    ],
+    "repeats": 3,
+    "epsilons": [
+      0.005,
+      0.01
+    ],
+    "patience": [
+      3,
+      5
+    ],
+    "policies": [
+      "static_uniform",
+      "static_pilot",
+      "DSS_HA",
+      "VAR_HA"
+    ],
+    "mergers": [
+      "uniform",
+      "consensus_frozen"
+    ],
+    "seed": 20261029,
+    "record_traces": false,
+    "code_commit": "070dee857382e335c3e591311985ff35ce66c491",
+    "status": "complete",
+    "partial": true,
+    "note": "Synthetic iid replay, not live QPU streams",
+    "algorithm": "qaoa",
+    "qubits": 11,
+    "source_qpus": 8,
+    "possible_subsets": 255,
+    "selected_subsets": 16,
+    "subset_end_exclusive": 80,
+    "groups_evaluated": 1,
+    "source_seeds_evaluated": 5,
+    "observations": 38400
+  }
+}
