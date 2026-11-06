@@ -2,6 +2,16 @@
 
 Research into **ideal output-distribution fidelity versus total executed shots** for heterogeneous noisy quantum backends. Latency, queues, financial cost and provider pricing are out of scope.
 
+## Current scientific status (reviewed 2026-11-06)
+
+**RQ0, RQ1, RQ1-E, RQ1 mechanism follow-up, and RQ2 have completed source-data results.** RQ1-E and RQ2 are exploratory / post-hoc, not independent confirmations. The objective remains **ideal-output TVD versus total executed shots**, alongside **signed degradation relative to paired full-budget ideal TVD** (a separate fidelity-preservation metric). No calibration circuits, latency or provider pricing are part of these studies.
+
+- [Evidence synthesis, limitations, and corrective decisions](docs/EVIDENCE_SYNTHESIS_2026-11-06.md)
+- [QPU identity and combination analysis guide](docs/QPU_MEMBERSHIP_REVIEW.md)
+- [Prospective local-information validation protocol — draft](protocols/RQ2_LOCAL_INFORMATION_CONFIRMATION_v1.md)
+
+**No wholesale rerun of RQ0 or RQ1 is recommended.** RQ0 exhausts sizes 2–4; RQ1-E exhausts sizes 2–8. More QPU subsets in RQ0 would test a *different* continuously recomputed aggregation experiment, not repair an RQ1 coverage gap.
+
 ## RQ0: completed and published
 
 The calibration-free aggregation study evaluated uniform merging, count pooling, TVD consensus and robust consensus on QSimBench++'s eight noisy fake backends.
@@ -39,30 +49,18 @@ A post-hoc extension of RQ1 enumerates **all 247 combinations of 2–8 noisy bac
 
 The [RQ1 follow-up protocol](protocols/RQ1_followup_v1.md) and [execution guide](docs/RQ1_FOLLOWUP_EXECUTION.md) introduce an opt-in [runner](scripts/run_rq1_followup.py) that isolates hierarchical monitoring from local suspension, tests patience five alongside patience three, and adds an offline fixed-at-actual-cost comparator. These are new controls; existing frozen RQ1/RQ1-E results and definitions remain unchanged.
 
-## RQ2: exhaustive-subset adaptive allocation (fixture and source smoke passed)
+## RQ2: exhaustive-subset adaptive allocation — completed; exploratory
 
-[Registered RQ2 v1 protocol](protocols/RQ2_v1.md) separates **A: exactly
-equal total-shot budgets** (primary allocation-quality comparison) from
-**B: global stopping at common total-shot checkpoints** (secondary fidelity–
-shot-cost trade-off). It compares static uniform, static pilot-informed,
-DSS-HA local-convergence priority, and VAR-HA marginal sampling-variance
-priority with fixed uniform or pilot-frozen consensus merger weights.
+The [frozen RQ2 protocol](protocols/RQ2_v1.md) separates **A: exactly matched total-shot budgets** from **B: global stopping with common total-shot checkpoints**. Four schedulers are compared: static uniform, static pilot, DSS-HA local-change priority, and VAR-HA variance-reduction priority. Fixed weights are uniform or pilot-frozen consensus; 200 pilot shots per QPU count towards the budget.
 
-The design covers **all 247 subsets with 2–8 of eight QPUs**, plus eight
-single-QPU controls (255 nonempty subsets), across 88 workload groups.
-It requires more than 52 million observational rows for the full factorial
-configuration, so **only bounded group/subset shards should be tested until
-smoke tests and a resource benchmark pass**. No QSimBench++ RQ2 results
-have been generated for the bounded single-pair smoke test (120 observations),
-which passed local/DGX integration tests. The full RQ2 source campaign
-has not been run. The resumable campaign controller is registered and
-awaits DGX unit tests and a one-shard end-to-end smoke test.
+**Status 2026-11-06:** Full 88-group / 255-nonempty-subset design and analysis complete: **52,588,800 policy observation rows** (not independent hardware executions); [analysis manifest](results/rq2/rq2-exhaustive-v1/analysis_manifest.json) records `status: complete`. See [RQ2 results](results/rq2/rq2-exhaustive-v1/REPORT.md), [fixed-budget comparisons](results/rq2/rq2-exhaustive-v1/fixed_paired_effects.csv), and [stopping frontier](results/rq2/rq2-exhaustive-v1/stopping_frontier.csv). All findings are **exploratory** because the archive was already inspected in earlier studies.
 
-- [Causal allocation core](src/dstableshots/rq2_core.py)
-- [Shard runner](scripts/run_rq2.py)
-- [DGX unit tests, fixture and real-source smoke instructions](docs/RQ2_EXECUTION.md)
-- [Allocation invariance tests](tests/test_rq2_core.py)
-- [Resumable, 1,408-shard campaign controller and capacity gates](docs/RQ2_CAMPAIGN.md)
+At 40k total shots with frozen consensus, mean ideal TVD for static uniform / DSS-HA / VAR-HA / static pilot is respectively **0.271821 / 0.271768 / 0.271763 / 0.271760**. Local-change allocation does not outperform simpler variance-aware baselines. Global stopping saves ~42% of total shots for this setting, with a small average increase in ideal TVD but nonzero adverse tails. Keep *absolute ideal fidelity* separate from *degradation relative to matched full-budget fidelity*.
+
+**Important raw split-label correction:** 29 RQ2 workload labels in original archived run CSVs used the replay RNG seed rather than the RQ1 split seed. The published analysis corrects this using [corrected_split_labels.csv](results/rq2/rq2-exhaustive-v1/corrected_split_labels.csv) and [workload_splits.csv](results/rq2/rq2-exhaustive-v1/workload_splits.csv). Use **corrected analysis labels**, never uncorrected raw `split` fields. Immutable raw results are not rewritten.
+
+- [Allocation core](src/dstableshots/rq2_core.py), [original shard runner](scripts/run_rq2.py), [auditing](src/dstableshots/rq2_audit.py), [campaign execution guide](docs/RQ2_CAMPAIGN.md)
+- [Prospective study of incremental local convergence value](protocols/RQ2_LOCAL_INFORMATION_CONFIRMATION_v1.md)
 
 Raw run files remain under the ignored \`outputs/\` working directory,
 while **all files of each successfully completed real-source run** are

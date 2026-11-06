@@ -1,4 +1,4 @@
-> **Protocol status update (2026-10-26):** The provisional RQ0 and RQ1 designs below have been superseded by the frozen protocols [RQ0_v1](protocols/RQ0_v1.md) and [RQ1_v1](protocols/RQ1_v1.md). RQ0 has completed experimental results; RQ1 scripts and CPU/RAM profiling are now registered, but the full RQ1 dataset run has not yet been executed. RQ2 remains proposed. Scientific objectives remain ideal fidelity and total executed shots only.
+> **Current status (2026-11-06):** This is the original archival v0.1 proposal, **not the live source of protocol status**. Frozen RQ0 and RQ1, exhaustive RQ1-E, and RQ2 have completed results; RQ1-E and RQ2 remain exploratory. For current conclusions and corrective decisions see [evidence synthesis](docs/EVIDENCE_SYNTHESIS_2026-11-06.md); for a proposed independent confirmation see [RQ2 local-information draft](protocols/RQ2_LOCAL_INFORMATION_CONFIRMATION_v1.md). Historical language below is preserved unchanged for provenance.
 
 # Distributed StableShots — Research protocol (v0.1)
 
