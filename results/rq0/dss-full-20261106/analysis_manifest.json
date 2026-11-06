@@ -1,0 +1,16 @@
+{
+  "status": "complete",
+  "study": "RQ0v2",
+  "observations": 15713280,
+  "groups": 88,
+  "subset_sizes": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "source_is_exploratory": true
+}
