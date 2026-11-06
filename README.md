@@ -72,6 +72,18 @@ At 40k total shots with frozen consensus, mean ideal TVD for static uniform / DS
 - [Allocation core](src/dstableshots/rq2_core.py), [original shard runner](scripts/run_rq2.py), [auditing](src/dstableshots/rq2_audit.py), [campaign execution guide](docs/RQ2_CAMPAIGN.md)
 - [Prospective study of incremental local convergence value](protocols/RQ2_LOCAL_INFORMATION_CONFIRMATION_v1.md)
 
+## Unified exhaustive campaign runner — implemented, results pending
+
+- **One entrypoint:** [scripts/run_all_campaigns.py](scripts/run_all_campaigns.py).
+- **Complete execution guide and command:** [docs/RUN_ALL_CAMPAIGNS.md](docs/RUN_ALL_CAMPAIGNS.md).
+- **Final streaming analyses:** [scripts/analyze_all_campaigns.py](scripts/analyze_all_campaigns.py).
+- **Focused execution safety tests:** [tests/test_all_campaigns.py](tests/test_all_campaigns.py).
+
+This resumable controller automates **88 RQ0-v2 shards** (15,713,280 policy observations) and **1,408 independent-confirmation shards** (31,553,280 observations), each covering the full 247-subset population across all circuit families and sizes. Every audited completed raw shard is automatically pushed to GitHub main with a commit message **starting with its stage-completion percentage**, e.g. `[001.14% RQ0v2]` or `[000.07% Confirmation]`. Final full-stage scientific reports receive `[100.00% ...]` commits.
+
+**Status:** runner, final-report generators and focused tests are committed, **but these new full campaigns have not yet been executed**. The RQ0 v2 stage can use the restored source dataset. Independent confirmation refuses the inspected source and requires a separately generated/attested new source with different circuit instances and/or backend noise. It cannot be started by merely replaying the original histograms. Use `--stage rq0` now; use `--stage both` once the fresh dataset and provenance are available.
+
+
 Raw run files remain under the ignored \`outputs/\` working directory,
 while **all files of each successfully completed real-source run** are
 losslessly compressed, split into 32-MiB parts, SHA-256 indexed, and
