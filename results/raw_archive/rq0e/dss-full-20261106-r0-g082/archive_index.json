@@ -1,0 +1,85 @@
+{
+  "format": "dstableshots-raw-targz-v1",
+  "rq": "rq0e",
+  "run_id": "dss-full-20261106-r0-g082",
+  "source_path": "outputs/rq0/dss-full-20261106-r0-g082",
+  "note": "Lossless bytes; concat all parts in order, then tar -xzf",
+  "original_files": [
+    {
+      "path": "_local_reports/REPORT.md",
+      "bytes": 483,
+      "sha256": "25d5564e776c6bca6d274bbb90b8754b968898d53b8eed33a646a27b38e90693"
+    },
+    {
+      "path": "_local_reports/resource_summary.json",
+      "bytes": 1431,
+      "sha256": "139ca4d481b3f1b93a433d210b8c3460d9e19be603906e18d098950b44a6500b"
+    },
+    {
+      "path": "_local_reports/resource_timeseries.csv",
+      "bytes": 1184,
+      "sha256": "335b038007b94e974926b2260281253d4460a09b86c338d55a259720ebe530ac"
+    },
+    {
+      "path": "manifest.json",
+      "bytes": 1018,
+      "sha256": "6d6a052e3c5599601513da70ae172c00b519ae869ac6d514eaedfe680dafa468"
+    },
+    {
+      "path": "observations.csv.gz",
+      "bytes": 4694071,
+      "sha256": "17c41988e41808495a17f5aa3bc6f271ed471d996dca22270b8361fa3d36d84f"
+    },
+    {
+      "path": "reference_diagnostics.json",
+      "bytes": 192,
+      "sha256": "f7cb3ddc34cc5ea6f57f3e7da788de7efb2d9e20522810a88d961140adfbff79"
+    }
+  ],
+  "archive_sha256": "e5f9f42a669cef94fd0fcb184314e3f6f3b1057aa7e323132df2e4370048ad10",
+  "archive_bytes": 4697337,
+  "parts": [
+    {
+      "name": "raw.tar.gz.part-00000",
+      "bytes": 4697337,
+      "sha256": "e5f9f42a669cef94fd0fcb184314e3f6f3b1057aa7e323132df2e4370048ad10"
+    }
+  ],
+  "source_manifest": {
+    "run_id": "dss-full-20261106-r0-g082",
+    "utc_started": "2026-11-06T19:43:16.516612+00:00",
+    "source": "qsimbenchplusplus_mqt_4_14_cpu",
+    "source_path": "/raid/g.bisicchia/qsimbenchplusplus-data/mqt_4_14_cpu",
+    "dataset_archive_commit": "90920baa018f408725bc58b1570199b163b90a06",
+    "budgets": [
+      10000,
+      20000,
+      40000,
+      60000,
+      80000,
+      100000
+    ],
+    "repeats": 3,
+    "min_subset": 2,
+    "max_subset": 8,
+    "lambda_consensus": 5.0,
+    "shrinkage": 0.5,
+    "random_seed": 20261026,
+    "split_seed": 20261026,
+    "reference": "exact ideal per seed; pooled 500k secondary if equivalent",
+    "cost": "total target-circuit shots across all QPUs",
+    "partial": false,
+    "workers": 1,
+    "monitor_interval_seconds": 2.0,
+    "circuit_check": true,
+    "study": "v2",
+    "group_index": 82,
+    "defer_publish": true,
+    "protocol": "protocols/RQ0_exhaustive_v2.md",
+    "utc_finished": "2026-11-06T19:44:30.928105+00:00",
+    "groups_evaluated": 1,
+    "scenarios": 44460,
+    "observations": 178560,
+    "status": "complete"
+  }
+}
