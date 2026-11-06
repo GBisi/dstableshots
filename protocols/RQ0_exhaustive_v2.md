@@ -48,6 +48,9 @@ Individual controls: `88 × 5 × 8 backends × 6 budgets × 3 repeats = 63,360`.
 
 ## Execution and publication
 
+**Preferred implementation:** `scripts/run_all_campaigns.py --stage rq0 --execute --max-new-shards 0` with `--rq0-dataset` pointing to the pinned restored archive. The registered full run is split into **88 audited workload-group shards**, each producing **178,560 policy rows**, with a source archive commit starting `[XX.XX% RQ0v2]` and an aggregate scientific report committed at 100%. See `docs/RUN_ALL_CAMPAIGNS.md`. This does not change the v2 statistical design.
+
+
 - Use `scripts/run_rq0.py --study v2` and the frozen grid above. The `--study v1` default retains existing historical RQ0 v1 configuration and its separate full-coverage checks.
 - Smoke tests can use a fixture or bounded groups, but full scientific results require all groups, seeds, subsets, budgets, and repetitions, plus successful original-circuit checks.
 - Raw source results and resulting files must be checksum audited and archived according to the repository's existing publication contract; reports and manifests must reference this v2 protocol, source commit, study version and exact parameter grid.

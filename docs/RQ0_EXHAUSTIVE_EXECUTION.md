@@ -1,5 +1,8 @@
 # RQ0 v2 — exhaustive 247-subset execution and verification
 
+**CURRENT EXECUTION ENTRYPOINT:** [Unified, resumable one-command runbook](RUN_ALL_CAMPAIGNS.md) and `scripts/run_all_campaigns.py`. This automatically audits/pushes 88 individual group archives with commit subjects starting with completion percentages, and publishes a whole-campaign analysis after full coverage. The one-shot RQ0 command below is retained as a legacy/manual alternative; it does **not** implement percent-first per-shard progress commits and is not the preferred full-scale workflow.
+
+
 **Scientific status:** Registered exploratory extension only, no completed v2 results yet. Historical RQ0 v1 outputs and protocol are immutable. The full study covers eight algorithms × 4–14 qubits × five source seeds × every one of 247 2–8 QPU subsets, all six total-shot budgets, two allocation modes, three synthetic replay draws and four merging policies.
 
 ## 1. Local code and fixture checks
