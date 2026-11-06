@@ -13,6 +13,7 @@ import fcntl
 import gzip
 import hashlib
 import json
+import shutil
 import re
 import subprocess
 import sys
@@ -297,6 +298,15 @@ def publish_shard(shard, args, source_id):
 def finish_stage(shards, args, stage):
     stage_path = ROOT / "results" / ("rq0" if stage == "rq0" else "confirmation") / args.campaign_id
     if (stage_path / "REPORT.md").exists():
+        artifact=(stage_path / "REPORT.md").relative_to(ROOT).as_posix()
+        if git("cat-file","-e","HEAD:"+artifact,check=False).returncode==0:
+            preflight()
+            return
+        preflight()
+        publish_results(ROOT,stage_path,
+            commit_message=f"[100.00% {'RQ0v2' if stage=='rq0' else 'Confirmation'}] "
+                           f"results: recover complete {stage} report {args.campaign_id}")
+        preflight()
         return
     for shard in shards:
         if not archive_path(shard).exists() or not published(shard):
@@ -310,6 +320,10 @@ def finish_stage(shards, args, stage):
         "--stage",stage,"--campaign-id",args.campaign_id
     ]
     subprocess.run(command,cwd=ROOT,check=True)
+    if stage == "confirmation":
+        # Publish the attestation along with the scientific report.
+        shutil.copyfile(args.confirmation_provenance,
+                        stage_path / "source_provenance.json")
     from dstableshots.git_publish import publish_results
     publish_results(ROOT,stage_path,
         commit_message=f"[100.00% {'RQ0v2' if stage=='rq0' else 'Confirmation'}] "
@@ -352,6 +366,12 @@ def main():
         return
     if not args.rq0_dataset.is_dir():
         raise FileNotFoundError(args.rq0_dataset)
+    # Fail early rather than running a massive archival campaign with untested code.
+    subprocess.run([sys.executable,"-m","pytest","-q",
+                    "tests/test_all_campaigns.py",
+                    "tests/test_rq0_exhaustive.py",
+                    "tests/test_rq0_core.py",
+                    "tests/test_rq2_core.py"],cwd=ROOT,check=True)
     independent=None
     if args.stage in ("confirmation","both"):
         independent=verify_provenance(args)
