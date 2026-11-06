@@ -2,6 +2,8 @@
 
 **Status:** Existing-data analysis guide; no new QPU simulations, no oracle selection, and no causal backend-quality guarantee.
 
+**Latest completed descriptive composition analysis:** [QPU add-one and allocation-scaling report](../results/composition/composition-review-2026-11-06/REPORT.md). It evaluates named device additions in the full RQ1-E 247-subset universe and shows the RQ2 high-M budget interaction. [Single-QPU backend breakdown](QPU_SINGLETON_BENCHMARK_ANALYSIS_2026-11-06.md). The new RQ0 v2 uses all 247 subsets but **has not yet been executed**.
+
 ### What is already exhaustive?
 
 - RQ0: all **154** subsets of sizes 2–4; mixture weights estimated using target-circuit measurements, *not* 200-shot frozen pilots.

@@ -8,6 +8,8 @@ Research into **ideal output-distribution fidelity versus total executed shots**
 
 - [Evidence synthesis, limitations, and corrective decisions](docs/EVIDENCE_SYNTHESIS_2026-11-06.md)
 - [QPU identity and combination analysis guide](docs/QPU_MEMBERSHIP_REVIEW.md)
+- [Completed existing-data QPU composition / RQ2 scaling reanalysis](results/composition/composition-review-2026-11-06/REPORT.md)
+- [Completed fixed single-QPU backend evidence](docs/QPU_SINGLETON_BENCHMARK_ANALYSIS_2026-11-06.md)
 - [Prospective local-information validation protocol — draft](protocols/RQ2_LOCAL_INFORMATION_CONFIRMATION_v1.md)
 
 **No wholesale rerun of RQ0 or RQ1 is recommended.** RQ0 exhausts sizes 2–4; RQ1-E exhausts sizes 2–8. More QPU subsets in RQ0 would test a *different* continuously recomputed aggregation experiment, not repair an RQ1 coverage gap.
