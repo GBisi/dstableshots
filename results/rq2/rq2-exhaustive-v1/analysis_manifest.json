@@ -1,0 +1,51 @@
+{
+  "status": "complete",
+  "campaign": "rq2-exhaustive-v1",
+  "groups": 88,
+  "group_range": [
+    0,
+    88
+  ],
+  "subset_stop": 255,
+  "partial": false,
+  "source_root": "/raid/g.bisicchia/dstableshots/outputs/rq2",
+  "observations": 52588800,
+  "paired_units": 2692800,
+  "expected_full_observations": 52588800,
+  "source_commit": "90920baa018f408725bc58b1570199b163b90a06",
+  "split_seed": 20261026,
+  "analysis_code_commit": "76c96f2e394a27cdf718f8b79f3cc9650e61ece1",
+  "python_version": "3.10.12",
+  "numpy_version": "2.2.6",
+  "corrected_workload_labels": 29,
+  "observed_splits": [
+    "test",
+    "validation"
+  ],
+  "bootstrap": {
+    "cluster": "algorithm+qubits",
+    "draws": 1200,
+    "seed": 20261105,
+    "method": "cluster resampling, count-weighted pooled estimate",
+    "interval": "unadjusted 2.5th to 97.5th percentiles"
+  },
+  "quantiles": "histogram estimates to 0.0001 TVD; shot quantiles exact to 50 shots",
+  "files": {
+    "fixed_policy_summary.csv": 816,
+    "fixed_paired_effects.csv": 1152,
+    "fixed_by_algorithm.csv": 768,
+    "fixed_by_workload.csv": 4224,
+    "fixed_by_exact_subset.csv": 11856,
+    "stopping_frontier.csv": 3264,
+    "stopping_vs_fixed.csv": 3264,
+    "workload_splits.csv": 88,
+    "corrected_split_labels.csv": 29
+  },
+  "notes": [
+    "Exploratory conditional-iid replay, not chronological QPU data",
+    "Fixed A comparisons are shot matched; B-vs-fixed is same-policy cost/fidelity",
+    "Within-subset two-QPU mergers are redundant: never treat as independent",
+    "Cluster bootstrap does not correct post-hoc multiplicity",
+    "Stored split labels were corrected using RQ1 algorithm-size seed"
+  ]
+}

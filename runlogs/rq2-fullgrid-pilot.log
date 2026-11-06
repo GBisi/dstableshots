@@ -1,0 +1,31 @@
+{
+  "campaign_id": "rq2-fullgrid-pilot-g10-s095",
+  "mode": "EXECUTE",
+  "number_of_shards": 1,
+  "expected_total_observations": 2400,
+  "first": {
+    "group": 10,
+    "start": 95,
+    "count": 1,
+    "run_id": "rq2-fullgrid-pilot-g10-s095-g010-s095-096"
+  },
+  "last": {
+    "group": 10,
+    "start": 95,
+    "count": 1,
+    "run_id": "rq2-fullgrid-pilot-g10-s095-g010-s095-096"
+  },
+  "max_new_shards": 1
+}
+EXECUTING rq2-fullgrid-pilot-g10-s095-g010-s095-096
+Completed ae/14; 1 subsets; 2400 rows
+RQ2 shard audited: 480 trials; 2400 rows
+RQ2 shard completed: /raid/g.bisicchia/dstableshots/outputs/rq2/rq2-fullgrid-pilot-g10-s095-g010-s095-096; rows=2400
+Raw archive pushed to main: /raid/g.bisicchia/dstableshots/results/raw_archive/rq2/rq2-fullgrid-pilot-g10-s095-g010-s095-096 b0a4d7a285fa28bd11cf3a82b1dc6a13f3612d0a
+rq2-fullgrid-pilot-g10-s095-g010-s095-096: completed-and-pushed; new/recovered=1, verified-existing=0
+{
+  "new_or_recovered": 1,
+  "skipped": 0,
+  "total_planned": 1,
+  "progress": "/raid/g.bisicchia/dstableshots/outputs/rq2_campaigns/rq2-fullgrid-pilot-g10-s095/progress.jsonl"
+}

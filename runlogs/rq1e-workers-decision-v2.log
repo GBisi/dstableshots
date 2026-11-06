@@ -1,0 +1,121 @@
+Running: /raid/g.bisicchia/dstableshots/.venv/bin/python /raid/g.bisicchia/dstableshots/scripts/run_rq1.py --dataset /raid/g.bisicchia/qsimbenchplusplus-data/mqt_4_14_cpu --subset-mode exhaustive --max-subset-size 8 --group-keys ae/4,ae/9,ae/14,bv/4,bv/9,bv/14,dj/4,dj/9,dj/14,qaoa/4,qaoa/9,qaoa/14,qft/4,qft/9,qft/14,qnn/4,qnn/9,qnn/14,randomcircuit/4,randomcircuit/9,randomcircuit/14,vqe_real_amp/4,vqe_real_amp/9,vqe_real_amp/14 --run-id rq1e-workers-decision-v2-4w --workers 4 --budgets 10000 --repeats 1 --epsilons 0.005 --monitor-interval 2
+RQ1 subset mode: exhaustive; workers: 4; max subset size: 8
+[1] ae/4 rows=9960
+[2] ae/9 rows=9960
+[3] ae/14 rows=9960
+[4] bv/4 rows=9960
+[5] bv/9 rows=9960
+[6] bv/14 rows=9960
+[7] dj/4 rows=9960
+[8] dj/9 rows=9960
+[9] dj/14 rows=9960
+[10] qaoa/4 rows=9960
+[11] qaoa/9 rows=9960
+[12] qaoa/14 rows=9960
+[13] qft/4 rows=9960
+[14] qft/9 rows=9960
+[15] qft/14 rows=9960
+[16] qnn/4 rows=9960
+[17] qnn/9 rows=9960
+[18] qnn/14 rows=9960
+[19] randomcircuit/4 rows=9960
+[20] randomcircuit/9 rows=9960
+[21] randomcircuit/14 rows=9960
+[22] vqe_real_amp/4 rows=9960
+[23] vqe_real_amp/9 rows=9960
+[24] vqe_real_amp/14 rows=9960
+Analyzed 100 circuit/seed/budget/replay units
+Exhaustive analysis complete: /raid/g.bisicchia/dstableshots/results/rq1_exhaustive/rq1e-workers-decision-v2-4w
+Complete: 239040 rows; results: /raid/g.bisicchia/dstableshots/results/rq1_exhaustive/rq1e-workers-decision-v2-4w
+Running: /raid/g.bisicchia/dstableshots/.venv/bin/python /raid/g.bisicchia/dstableshots/scripts/run_rq1.py --dataset /raid/g.bisicchia/qsimbenchplusplus-data/mqt_4_14_cpu --subset-mode exhaustive --max-subset-size 8 --group-keys ae/4,ae/9,ae/14,bv/4,bv/9,bv/14,dj/4,dj/9,dj/14,qaoa/4,qaoa/9,qaoa/14,qft/4,qft/9,qft/14,qnn/4,qnn/9,qnn/14,randomcircuit/4,randomcircuit/9,randomcircuit/14,vqe_real_amp/4,vqe_real_amp/9,vqe_real_amp/14 --run-id rq1e-workers-decision-v2-8w --workers 8 --budgets 10000 --repeats 1 --epsilons 0.005 --monitor-interval 2
+RQ1 subset mode: exhaustive; workers: 8; max subset size: 8
+[1] ae/4 rows=9960
+[2] ae/9 rows=9960
+[3] ae/14 rows=9960
+[4] bv/4 rows=9960
+[5] bv/9 rows=9960
+[6] bv/14 rows=9960
+[7] dj/4 rows=9960
+[8] dj/9 rows=9960
+[9] dj/14 rows=9960
+[10] qaoa/4 rows=9960
+[11] qaoa/9 rows=9960
+[12] qaoa/14 rows=9960
+[13] qft/4 rows=9960
+[14] qft/9 rows=9960
+[15] qft/14 rows=9960
+[16] qnn/4 rows=9960
+[17] qnn/9 rows=9960
+[18] qnn/14 rows=9960
+[19] randomcircuit/4 rows=9960
+[20] randomcircuit/9 rows=9960
+[21] randomcircuit/14 rows=9960
+[22] vqe_real_amp/4 rows=9960
+[23] vqe_real_amp/9 rows=9960
+[24] vqe_real_amp/14 rows=9960
+Analyzed 100 circuit/seed/budget/replay units
+Exhaustive analysis complete: /raid/g.bisicchia/dstableshots/results/rq1_exhaustive/rq1e-workers-decision-v2-8w
+Complete: 239040 rows; results: /raid/g.bisicchia/dstableshots/results/rq1_exhaustive/rq1e-workers-decision-v2-8w
+Running: /raid/g.bisicchia/dstableshots/.venv/bin/python /raid/g.bisicchia/dstableshots/scripts/run_rq1.py --dataset /raid/g.bisicchia/qsimbenchplusplus-data/mqt_4_14_cpu --subset-mode exhaustive --max-subset-size 8 --group-keys ae/4,ae/9,ae/14,bv/4,bv/9,bv/14,dj/4,dj/9,dj/14,qaoa/4,qaoa/9,qaoa/14,qft/4,qft/9,qft/14,qnn/4,qnn/9,qnn/14,randomcircuit/4,randomcircuit/9,randomcircuit/14,vqe_real_amp/4,vqe_real_amp/9,vqe_real_amp/14 --run-id rq1e-workers-decision-v2-12w --workers 12 --budgets 10000 --repeats 1 --epsilons 0.005 --monitor-interval 2
+RQ1 subset mode: exhaustive; workers: 12; max subset size: 8
+[1] ae/4 rows=9960
+[2] ae/9 rows=9960
+[3] ae/14 rows=9960
+[4] bv/4 rows=9960
+[5] bv/9 rows=9960
+[6] bv/14 rows=9960
+[7] dj/4 rows=9960
+[8] dj/9 rows=9960
+[9] dj/14 rows=9960
+[10] qaoa/4 rows=9960
+[11] qaoa/9 rows=9960
+[12] qaoa/14 rows=9960
+[13] qft/4 rows=9960
+[14] qft/9 rows=9960
+[15] qft/14 rows=9960
+[16] qnn/4 rows=9960
+[17] qnn/9 rows=9960
+[18] qnn/14 rows=9960
+[19] randomcircuit/4 rows=9960
+[20] randomcircuit/9 rows=9960
+[21] randomcircuit/14 rows=9960
+[22] vqe_real_amp/4 rows=9960
+[23] vqe_real_amp/9 rows=9960
+[24] vqe_real_amp/14 rows=9960
+Analyzed 100 circuit/seed/budget/replay units
+Exhaustive analysis complete: /raid/g.bisicchia/dstableshots/results/rq1_exhaustive/rq1e-workers-decision-v2-12w
+Complete: 239040 rows; results: /raid/g.bisicchia/dstableshots/results/rq1_exhaustive/rq1e-workers-decision-v2-12w
+Running: /raid/g.bisicchia/dstableshots/.venv/bin/python /raid/g.bisicchia/dstableshots/scripts/run_rq1.py --dataset /raid/g.bisicchia/qsimbenchplusplus-data/mqt_4_14_cpu --subset-mode exhaustive --max-subset-size 8 --group-keys ae/4,ae/9,ae/14,bv/4,bv/9,bv/14,dj/4,dj/9,dj/14,qaoa/4,qaoa/9,qaoa/14,qft/4,qft/9,qft/14,qnn/4,qnn/9,qnn/14,randomcircuit/4,randomcircuit/9,randomcircuit/14,vqe_real_amp/4,vqe_real_amp/9,vqe_real_amp/14 --run-id rq1e-workers-decision-v2-16w --workers 16 --budgets 10000 --repeats 1 --epsilons 0.005 --monitor-interval 2
+RQ1 subset mode: exhaustive; workers: 16; max subset size: 8
+[1] ae/4 rows=9960
+[2] ae/9 rows=9960
+[3] ae/14 rows=9960
+[4] bv/4 rows=9960
+[5] bv/9 rows=9960
+[6] bv/14 rows=9960
+[7] dj/4 rows=9960
+[8] dj/9 rows=9960
+[9] dj/14 rows=9960
+[10] qaoa/4 rows=9960
+[11] qaoa/9 rows=9960
+[12] qaoa/14 rows=9960
+[13] qft/4 rows=9960
+[14] qft/9 rows=9960
+[15] qft/14 rows=9960
+[16] qnn/4 rows=9960
+[17] qnn/9 rows=9960
+[18] qnn/14 rows=9960
+[19] randomcircuit/4 rows=9960
+[20] randomcircuit/9 rows=9960
+[21] randomcircuit/14 rows=9960
+[22] vqe_real_amp/4 rows=9960
+[23] vqe_real_amp/9 rows=9960
+[24] vqe_real_amp/14 rows=9960
+Analyzed 100 circuit/seed/budget/replay units
+Exhaustive analysis complete: /raid/g.bisicchia/dstableshots/results/rq1_exhaustive/rq1e-workers-decision-v2-16w
+Complete: 239040 rows; results: /raid/g.bisicchia/dstableshots/results/rq1_exhaustive/rq1e-workers-decision-v2-16w
+Benchmark report: /raid/g.bisicchia/dstableshots/outputs/rq1_worker_benchmarks/rq1e-workers-decision-v2/worker_comparison.csv
+{"workers": 4, "run_id": "rq1e-workers-decision-v2-4w", "groups": 24, "observations": 239040, "scientific_sha256": "2d48c3cdd192a41c001d2aa74020de14b052e52a5a7b320471942b84721729e8", "wall_seconds": 440.809, "observations_per_second": 542.28, "average_job_cpu_cores": 3.0071, "peak_sampled_job_cpu_cores": 7.95, "average_job_rss_mib": 2358.845, "peak_sampled_job_rss_mib": 3825.301, "average_host_cpu_pct": 45.1889, "peak_host_cpu_pct": 92.2, "min_host_available_gib": 694.18}
+{"workers": 8, "run_id": "rq1e-workers-decision-v2-8w", "groups": 24, "observations": 239040, "scientific_sha256": "2d48c3cdd192a41c001d2aa74020de14b052e52a5a7b320471942b84721729e8", "wall_seconds": 333.102, "observations_per_second": 717.62, "average_job_cpu_cores": 4.3087, "peak_sampled_job_cpu_cores": 13.213, "average_job_rss_mib": 2767.5828, "peak_sampled_job_rss_mib": 4616.551, "average_host_cpu_pct": 56.3603, "peak_host_cpu_pct": 62.6, "min_host_available_gib": 691.589}
+{"workers": 12, "run_id": "rq1e-workers-decision-v2-12w", "groups": 24, "observations": 239040, "scientific_sha256": "2d48c3cdd192a41c001d2aa74020de14b052e52a5a7b320471942b84721729e8", "wall_seconds": 183.272, "observations_per_second": 1304.29, "average_job_cpu_cores": 6.9925, "peak_sampled_job_cpu_cores": 15.28, "average_job_rss_mib": 2387.4892, "peak_sampled_job_rss_mib": 5008.984, "average_host_cpu_pct": 42.7792, "peak_host_cpu_pct": 50.1, "min_host_available_gib": 702.719}
+{"workers": 16, "run_id": "rq1e-workers-decision-v2-16w", "groups": 24, "observations": 239040, "scientific_sha256": "2d48c3cdd192a41c001d2aa74020de14b052e52a5a7b320471942b84721729e8", "wall_seconds": 166.886, "observations_per_second": 1432.36, "average_job_cpu_cores": 7.5648, "peak_sampled_job_cpu_cores": 18.274, "average_job_rss_mib": 2764.2933, "peak_sampled_job_rss_mib": 5323.09, "average_host_cpu_pct": 43.6162, "peak_host_cpu_pct": 72.4, "min_host_available_gib": 765.042}

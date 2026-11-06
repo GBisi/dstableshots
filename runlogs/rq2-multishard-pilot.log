@@ -1,0 +1,43 @@
+{
+  "campaign_id": "rq2-campaign-pilot-g10-4qpu",
+  "mode": "EXECUTE",
+  "number_of_shards": 3,
+  "expected_total_observations": 1200,
+  "first": {
+    "group": 10,
+    "start": 92,
+    "count": 1,
+    "run_id": "rq2-campaign-pilot-g10-4qpu-g010-s092-093"
+  },
+  "last": {
+    "group": 10,
+    "start": 94,
+    "count": 1,
+    "run_id": "rq2-campaign-pilot-g10-4qpu-g010-s094-095"
+  },
+  "max_new_shards": 3
+}
+EXECUTING rq2-campaign-pilot-g10-4qpu-g010-s092-093
+Completed ae/14; 1 subsets; 400 rows
+RQ2 shard audited: 80 trials; 400 rows
+RQ2 shard completed: /raid/g.bisicchia/dstableshots/outputs/rq2/rq2-campaign-pilot-g10-4qpu-g010-s092-093; rows=400
+Raw archive pushed to main: /raid/g.bisicchia/dstableshots/results/raw_archive/rq2/rq2-campaign-pilot-g10-4qpu-g010-s092-093 6ca9d3b50c9317e18ced46ef5a4b95bcb79a21ae
+rq2-campaign-pilot-g10-4qpu-g010-s092-093: completed-and-pushed; new/recovered=1, verified-existing=0
+EXECUTING rq2-campaign-pilot-g10-4qpu-g010-s093-094
+Completed ae/14; 1 subsets; 400 rows
+RQ2 shard audited: 80 trials; 400 rows
+RQ2 shard completed: /raid/g.bisicchia/dstableshots/outputs/rq2/rq2-campaign-pilot-g10-4qpu-g010-s093-094; rows=400
+Raw archive pushed to main: /raid/g.bisicchia/dstableshots/results/raw_archive/rq2/rq2-campaign-pilot-g10-4qpu-g010-s093-094 7044f78bdf42e649f235a3acc56450e02374ea45
+rq2-campaign-pilot-g10-4qpu-g010-s093-094: completed-and-pushed; new/recovered=2, verified-existing=0
+EXECUTING rq2-campaign-pilot-g10-4qpu-g010-s094-095
+Completed ae/14; 1 subsets; 400 rows
+RQ2 shard audited: 80 trials; 400 rows
+RQ2 shard completed: /raid/g.bisicchia/dstableshots/outputs/rq2/rq2-campaign-pilot-g10-4qpu-g010-s094-095; rows=400
+Raw archive pushed to main: /raid/g.bisicchia/dstableshots/results/raw_archive/rq2/rq2-campaign-pilot-g10-4qpu-g010-s094-095 b42ae44bd8347d0ffe3ed633910cddff76c274f7
+rq2-campaign-pilot-g10-4qpu-g010-s094-095: completed-and-pushed; new/recovered=3, verified-existing=0
+{
+  "new_or_recovered": 3,
+  "skipped": 0,
+  "total_planned": 3,
+  "progress": "/raid/g.bisicchia/dstableshots/outputs/rq2_campaigns/rq2-campaign-pilot-g10-4qpu/progress.jsonl"
+}

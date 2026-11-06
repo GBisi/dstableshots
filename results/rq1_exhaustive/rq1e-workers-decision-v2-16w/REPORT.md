@@ -1,0 +1,47 @@
+# RQ1 exhaustive QPU-subset study
+
+- Subsets of 8 noisy backends, sizes 2..8: 247.
+- Nested add-one-device edges: 960.
+- Paired circuit/seed/budget/replay units: 120.
+- Full source workloads: 24.
+- This is a post-hoc exploratory extension of the completed RQ1 campaign.
+- No stopping or weight selection sees ideal information; ideal is used in evaluation only.
+- Relative tolerance compares additional signed TVD to the matched fixed-shot ideal-TVD error.
+- F has zero degradation by definition; F tolerance rates are tautological.
+- Full-budget trials automatically pass; early-stop conditional rates are reported separately.
+- All comparisons of subset sizes hold the TOTAL shot ceiling fixed.
+- A larger subset necessarily gets fewer shots per QPU at the same ceiling.
+- Marginal QPU changes reflect membership plus altered shot splitting and possibly pilot weights.
+
+## Held-out frozen consensus, 40k-shot ceiling, epsilon=0.005
+
+| QPUs | Subsets | F mean TVD | H mean shots | H savings | H signed TVD increase | H within 1% if early | H within 5% if early |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+
+## Data files
+
+- by_subset_size.csv: m=2..8, per-policy cost, ideal degradation, tolerance compliance and clustered uncertainty.
+- single_summary.csv and single_by_backend.csv: m=1 fixed and StableShots controls (separate stopping rule).
+- by_exact_subset.csv: backend combination and algorithm-family breakdown.
+- by_algorithm.csv: family-specific m-way sensitivity.
+- by_algorithm_size.csv: algorithm/qubit-size-specific m-way sensitivity.
+- composition_dispersion.csv: for each workload and subset size, the mean spread across all member combinations in matched replays.
+- marginal_add_one_qpu.csv: all paired nested S -> S+q edges; negative ideal-TVD change indicates a fidelity improvement.
+- resource_summary.json and resource_timeseries.csv: job and host CPU/RAM instrumentation.
+
+## Scientific safeguards
+
+- No oracle best-subset choice: descriptive comparisons only; deployable subset selection requires another independent validation design.
+- Different subset sizes share noisy data and overlap; bootstrap by algorithm-size workload, not subset.
+- Fixed pilot: 200 shots/QPU; at B=2000 and m>=5 there are fewer than six eligible checks per QPU, so detector-based early stopping cannot occur by construction.
+- Streams are synthetic iid resampling from archived noisy fake-device histograms, not live hardware.
+- Keep the original RQ1 v1 and relative-degradation v1c results immutable.
+
+## CPU and RAM instrumentation
+
+- Workers: 16; wall duration: 166.886 s.
+- Sampled average/peak job CPU: 7.5648/18.274 cores.
+- Sampled average/peak job RSS: 2764.2933/5323.09 MiB.
+- Host CPU busy average/peak: 43.6162/72.4%.
+- Minimum host available memory: 765.042 GiB.
+- Profiling only; CPU time and RAM are not fidelity-cost objectives.

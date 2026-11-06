@@ -1,0 +1,171 @@
+RQ1 subset mode: exhaustive; workers: 16; max subset size: 8
+[1] ae/4 rows=358560
+[2] ae/5 rows=358560
+[3] ae/6 rows=358560
+[4] ae/7 rows=358560
+[5] ae/8 rows=358560
+[6] ae/9 rows=358560
+[7] ae/10 rows=358560
+[8] ae/11 rows=358560
+[9] ae/12 rows=358560
+[10] ae/13 rows=358560
+[11] ae/14 rows=358560
+[12] bv/4 rows=358560
+[13] bv/5 rows=358560
+[14] bv/6 rows=358560
+[15] bv/7 rows=358560
+[16] bv/8 rows=358560
+[17] bv/9 rows=358560
+[18] bv/10 rows=358560
+[19] bv/11 rows=358560
+[20] bv/12 rows=358560
+[21] bv/13 rows=358560
+[22] bv/14 rows=358560
+[23] dj/4 rows=358560
+[24] dj/5 rows=358560
+[25] dj/6 rows=358560
+[26] dj/7 rows=358560
+[27] dj/8 rows=358560
+[28] dj/9 rows=358560
+[29] dj/10 rows=358560
+[30] dj/11 rows=358560
+[31] dj/12 rows=358560
+[32] dj/13 rows=358560
+[33] dj/14 rows=358560
+[34] qaoa/4 rows=358560
+[35] qaoa/5 rows=358560
+[36] qaoa/6 rows=358560
+[37] qaoa/7 rows=358560
+[38] qaoa/8 rows=358560
+[39] qaoa/9 rows=358560
+[40] qaoa/10 rows=358560
+[41] qaoa/11 rows=358560
+[42] qaoa/12 rows=358560
+[43] qaoa/13 rows=358560
+[44] qaoa/14 rows=358560
+[45] qft/4 rows=358560
+[46] qft/5 rows=358560
+[47] qft/6 rows=358560
+[48] qft/7 rows=358560
+[49] qft/8 rows=358560
+[50] qft/9 rows=358560
+[51] qft/10 rows=358560
+[52] qft/11 rows=358560
+[53] qft/12 rows=358560
+[54] qft/13 rows=358560
+[55] qft/14 rows=358560
+[56] qnn/4 rows=358560
+[57] qnn/5 rows=358560
+[58] qnn/6 rows=358560
+[59] qnn/7 rows=358560
+[60] qnn/8 rows=358560
+[61] qnn/9 rows=358560
+[62] qnn/10 rows=358560
+[63] qnn/11 rows=358560
+[64] qnn/12 rows=358560
+[65] qnn/13 rows=358560
+[66] qnn/14 rows=358560
+[67] randomcircuit/4 rows=358560
+[68] randomcircuit/5 rows=358560
+[69] randomcircuit/6 rows=358560
+[70] randomcircuit/7 rows=358560
+[71] randomcircuit/8 rows=358560
+[72] randomcircuit/9 rows=358560
+[73] randomcircuit/10 rows=358560
+[74] randomcircuit/11 rows=358560
+[75] randomcircuit/12 rows=358560
+[76] randomcircuit/13 rows=358560
+[77] randomcircuit/14 rows=358560
+[78] vqe_real_amp/4 rows=358560
+[79] vqe_real_amp/5 rows=358560
+[80] vqe_real_amp/6 rows=358560
+[81] vqe_real_amp/7 rows=358560
+[82] vqe_real_amp/8 rows=358560
+[83] vqe_real_amp/9 rows=358560
+[84] vqe_real_amp/10 rows=358560
+[85] vqe_real_amp/11 rows=358560
+[86] vqe_real_amp/12 rows=358560
+[87] vqe_real_amp/13 rows=358560
+[88] vqe_real_amp/14 rows=358560
+Analyzed 100 circuit/seed/budget/replay units
+Analyzed 200 circuit/seed/budget/replay units
+Analyzed 300 circuit/seed/budget/replay units
+Analyzed 400 circuit/seed/budget/replay units
+Analyzed 500 circuit/seed/budget/replay units
+Analyzed 600 circuit/seed/budget/replay units
+Analyzed 700 circuit/seed/budget/replay units
+Analyzed 800 circuit/seed/budget/replay units
+Analyzed 900 circuit/seed/budget/replay units
+Analyzed 1000 circuit/seed/budget/replay units
+Analyzed 1100 circuit/seed/budget/replay units
+Analyzed 1200 circuit/seed/budget/replay units
+Analyzed 1300 circuit/seed/budget/replay units
+Analyzed 1400 circuit/seed/budget/replay units
+Analyzed 1500 circuit/seed/budget/replay units
+Analyzed 1600 circuit/seed/budget/replay units
+Analyzed 1700 circuit/seed/budget/replay units
+Analyzed 1800 circuit/seed/budget/replay units
+Analyzed 1900 circuit/seed/budget/replay units
+Analyzed 2000 circuit/seed/budget/replay units
+Analyzed 2100 circuit/seed/budget/replay units
+Analyzed 2200 circuit/seed/budget/replay units
+Analyzed 2300 circuit/seed/budget/replay units
+Analyzed 2400 circuit/seed/budget/replay units
+Analyzed 2500 circuit/seed/budget/replay units
+Analyzed 2600 circuit/seed/budget/replay units
+Analyzed 2700 circuit/seed/budget/replay units
+Analyzed 2800 circuit/seed/budget/replay units
+Analyzed 2900 circuit/seed/budget/replay units
+Analyzed 3000 circuit/seed/budget/replay units
+Analyzed 3100 circuit/seed/budget/replay units
+Analyzed 3200 circuit/seed/budget/replay units
+Analyzed 3300 circuit/seed/budget/replay units
+Analyzed 3400 circuit/seed/budget/replay units
+Analyzed 3500 circuit/seed/budget/replay units
+Analyzed 3600 circuit/seed/budget/replay units
+Analyzed 3700 circuit/seed/budget/replay units
+Analyzed 3800 circuit/seed/budget/replay units
+Analyzed 3900 circuit/seed/budget/replay units
+Analyzed 4000 circuit/seed/budget/replay units
+Analyzed 4100 circuit/seed/budget/replay units
+Analyzed 4200 circuit/seed/budget/replay units
+Analyzed 4300 circuit/seed/budget/replay units
+Analyzed 4400 circuit/seed/budget/replay units
+Analyzed 4500 circuit/seed/budget/replay units
+Analyzed 4600 circuit/seed/budget/replay units
+Analyzed 4700 circuit/seed/budget/replay units
+Analyzed 4800 circuit/seed/budget/replay units
+Analyzed 4900 circuit/seed/budget/replay units
+Analyzed 5000 circuit/seed/budget/replay units
+Analyzed 5100 circuit/seed/budget/replay units
+Analyzed 5200 circuit/seed/budget/replay units
+Analyzed 5300 circuit/seed/budget/replay units
+Analyzed 5400 circuit/seed/budget/replay units
+Analyzed 5500 circuit/seed/budget/replay units
+Analyzed 5600 circuit/seed/budget/replay units
+Analyzed 5700 circuit/seed/budget/replay units
+Analyzed 5800 circuit/seed/budget/replay units
+Analyzed 5900 circuit/seed/budget/replay units
+Analyzed 6000 circuit/seed/budget/replay units
+Analyzed 6100 circuit/seed/budget/replay units
+Analyzed 6200 circuit/seed/budget/replay units
+Analyzed 6300 circuit/seed/budget/replay units
+Analyzed 6400 circuit/seed/budget/replay units
+Analyzed 6500 circuit/seed/budget/replay units
+Analyzed 6600 circuit/seed/budget/replay units
+Analyzed 6700 circuit/seed/budget/replay units
+Analyzed 6800 circuit/seed/budget/replay units
+Analyzed 6900 circuit/seed/budget/replay units
+Analyzed 7000 circuit/seed/budget/replay units
+Analyzed 7100 circuit/seed/budget/replay units
+Analyzed 7200 circuit/seed/budget/replay units
+Analyzed 7300 circuit/seed/budget/replay units
+Analyzed 7400 circuit/seed/budget/replay units
+Analyzed 7500 circuit/seed/budget/replay units
+Analyzed 7600 circuit/seed/budget/replay units
+Analyzed 7700 circuit/seed/budget/replay units
+Analyzed 7800 circuit/seed/budget/replay units
+Analyzed 7900 circuit/seed/budget/replay units
+Exhaustive analysis complete: /raid/g.bisicchia/dstableshots/results/rq1_exhaustive/rq1e-v11-six-ceilings-16w
+Complete: 31553280 rows; results: /raid/g.bisicchia/dstableshots/results/rq1_exhaustive/rq1e-v11-six-ceilings-16w
+Published: results/rq1_exhaustive/rq1e-v11-six-ceilings-16w at d00accfacb4009f69f0b494cff034402c9fcae20
