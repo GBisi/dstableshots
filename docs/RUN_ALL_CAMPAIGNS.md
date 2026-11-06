@@ -49,6 +49,30 @@ python -u scripts/run_all_campaigns.py \
   --campaign-id dss-full-20261106
 ~~~
 
+## Recovery note — RQ0 first-shard audit fix (2026-11-06)
+
+In the initial deployment the first `ae/4` RQ0 shard was computed but
+failed in `validate_output` with `single_observations mismatch`.
+The recorded RQ0 source manifest contains the distributed scenario count
+(`44,460`) and total observations (`178,560`), but **does not have** a
+separate `single_observations` field. The controller now derives the
+expected `720` singleton rows as `178,560 - 4*44,460` and checks the
+underlying compressed data. It does **not modify experimental data**.
+
+The controller performs a narrowly scoped, logged code-fingerprint repair
+when its **only changed fingerprint is the audit controller itself** and no
+shard of the campaign has been archived/published or recorded as successful.
+This case applies to the shown failed `dss-full-20261106` first shard.
+Never delete `outputs/rq0/dss-full-20261106-r0-g000` or the campaign plan.
+On resume, it validates and publishes that already computed output before
+advancing, using the same original campaign ID. First execute with
+`--max-new-shards 1` to verify successful recovery; then run with
+`--max-new-shards 0` for the rest.
+
+**Safety:** if any archived or published shard exists, a changed code
+fingerprint is deliberately refused rather than automatically rewritten.
+Do not delete completed archives to bypass the guard.
+
 ## 4. Run the complete RQ0 v2 campaign now
 
 ~~~bash

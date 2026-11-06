@@ -383,6 +383,7 @@ def main():
     subprocess.run([sys.executable,"-m","pytest","-q",
                     "tests/test_all_campaigns.py",
                     "tests/test_rq0_exhaustive.py",
+                    "tests/test_rq0_manifest_recovery.py",
                     "tests/test_rq0_core.py",
                     "tests/test_rq2_core.py"],cwd=ROOT,check=True)
     independent=None

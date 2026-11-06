@@ -75,6 +75,7 @@ At 40k total shots with frozen consensus, mean ideal TVD for static uniform / DS
 ## Unified exhaustive campaign runner — implemented, results pending
 
 - **One entrypoint:** [scripts/run_all_campaigns.py](scripts/run_all_campaigns.py).
+- **November 6 first-shard recovery:** the `single_observations` manifest expectation was corrected without changing saved measurement results. A regression test and a guarded audit-only fingerprint migration recover the original `ae/4` output. See [recovery instructions](docs/RUN_ALL_CAMPAIGNS.md#recovery-note--rq0-first-shard-audit-fix-2026-11-06).
 - **Complete execution guide and command:** [docs/RUN_ALL_CAMPAIGNS.md](docs/RUN_ALL_CAMPAIGNS.md).
 - **Final streaming analyses:** [scripts/analyze_all_campaigns.py](scripts/analyze_all_campaigns.py).
 - **Focused execution safety tests:** [tests/test_all_campaigns.py](tests/test_all_campaigns.py).
