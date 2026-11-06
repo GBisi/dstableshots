@@ -75,6 +75,7 @@ def finalize_rq0(campaign):
     dest.mkdir(parents=True)
     cells=defaultdict(Stat);workloads=defaultdict(Stat);subsets=defaultdict(Stat)
     interactions=defaultdict(Stat);paired=defaultdict(Stat)
+    paired_clusters=defaultdict(Stat)
     rows=0
     for filename in source_files(campaign,"rq0"):
         if not filename.is_file():raise FileNotFoundError(filename)
@@ -86,7 +87,9 @@ def finalize_rq0(campaign):
             for merger in ("pool","consensus","robust_consensus"):
                 k=(pending_key[0],pending_key[1],pending_key[2],
                    pending_key[3],merger)
-                paired[k].add(pending[merger]-pending["uniform"],quantile=True)
+                delta=pending[merger]-pending["uniform"]
+                paired[k].add(delta,quantile=True)
+                paired_clusters[(k,pending_key[4],pending_key[5])].add(delta)
         with gzip.open(filename,"rt",newline="") as f:
             for r in csv.DictReader(f):
                 rows+=1
@@ -94,7 +97,7 @@ def finalize_rq0(campaign):
                 alg=r["algorithm"];q=r["qubits"];subset=r["subset"]
                 alloc=r["allocation"];b=int(r["budget"]);method=r["policy"]
                 error=float(r["ideal_tvd"])
-                cells[(split,m,alloc,b,method)].add(error)
+                cells[(split,m,alloc,b,method)].add(error,quantile=True)
                 workloads[(split,alg,q,m,alloc,b,method)].add(error)
                 subsets[(split,subset,m,alloc,b,method)].add(error)
                 interactions[(alg,q,subset,m,alloc,b,method)].add(error)
@@ -108,25 +111,46 @@ def finalize_rq0(campaign):
                 pending[method]=error
             finish_pair()
     if rows!=15713280:raise ValueError(f"Incomplete RQ0 v2: {rows} != 15713280")
-    def avg(keys,stats):
+    def avg(keys,stats,with_tail=False):
         for k,v in sorted(stats.items()):
-            yield dict(zip(keys,k),n=v.n,mean_ideal_tvd=v.mean(),
-                       target_tvd_le_0p05_fraction=v.target/v.n)
+            row=dict(zip(keys,k),n=v.n,mean_ideal_tvd=v.mean(),
+                     target_tvd_le_0p05_fraction=v.target/v.n)
+            if with_tail:row["p95_ideal_tvd_approx"]=v.p95()
+            yield row
     a=("split","subset_size","allocation","budget","policy")
     b=("split","algorithm","qubits","subset_size","allocation","budget","policy")
     c=("split","subset","subset_size","allocation","budget","policy")
     d=("algorithm","qubits","subset","subset_size","allocation","budget","policy")
     suffix=("n","mean_ideal_tvd","target_tvd_le_0p05_fraction")
-    write(dest/"summary.csv",a+suffix,avg(a,cells))
+    write(dest/"summary.csv",a+suffix+("p95_ideal_tvd_approx",),
+          avg(a,cells,with_tail=True))
     write(dest/"by_workload.csv",b+suffix,avg(b,workloads))
     write(dest/"by_exact_subset.csv",c+suffix,avg(c,subsets))
     write(dest/"by_workload_subset.csv.gz",d+suffix,avg(d,interactions),
           compress=True)
+    def paired_rows():
+        for k,v in sorted(paired.items()):
+            row=dict(zip(a,k),n=v.n,mean_signed_delta_tvd=v.mean(),
+                     p95_signed_delta_tvd_approx=v.p95(),
+                     workload_clusters="",cluster_ci95_low="",cluster_ci95_high="")
+            # Preselected primary scaling readout: 40k, held-out split,
+            # with algorithm-size grouped sampling uncertainty.
+            if k[0]=="test" and k[3]==40000:
+                group=[s for (key,_,_),s in paired_clusters.items() if key==k]
+                row["workload_clusters"]=len(group)
+                if len(group)>1:
+                    totals=np.asarray([s.total for s in group],dtype=float)
+                    counts=np.asarray([s.n for s in group],dtype=float)
+                    rng=np.random.default_rng(20261106)
+                    draw=rng.integers(0,len(group),size=(1200,len(group)))
+                    boot=totals[draw].sum(axis=1)/counts[draw].sum(axis=1)
+                    row["cluster_ci95_low"]=float(np.quantile(boot,.025))
+                    row["cluster_ci95_high"]=float(np.quantile(boot,.975))
+            yield row
     write(dest/"paired_vs_uniform.csv",
-          a+("n","mean_signed_delta_tvd","p95_signed_delta_tvd_approx"),
-          (dict(zip(a,k),n=v.n,mean_signed_delta_tvd=v.mean(),
-                p95_signed_delta_tvd_approx=v.p95())
-           for k,v in sorted(paired.items())))
+          a+("n","mean_signed_delta_tvd","p95_signed_delta_tvd_approx",
+             "workload_clusters","cluster_ci95_low","cluster_ci95_high"),
+          paired_rows())
     chosen=[(k,v) for k,v in sorted(cells.items())
             if k[0]=="test" and k[2]=="equal" and k[3]==40000
             and k[1] in (2,4,8) and k[4] in ("uniform","consensus","robust_consensus")]
@@ -141,6 +165,9 @@ def finalize_rq0(campaign):
     lines+=["","## Complete results",
             "See summary.csv, by_workload.csv, by_exact_subset.csv,",
             "by_workload_subset.csv.gz, and paired_vs_uniform.csv.",
+            "At fixed 40k on the test split, paired_vs_uniform.csv includes",
+            "workload-cluster bootstrap intervals (1200 resamples, unadjusted);",
+            "other comparisons have no interval and remain descriptive.",
             "All comparisons are exploratory conditional replay, not physical QPU data.",
             "No ideal/reference data informed any deployable method."]
     (dest/"REPORT.md").write_text("\n".join(lines)+"\n")
@@ -166,8 +193,10 @@ def finalize_confirmation(campaign):
         for method,(fixed,stop) in policy_values.items():
             if fixed is None or stop is None:raise ValueError("Missing A/B arm")
             value,shots=fixed;stopped,used=stop
-            absolute[(split,m,b,merger,method,"A_fixed")].add(value,shots=shots)
-            absolute[(split,m,b,merger,method,"B_global")].add(stopped,shots=used)
+            absolute[(split,m,b,merger,method,"A_fixed")].add(
+                value,shots=shots,quantile=True)
+            absolute[(split,m,b,merger,method,"B_global")].add(
+                stopped,shots=used,quantile=True)
             stopping[(split,m,b,merger,method)].add(
                 stopped-value,shots=used,baseline=value,budget=b,quantile=True)
         if m>1:
@@ -206,8 +235,10 @@ def finalize_confirmation(campaign):
     if len(source_ids)!=1:raise ValueError("Mixed independent source identifiers")
     a=("split","subset_size","budget","merger","policy","arm")
     write(dest/"absolute_ideal_fidelity.csv",
-          a+("n","mean_ideal_tvd","target_tvd_le_0p05_fraction","mean_shots"),
+          a+("n","mean_ideal_tvd","p95_ideal_tvd_approx",
+             "target_tvd_le_0p05_fraction","mean_shots"),
           (dict(zip(a,k),n=s.n,mean_ideal_tvd=s.mean(),
+                p95_ideal_tvd_approx=s.p95(),
                 target_tvd_le_0p05_fraction=s.target/s.n,
                 mean_shots=s.shot_total/s.n)
            for k,s in sorted(absolute.items())))
