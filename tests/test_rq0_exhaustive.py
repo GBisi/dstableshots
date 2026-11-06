@@ -58,6 +58,7 @@ def test_streamed_exhaustive_tables(tmp_path):
     assert float(row["fraction_tvd_le_0p05"]) == pytest.approx(0.5)
     assert (out / "by_exact_subset_algorithm.csv").exists()
     assert (out / "by_exact_subset_qubits.csv").exists()
+    assert (out / "by_exact_subset_workload.csv.gz").exists()
 
 
 def test_complete_manifest_requires_full_247_universe(tmp_path):

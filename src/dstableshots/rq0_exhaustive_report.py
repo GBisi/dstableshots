@@ -16,6 +16,7 @@ BREAKDOWNS = {
     "by_exact_subset": BASE,
     "by_exact_subset_algorithm": ("algorithm", *BASE),
     "by_exact_subset_qubits": ("qubits", *BASE),
+    "by_exact_subset_workload": ("algorithm", "qubits", *BASE),
 }
 FIELDS = ("n", "mean_ideal_tvd", "fraction_tvd_le_0p05")
 
@@ -58,8 +59,12 @@ def analyze_exhaustive(raw_path: Path, out_dir: Path) -> None:
             or coverage["groups"] != 88):
         raise ValueError(f"Full RQ0 v2 coverage failed: {coverage}")
     for filename, columns in BREAKDOWNS.items():
-        with (out_dir / f"{filename}.csv").open(
-                "w", encoding="utf-8", newline="") as handle:
+        # Keep the complete algorithm-size-subset interaction table compressed.
+        compressed = filename == "by_exact_subset_workload"
+        output = out_dir / (f"{filename}.csv.gz" if compressed
+                            else f"{filename}.csv")
+        opener = gzip.open if compressed else open
+        with opener(output, "wt", encoding="utf-8", newline="") as handle:
             writer = csv.DictWriter(handle, fieldnames=[*columns, *FIELDS])
             writer.writeheader()
             for key, (count, tvd_sum, succeeded) in sorted(stats[filename].items()):
@@ -80,7 +85,8 @@ def analyze_exhaustive(raw_path: Path, out_dir: Path) -> None:
             f"- Actual coverage: {coverage['distributed_subsets']} multi-QPU subsets, "
             f"{coverage['groups']} workload groups, {coverage['observations']} policy rows.\n"
             "- Additional composition files: `by_exact_subset.csv`, "
-            "`by_exact_subset_algorithm.csv`, `by_exact_subset_qubits.csv`. "
+            "`by_exact_subset_algorithm.csv`, `by_exact_subset_qubits.csv`, "
+            "and `by_exact_subset_workload.csv.gz`. "
             "These report mean absolute ideal TVD and TVD<=0.05 frequency at "
             "fixed total shots; they do not constitute a deployable best-subset selector.\n"
             "- Exploratory extension of previously inspected source workloads. "

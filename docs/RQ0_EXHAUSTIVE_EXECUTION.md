@@ -41,6 +41,7 @@ Under `results/rq0/rq0e-v2-full-4w/` expect:
 - `by_exact_subset.csv`: named combination and mean ideal TVD/target rate.
 - `by_exact_subset_algorithm.csv`: named combination by algorithm.
 - `by_exact_subset_qubits.csv`: named combination by qubit size.
+- `by_exact_subset_workload.csv.gz`: algorithm × qubit size × named combination interactions, gzip-compressed.
 - `exhaustive_coverage.json`: 247 unique subsets, 88 workload groups and full row count.
 - `REPORT.md`, `manifest.json`, exact-reference diagnostic and resource profile.
 - Lossless raw archive under `results/raw_archive/rq0/`, according to the existing repository publication contract.

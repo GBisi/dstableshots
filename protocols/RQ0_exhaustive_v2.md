@@ -34,7 +34,7 @@ Individual controls: `88 × 5 × 8 backends × 6 budgets × 3 repeats = 63,360`.
 
 - **Primary:** ideal TVD of the returned merged distribution versus **total shots** for every M=2..8 (not only aggregates of M=2..4).
 - **Secondary:** median/p95 ideal TVD, `Pr(TVD<=0.05)`, changes in fidelity from adding a device under a fixed *total* budget, all named-subset differences and spread at each M, circuit family, qubit size and budget, and worst regressions from consensus. Report separate size-1 controls and clearly state that comparing one versus multiple devices does not choose a best QPU from oracle information.
-- Include `mean_tvd` and target-success by **exact QPU subset and algorithm** (not just M). Distinguish average effects across all subsets from the performance of a *named* subset. Overlapping subsets share the same backend streams and are correlated.
+- Report mean ideal TVD and target success by **exact subset**, algorithm, qubit size, and **algorithm × qubit-size × named-subset interaction** (not just M); compress the large interaction table. Overlapping subsets share backend streams and are correlated.
 - For RQ0, policies always execute exactly B and do not stop, so paired full-budget fidelity degradation is not a distinct outcome here. For RQ1/RQ2 and future stopping experiments, retain **both** absolute ideal TVD and signed degradation from the paired full-budget ideal-TVD error, including early-stopped-only risk.
 
 ## Algebraic checks and limitations
