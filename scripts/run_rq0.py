@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import csv
 import gzip
+import itertools
 import json
 import multiprocessing
 import resource
@@ -38,6 +39,10 @@ def get_args():
     p.add_argument("--min-subset", type=int, default=2)
     p.add_argument("--max-subset", type=int, default=4)
     p.add_argument("--max-groups", type=int, help="SMOKE ONLY")
+    p.add_argument("--group-index", type=int, default=None,
+                   help="Execute exactly one algorithm-size group for the resumable campaign")
+    p.add_argument("--defer-publish", action="store_true",
+                   help="Defer Git publication to campaign controller with percent-prefixed commits")
     p.add_argument("--max-subsets", type=int, help="SMOKE ONLY")
     p.add_argument("--lambda-consensus", type=float, default=5.0)
     p.add_argument("--shrinkage", type=float, default=0.5)
@@ -47,6 +52,14 @@ def get_args():
     p.add_argument("--skip-circuit-check", action="store_true", help="Not recommended")
     args = p.parse_args()
     args.budgets = sorted(set(int(s) for s in args.budgets.split(",")))
+    if args.group_index is not None and not 0 <= args.group_index < 88:
+        p.error("group-index must be 0..87")
+    if args.group_index is not None and args.max_groups is not None:
+        p.error("group-index and max-groups are mutually exclusive")
+    if args.group_index is not None and not args.defer_publish:
+        p.error("Group shards require --defer-publish")
+    if args.defer_publish and args.publish:
+        p.error("Defer publication to the campaign controller, not --publish")
     if args.workers < 1 or args.workers > 32 or args.monitor_interval <= 0:
         p.error("Choose 1..32 CPU workers and a positive monitor interval")
     if args.repeats < 1 or min(args.budgets) < args.max_subset:
@@ -173,7 +186,8 @@ def run_group(index, group, args, target):
 
 def run(args):
     target = REPO / "outputs" / "rq0" / args.run_id
-    published = REPO / "results" / "rq0" / args.run_id
+    published = ((target / "_local_reports") if args.defer_publish
+                 else REPO / "results" / "rq0" / args.run_id)
     if target.exists() or published.exists():
         raise FileExistsError("Run ID already exists; choose a new immutable run-id")
     target.mkdir(parents=True)
@@ -192,11 +206,14 @@ def run(args):
         "workers": args.workers, "monitor_interval_seconds": args.monitor_interval,
         "circuit_check": not args.skip_circuit_check,
         "study": args.study,
+        "group_index": args.group_index, "defer_publish": bool(args.defer_publish),
         "protocol": ("protocols/RQ0_exhaustive_v2.md" if args.study == "v2"
                      else "protocols/RQ0_v1.md"),
     }
     (target / "manifest.json").write_text(json.dumps(config, indent=2), encoding="utf-8")
     group_iter = fixture_groups(args.fixture) if args.fixture else qsimbench_groups(args.dataset, args.max_groups)
+    if args.group_index is not None:
+        group_iter = itertools.islice(group_iter, args.group_index, args.group_index + 1)
     monitor = ResourceMonitor(interval=args.monitor_interval).start()
     parent_cpu_started = time.process_time()
     completed = []
@@ -271,10 +288,17 @@ def run(args):
     config.update({"utc_finished": datetime.now(timezone.utc).isoformat(),
                    "groups_evaluated": groups_seen, "scenarios": scenarios,
                    "observations": scenarios * 4 + single_observations})
+    if args.defer_publish:
+        config["status"] = "complete"
     (target / "manifest.json").write_text(json.dumps(config, indent=2), encoding="utf-8")
     from dstableshots.rq0_report import analyze
-    analyze(target, published)
-    if args.study == "v2":
+    if args.defer_publish:
+        (published / "REPORT.md").write_text(
+            "# RQ0 v2 complete computational shard\\n\\n"
+            "Scientific reports are produced after full 88-group coverage.\\n")
+    else:
+        analyze(target, published)
+    if args.study == "v2" and not args.defer_publish:
         from dstableshots.rq0_exhaustive_report import analyze_exhaustive
         analyze_exhaustive(target / "observations.csv.gz", published)
     resources = monitor.finish(
@@ -301,7 +325,7 @@ def run(args):
     print(f"Summary and report: {published}")
     if args.publish:
         publish(published)
-    if args.dataset:
+    if args.dataset and not args.defer_publish:
         # Archival is an independent storage step, not a science-policy change.
         from dstableshots.raw_archive import archive_and_publish
         package,sha=archive_and_publish(REPO,target,"rq0",args.run_id)
