@@ -152,6 +152,8 @@ def run(args):
     if args.dataset and not args.defer_publish:
         archive,sha=archive_and_publish(ROOT,target,"rq2",args.run_id)
         print(f"Raw archive pushed to main: {archive} {sha}",flush=True)
+    elif args.defer_publish:
+        print("Audited source shard retained for percent-prefixed campaign publication",flush=True)
     else:
         print("Fixture retained locally",flush=True)
     return manifest
