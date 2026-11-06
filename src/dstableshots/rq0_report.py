@@ -111,7 +111,9 @@ def plot_summary(summaries: list[dict], out: Path):
         if not rows:
             continue
         fig, ax = plt.subplots(figsize=(8, 4.5))
-        for subset_size in (2, 3, 4):
+        subset_sizes = sorted({int(r["subset_size"]) for r in rows
+                               if int(r["subset_size"]) >= 2})
+        for subset_size in subset_sizes:
             for policy in ("uniform", "pool", "consensus", "robust_consensus"):
                 group = sorted((r for r in rows if r["subset_size"] == subset_size
                                 and r["policy"] == policy), key=lambda r: r["budget"])
@@ -123,7 +125,8 @@ def plot_summary(summaries: list[dict], out: Path):
         ax.set_ylabel("Mean TVD to exact ideal reference")
         ax.set_title(f"RQ0 - {allocation} allocation (held-out workloads)")
         ax.grid(alpha=0.2)
-        ax.legend(fontsize=7, ncol=2)
+        ax.legend(fontsize=6 if len(subset_sizes)>3 else 7,
+                  ncol=4 if len(subset_sizes)>3 else 2)
         fig.tight_layout()
         fig.savefig(out / f"fidelity_vs_shots_{allocation}.png", dpi=140)
         plt.close(fig)

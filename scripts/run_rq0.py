@@ -29,6 +29,8 @@ def get_args():
     origin.add_argument("--dataset", type=Path, help="Restored QSimBench++ dataset directory")
     origin.add_argument("--fixture", type=Path, help="ONLY for synthetic smoke testing")
     p.add_argument("--run-id", required=True, help="Unique immutable run directory")
+    p.add_argument("--study", choices=("v1", "v2"), default="v1",
+                   help="Frozen protocol; v2 covers all 247 subsets and six budgets")
     p.add_argument("--budgets", default="2000,10000,40000")
     p.add_argument("--repeats", type=int, default=3)
     p.add_argument("--workers", type=int, default=1, help="CPU worker processes; start with 4 on a shared DGX")
@@ -55,13 +57,23 @@ def get_args():
         p.error("run-id must contain only letters, digits, '-' and '_'")
     if args.publish and (args.fixture or args.max_groups or args.max_subsets or args.skip_circuit_check):
         p.error("Publishing is forbidden for fixtures, partial runs, or skipped circuit verification")
+    frozen = {
+        "v1": {"budgets": [2000, 10000, 40000], "min_subset": 2,
+               "max_subset": 4, "repeats": 3},
+        "v2": {"budgets": [10000, 20000, 40000, 60000, 80000, 100000],
+               "min_subset": 2, "max_subset": 8, "repeats": 3},
+    }
+    required = frozen[args.study]
     if args.publish and (
-        args.budgets != [2000, 10000, 40000] or args.repeats != 3
-        or args.min_subset != 2 or args.max_subset != 4
+        args.budgets != required["budgets"] or args.repeats != required["repeats"]
+        or args.min_subset != required["min_subset"]
+        or args.max_subset != required["max_subset"]
         or args.lambda_consensus != 5.0 or args.shrinkage != 0.5
         or args.random_seed != 20261026 or args.split_seed != 20261026
     ):
-        p.error("--publish requires exact RQ0-v1 parameters; register an amendment for changes")
+        p.error(f"--publish requires exactly frozen RQ0-{args.study} parameters")
+    if args.study == "v2" and args.max_subset > 8:
+        p.error("RQ0 v2 is defined on exactly eight candidate backends")
     return args
 
 def run_group(index, group, args, target):
@@ -178,7 +190,10 @@ def run(args):
         "cost": "total target-circuit shots across all QPUs",
         "partial": bool(args.fixture or args.max_groups or args.max_subsets),
         "workers": args.workers, "monitor_interval_seconds": args.monitor_interval,
-        "circuit_check": not args.skip_circuit_check, "protocol": "protocols/RQ0_v1.md",
+        "circuit_check": not args.skip_circuit_check,
+        "study": args.study,
+        "protocol": ("protocols/RQ0_exhaustive_v2.md" if args.study == "v2"
+                     else "protocols/RQ0_v1.md"),
     }
     (target / "manifest.json").write_text(json.dumps(config, indent=2), encoding="utf-8")
     group_iter = fixture_groups(args.fixture) if args.fixture else qsimbench_groups(args.dataset, args.max_groups)
@@ -242,7 +257,8 @@ def run(args):
         raise RuntimeError("No experimental scenarios produced")
     if args.publish:
         expected_groups = 8 * 11
-        expected_scenarios = expected_groups * 5 * 154 * 2 * len(args.budgets) * args.repeats
+        expected_subsets = (247 if args.study == "v2" else 154)
+        expected_scenarios = expected_groups * 5 * expected_subsets * 2 * len(args.budgets) * args.repeats
         expected_single = expected_groups * 5 * 8 * len(args.budgets) * args.repeats
         if (groups_seen != expected_groups or scenarios != expected_scenarios
                 or single_observations != expected_single):
@@ -258,6 +274,9 @@ def run(args):
     (target / "manifest.json").write_text(json.dumps(config, indent=2), encoding="utf-8")
     from dstableshots.rq0_report import analyze
     analyze(target, published)
+    if args.study == "v2":
+        from dstableshots.rq0_exhaustive_report import analyze_exhaustive
+        analyze_exhaustive(target / "observations.csv.gz", published)
     resources = monitor.finish(
         published, parent_cpu_seconds=time.process_time() - parent_cpu_started,
         parallel_workers=args.workers,

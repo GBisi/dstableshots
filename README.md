@@ -12,7 +12,15 @@ Research into **ideal output-distribution fidelity versus total executed shots**
 
 **No wholesale rerun of RQ0 or RQ1 is recommended.** RQ0 exhausts sizes 2–4; RQ1-E exhausts sizes 2–8. More QPU subsets in RQ0 would test a *different* continuously recomputed aggregation experiment, not repair an RQ1 coverage gap.
 
-## RQ0: completed and published
+## RQ0 exhaustive v2 — registered, not yet executed
+
+The [frozen exploratory RQ0 v2 protocol](protocols/RQ0_exhaustive_v2.md) expands **the same four calibration-free mergers** to **all 247 subsets of sizes 2–8**, across all 88 algorithm-size groups, five seeds, two allocation regimes, six total-shot ceilings (10k–100k) and three draws. It expects **15,713,280 policy rows** including singleton controls. RQ0 v1 is unchanged and already published; RQ0 v2 is **not yet a result**.
+
+- [Exhaustive full-universe rule for future DSS questions](docs/EXHAUSTIVE_SCOPE.md)
+- [RQ0 v2 runner](scripts/run_rq0.py) (use `--study v2 --min-subset 2 --max-subset 8`)
+- [RQ0 v2 exact-subset, algorithm and qubit-size reporter](src/dstableshots/rq0_exhaustive_report.py)
+
+## RQ0: completed and published (historical v1)
 
 The calibration-free aggregation study evaluated uniform merging, count pooling, TVD consensus and robust consensus on QSimBench++'s eight noisy fake backends.
 

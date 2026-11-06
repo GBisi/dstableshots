@@ -18,7 +18,7 @@ The conditional preliminary finding from the completed RQ2 analysis is that `DSS
 ## Prospective fixed design candidates (to freeze before execution)
 
 - At least one **independent** circuit/noise campaign not selected from the already inspected QSimBench++ records. No external calibration circuits; all 200-shot/device pilots are **target-circuit shots and counted**.
-- Study the same selected backend sets for every competing scheduler; use stratified sizes **2, 4, 8** as primary feasibility candidates, with optional exhaustive membership as a separate sensitivity (no requirement to repeat all 247 subsets).
+- **Mandatory full-universe scientific grid:** evaluate **all 247 combinations of sizes 2–8** from the eight noisy QPUs, **all available algorithm families, sizes, and source seeds** in the independent fresh campaign. Include eight singleton controls. Bounded/sharded subset runs are engineering checks only, not valid substitutes for full QPU-composition scaling. Group/size stratification is required, not optional.
 - Primary budget candidate: **40,000 total shots**; report 10k and 60k only as prespecified secondary if available. Batch: **50 shots** per chosen QPU, one device per allocation decision.
 - Fixed merge weights for each job: **uniform primary**; frozen leave-one-out consensus from identical 200-shot pilots secondary. Never use ideal information online.
 - Primary fixed-budget A: `static_uniform`, `static_pilot`, `VAR_HA`, and `DSS_HA`; exactly equal total shots for all, equal pilots, same per-device synthetic/randomly realized prefixes under controlled pairing, same exploration and minimum floor constraints where applicable.
@@ -37,7 +37,7 @@ The conditional preliminary finding from the completed RQ2 analysis is that `DSS
 
 ## Confirmatory safeguards and decision gates
 
-- Before obtaining new outcomes, freeze the fresh dataset provenance, independent logical-circuit train/test split, 40k study power/repeats, candidate QPU subsets, parameters, primary endpoint and threshold 0.001, multiple-comparison procedure and clustered confidence method.
+- Before obtaining new outcomes, freeze the fresh dataset provenance, independent logical-circuit train/test split, 40k study power/repeats, **complete 247-subset universe**, all circuit families/qubit sizes/seeds, parameters, primary endpoint and threshold 0.001, multiple-comparison procedure and clustered confidence method.
 - Treat correlated subsets/replays as repeated measures. Do **not** bootstrap each policy row or overlapping subset as an independent circuit.
 - If `DSS_HA` does not clear the material 0.001 ideal-TVD gain (with acceptable tails), recommend `VAR_HA` or `static_pilot` with global StableShots. Do not tune DSS_HA on the confirmatory test data.
 - If a fresh independent benchmark is unavailable, label any additional analysis of existing QSimBench++ experiments **exploratory**, even if its interval excludes zero.
