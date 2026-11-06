@@ -277,8 +277,12 @@ def publish_shard(shard, args, source_id):
         if (package["source_manifest"].get("source_commit",
                  package["source_manifest"].get("dataset_archive_commit")) != source_id):
             raise ValueError("Archive has incorrect source provenance")
-        if output.exists():
-            validate_output(shard,output,source_id)
+        if not output.exists():
+            # Rehydrate retained raw shard bytes from the verified Git archive,
+            # rather than requiring re-execution to generate the final report.
+            output.mkdir(parents=True)
+            verify_archive(archive,destination=output)
+        validate_output(shard,output,source_id)
         if published(shard):
             preflight()
             return "verified-existing"
@@ -403,6 +407,11 @@ def main():
             for key in ("code_blobs","rq0_source","campaign_id"):
                 if old[key]!=fingerprints[key]:
                     raise RuntimeError("Existing campaign uses different frozen code/source")
+            if not independent and old.get("confirmation_source_id"):
+                # A later RQ0-only verification must not drop the already
+                # registered fresh confirmation source from the plan.
+                fingerprints["confirmation_source_id"]=old["confirmation_source_id"]
+                fingerprints["confirmation_provenance_sha256"]=old["confirmation_provenance_sha256"]
             if old.get("confirmation_source_id") and old.get("confirmation_source_id")!=fingerprints["confirmation_source_id"]:
                 raise RuntimeError("Cannot switch independent confirmation source")
             if old.get("confirmation_provenance_sha256") and old["confirmation_provenance_sha256"]!=fingerprints["confirmation_provenance_sha256"]:
