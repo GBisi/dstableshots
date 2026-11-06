@@ -169,7 +169,6 @@ def validate_output(shard, output, source_id):
             "study": "v2", "status": "complete",
             "group_index": shard.group, "groups_evaluated": 1,
             "scenarios": 5 * 247 * 2 * 6 * 3,
-            "single_observations": 5 * 8 * 6 * 3,
             "observations": RQ0_EXPECTED_PER_GROUP,
             "min_subset": 2, "max_subset": 8,
             "budgets": list(RQ0_BUDGETS), "repeats": 3,
@@ -178,6 +177,16 @@ def validate_output(shard, output, source_id):
         for key, value in exact.items():
             if manifest.get(key) != value:
                 raise ValueError(f"RQ0 shard {shard.run_id}: {key} mismatch")
+        # The frozen RQ0 runner stores scenario and total observation counts,
+        # but not a separate singleton count. Reconstruct it without changing
+        # the already completed shard's manifest or source measurements.
+        inferred_singles = manifest["observations"] - 4 * manifest["scenarios"]
+        if inferred_singles != 5 * 8 * 6 * 3:
+            raise ValueError(f"RQ0 shard {shard.run_id}: inferred singleton count "
+                             f"{inferred_singles} != 720")
+        if ("single_observations" in manifest and
+                manifest["single_observations"] != inferred_singles):
+            raise ValueError("RQ0 singleton count conflicts with manifest")
         audit_rq0_rows(output / "observations.csv.gz", shard)
     else:
         if not manifest.get("independent_confirmation"):
@@ -404,9 +413,46 @@ def main():
             old=json.loads(planfile.read_text())
             # Permit explicitly adding fresh independent confirmation to an
             # initially RQ0-only campaign without changing its code/source.
-            for key in ("code_blobs","rq0_source","campaign_id"):
+            for key in ("rq0_source","campaign_id"):
                 if old[key]!=fingerprints[key]:
-                    raise RuntimeError("Existing campaign uses different frozen code/source")
+                    raise RuntimeError("Existing campaign uses different frozen source or ID")
+            if old["code_blobs"]!=fingerprints["code_blobs"]:
+                changed={k for k in set(old["code_blobs"]) |
+                         set(fingerprints["code_blobs"])
+                         if old["code_blobs"].get(k)!=fingerprints["code_blobs"].get(k)}
+                # One-time audit-only repair for the first-shard RQ0 manifest
+                # bug, *before any archived shard has been published*.
+                # No scientific runner, analysis, or data-source code changes.
+                archive_found=any(
+                    root.exists() and any(
+                        child.is_dir() and
+                        child.name.startswith(args.campaign_id+"-")
+                        for child in root.iterdir())
+                    for root in (ROOT/"results/raw_archive/rq0e",
+                                 ROOT/"results/raw_archive/confirmation"))
+                existing_journal=folder/"progress.jsonl"
+                successful_progress=(existing_journal.exists() and any(
+                    json.loads(line).get("outcome") in
+                    ("audited-pushed","verified-existing")
+                    for line in existing_journal.read_text().splitlines()
+                    if line.strip()))
+                if (changed!={"scripts/run_all_campaigns.py"} or
+                        archive_found or successful_progress):
+                    raise RuntimeError(
+                        "Campaign code changed after registration. Refusing to "
+                        "modify the frozen fingerprint; check archived shards.")
+                with (folder/"audit_repair_history.jsonl").open("a") as log:
+                    log.write(json.dumps({
+                        "reason":"RQ0 v2 singleton field audit bug (no change to "
+                                 "runner, algorithm or source data)",
+                        "changed_code_paths":sorted(changed),
+                        "original_code_blobs":{k:old["code_blobs"].get(k)
+                                               for k in changed},
+                        "corrected_code_blobs":{k:fingerprints["code_blobs"].get(k)
+                                                for k in changed}
+                    },sort_keys=True)+"\n")
+                print("AUDIT-ONLY FINGERPRINT REPAIR: no archived or published "
+                      "shards; reusing completed local RQ0 output",flush=True)
             if not independent and old.get("confirmation_source_id"):
                 # A later RQ0-only verification must not drop the already
                 # registered fresh confirmation source from the plan.
