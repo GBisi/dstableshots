@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 455" role="img" aria-label="Marginal benefit of additional total shots">
+<rect width="900" height="455" fill="#ffffff"/>
+<text x="82" y="36" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#172033">Marginal benefit of additional total shots</text>
+<text x="82" y="59" font-family="Arial, sans-serif" font-size="13" fill="#526070">Test groups · equal allocation · all eight QPUs · lower TVD is better</text>
+<line x1="82" y1="372.00" x2="875" y2="372.00" stroke="#e3e8ee"/>
+<text x="70" y="376.00" text-anchor="end" font-family="Arial,sans-serif" font-size="11" fill="#5c6978">0.250</text>
+<line x1="82" y1="317.60" x2="875" y2="317.60" stroke="#e3e8ee"/>
+<text x="70" y="321.60" text-anchor="end" font-family="Arial,sans-serif" font-size="11" fill="#5c6978">0.268</text>
+<line x1="82" y1="263.20" x2="875" y2="263.20" stroke="#e3e8ee"/>
+<text x="70" y="267.20" text-anchor="end" font-family="Arial,sans-serif" font-size="11" fill="#5c6978">0.286</text>
+<line x1="82" y1="208.80" x2="875" y2="208.80" stroke="#e3e8ee"/>
+<text x="70" y="212.80" text-anchor="end" font-family="Arial,sans-serif" font-size="11" fill="#5c6978">0.304</text>
+<line x1="82" y1="154.40" x2="875" y2="154.40" stroke="#e3e8ee"/>
+<text x="70" y="158.40" text-anchor="end" font-family="Arial,sans-serif" font-size="11" fill="#5c6978">0.322</text>
+<line x1="82" y1="100.00" x2="875" y2="100.00" stroke="#e3e8ee"/>
+<text x="70" y="104.00" text-anchor="end" font-family="Arial,sans-serif" font-size="11" fill="#5c6978">0.340</text>
+<text x="82.00" y="399" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#344054">10k</text>
+<text x="240.60" y="399" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#344054">20k</text>
+<text x="399.20" y="399" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#344054">40k</text>
+<text x="557.80" y="399" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#344054">60k</text>
+<text x="716.40" y="399" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#344054">80k</text>
+<text x="875.00" y="399" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#344054">100k</text>
+<polyline points="82.00,137.52 240.60,168.75 399.20,188.20 557.80,195.87 716.40,199.95 875.00,202.63" fill="none" stroke="#c47618" stroke-width="3.0" stroke-linejoin="round"/>
+<circle cx="82.00" cy="137.52" r="4" fill="#c47618" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="240.60" cy="168.75" r="4" fill="#c47618" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="399.20" cy="188.20" r="4" fill="#c47618" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="557.80" cy="195.87" r="4" fill="#c47618" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="716.40" cy="199.95" r="4" fill="#c47618" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="875.00" cy="202.63" r="4" fill="#c47618" stroke="#ffffff" stroke-width="1.4"/>
+<line x1="82" y1="80" x2="110" y2="80" stroke="#c47618" stroke-width="3"/>
+<text x="119" y="85" font-family="Arial,sans-serif" font-size="12" fill="#344054">uniform</text>
+<polyline points="82.00,266.28 240.60,297.27 399.20,315.45 557.80,322.33 716.40,325.86 875.00,328.05" fill="none" stroke="#0f766e" stroke-width="3.0" stroke-linejoin="round"/>
+<circle cx="82.00" cy="266.28" r="4" fill="#0f766e" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="240.60" cy="297.27" r="4" fill="#0f766e" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="399.20" cy="315.45" r="4" fill="#0f766e" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="557.80" cy="322.33" r="4" fill="#0f766e" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="716.40" cy="325.86" r="4" fill="#0f766e" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="875.00" cy="328.05" r="4" fill="#0f766e" stroke="#ffffff" stroke-width="1.4"/>
+<line x1="307" y1="80" x2="335" y2="80" stroke="#0f766e" stroke-width="3"/>
+<text x="344" y="85" font-family="Arial,sans-serif" font-size="12" fill="#344054">consensus</text>
+<polyline points="82.00,202.68 240.60,233.71 399.20,252.38 557.80,259.61 716.40,263.37 875.00,265.77" fill="none" stroke="#546a94" stroke-width="3.0" stroke-linejoin="round"/>
+<circle cx="82.00" cy="202.68" r="4" fill="#546a94" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="240.60" cy="233.71" r="4" fill="#546a94" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="399.20" cy="252.38" r="4" fill="#546a94" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="557.80" cy="259.61" r="4" fill="#546a94" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="716.40" cy="263.37" r="4" fill="#546a94" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="875.00" cy="265.77" r="4" fill="#546a94" stroke="#ffffff" stroke-width="1.4"/>
+<line x1="532" y1="80" x2="560" y2="80" stroke="#546a94" stroke-width="3"/>
+<text x="569" y="85" font-family="Arial,sans-serif" font-size="12" fill="#344054">robust consensus</text>
+<text x="478.5" y="432" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#344054">Total executed shots</text>
+</svg>

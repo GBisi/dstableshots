@@ -1,5 +1,7 @@
 # RQ0 v2 — Exhaustive Scaling and QPU Composition
 
+**Analysis updated:** November 7, 2026.
+
 **Status:** Completed retrospective analysis of the published RQ0 v2 output. **No new simulations.** Source run: [dss-full-20261106](../REPORT.md), final complete archive commit [71dc0612](https://github.com/GBisi/dstableshots/commit/71dc061247324c77bdb54a1eb634d371cd967139).
 
 **Coverage:** 15,713,280 recorded policy observations; eight algorithm families; qubit sizes 4–14; five source seeds; all 247 distributed subsets of sizes 2–8, plus eight singleton controls; six total-shot budgets (10k, 20k, 40k, 60k, 80k, 100k); equal and unequal allocations; three synthetic replay repetitions. This is **exploratory** on a previously inspected QSimBench++ dataset, including rows historically marked test.
@@ -16,16 +18,18 @@
 
 ## 1. Mean ideal TVD by QPU count
 
+![Mean ideal TVD versus participating QPU count](plots/mean_tvd_vs_qpus.svg)
+
 All tables in this report use the recorded **test-split workload groups**, an equal shot allocation and 40,000 **total** shots unless stated otherwise. These are retrospective summaries, not fresh holdout confirmation.
 
 | QPUs | Uniform | Consensus | Robust consensus | p95 uniform / consensus | TVD ≤ 0.05 uniform / consensus |
 |---:|---:|---:|---:|---:|---:|
 | 2 | 0.31360 | 0.31360 | 0.31360 | 0.8270 / 0.8270 | 12.63% / 12.63% |
-| 3 | 0.31248 | 0.27899 | 0.29581 | 0.8213 / 0.8317 | 10.69% / 10.74% |
+| 3 | 0.31248 | 0.27899 | 0.29557 | 0.8213 / 0.8317 | 10.69% / 10.74% |
 | 4 | 0.31184 | 0.27346 | 0.29246 | 0.8136 / 0.8270 | 9.20% / 11.12% |
-| 5 | 0.31145 | 0.27128 | 0.29114 | 0.8065 / 0.8184 | 7.93% / 11.81% |
-| 6 | 0.31116 | 0.27005 | 0.29019 | 0.8017 / 0.8153 | 6.82% / 12.43% |
-| 7 | 0.31095 | 0.26928 | 0.28978 | 0.7963 / 0.8013 | 5.92% / 12.40% |
+| 5 | 0.31145 | 0.27128 | 0.29118 | 0.8065 / 0.8184 | 7.93% / 11.81% |
+| 6 | 0.31116 | 0.27005 | 0.29041 | 0.8017 / 0.8153 | 6.82% / 12.43% |
+| 7 | 0.31095 | 0.26928 | 0.28992 | 0.7963 / 0.8013 | 5.92% / 12.40% |
 | 8 | 0.31081 | 0.26871 | 0.28958 | 0.7943 / 0.7941 | 5.37% / 12.24% |
 
 **Interpretation:** M=2 consensus and uniform are algebraically identical because leave-one-out TVD disagreement is symmetric with exactly two devices. For M≥3, consensus improves overall mean TVD, but often worsens the upper tail. The eight-QPU paired consensus-minus-uniform mean effect is **−0.04210**, with an exploratory **67-workload-cluster bootstrap 95% interval [−0.05161, −0.03348]**. This interval is unadjusted and does not include uncertainty in the original noisy source histograms.
@@ -33,6 +37,8 @@ All tables in this report use the recorded **test-split workload groups**, an eq
 **Denominator warning:** each row averages across all C(8,M) distinct subsets. The eight-QPU row contains just one subset, while the four-QPU row averages 70. Mean differences across subset sizes are therefore not a matched add-one-device effect.
 
 ## 2. Shot-budget scaling
+
+![Mean ideal TVD versus total shots](plots/mean_tvd_vs_shots.svg)
 
 | Total shots | 4 QPUs uniform | 4 QPUs consensus | 8 QPUs uniform | 8 QPUs consensus |
 |---:|---:|---:|---:|---:|
@@ -48,6 +54,8 @@ At M=8, moving from 10k to 40k shots lowers consensus mean TVD by **0.01627**; t
 **Unequal allocation:** At B=40k, eight-QPU mean ideal TVD is **0.31368** (uniform), **0.31044** (shot-count pooling), **0.29082** (robust consensus), and **0.26907** (full consensus). Shot-proportional pooling is not equal to equal-device averaging when shot counts differ. Its smaller gain does not establish that shot-count weighting is a reliable device-quality estimate.
 
 ## 3. Composition matters more than adding QPUs
+
+![Range of consensus TVD across named subsets of equal size](plots/composition_range.svg)
 
 | QPUs | Named subsets | Best consensus mean TVD | Worst consensus mean TVD | SD across subset means | Subsets beating all-eight |
 |---:|---:|---:|---:|---:|---:|

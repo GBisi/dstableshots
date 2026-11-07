@@ -14,9 +14,13 @@ Research into **ideal output-distribution fidelity versus total executed shots**
 
 **No wholesale rerun of RQ0 or RQ1 is recommended.** RQ0 exhausts sizes 2–4; RQ1-E exhausts sizes 2–8. More QPU subsets in RQ0 would test a *different* continuously recomputed aggregation experiment, not repair an RQ1 coverage gap.
 
-## RQ0 exhaustive v2 — registered, not yet executed
+## RQ0 exhaustive v2 — completed and analyzed
 
-The [frozen exploratory RQ0 v2 protocol](protocols/RQ0_exhaustive_v2.md) expands **the same four calibration-free mergers** to **all 247 subsets of sizes 2–8**, across all 88 algorithm-size groups, five seeds, two allocation regimes, six total-shot ceilings (10k–100k) and three draws. It expects **15,713,280 policy rows** including singleton controls. RQ0 v1 is unchanged and already published; RQ0 v2 is **not yet a result**.
+The [frozen exploratory RQ0 v2 protocol](protocols/RQ0_exhaustive_v2.md) evaluates **all 247 subsets of sizes 2–8**, across all 88 algorithm-size groups, five seeds, two allocations, six total-shot ceilings (10k–100k) and three draws with four calibration-free mergers. **All 15,713,280 policy records and 88 audited raw shards have been published.** The results are source-conditional and exploratory; historical RQ0 v1 remains unchanged.
+
+- [Completed RQ0 v2 results](results/rq0/dss-full-20261106/REPORT.md)
+- [Detailed scaling and QPU composition report with plots](results/rq0/dss-full-20261106/scaling_composition/REPORT.md)
+- [Completion manifest](results/rq0/dss-full-20261106/analysis_manifest.json)
 
 - [Exhaustive full-universe rule for future DSS questions](docs/EXHAUSTIVE_SCOPE.md)
 - [RQ0 v2 runner](scripts/run_rq0.py) (use `--study v2 --min-subset 2 --max-subset 8`)
