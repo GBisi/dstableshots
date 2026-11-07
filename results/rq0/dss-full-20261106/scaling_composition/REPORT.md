@@ -157,6 +157,8 @@ High-qubit fidelity remains weak despite the mean consensus benefit. **Caution:*
 - [RQ0 v2 paired effects](../paired_vs_uniform.csv): consensus/uniform signed comparisons and original cluster intervals.
 - [RQ0 v2 complete analysis manifest](../analysis_manifest.json): 15,713,280 observations, 88 groups and sizes 2–8.
 
+The reproducible derived tables are [add-one effects by size and budget](add_one_by_size_and_budget.csv), [same-size replacements](same_size_replacements_40k.csv), [subset composition dispersion](subset_dispersion_by_budget.csv), and their [methodology](DERIVATION.md).
+
 All add-one and same-size replacement statistics here are deterministic contrasts computed from **by_exact_subset.csv**. They compare **mean-level configuration outcomes**, not independently matched per-shot trajectories; the report does not attach new inferential confidence intervals to them.
 
 **Scientific synthesis:** Calibration-free consensus is an effective *conditional* mean-fidelity estimator on these recorded noisy simulator configurations, but its apparent gain is strongly concentrated in specific device memberships and circuit families. Before designing a deployable subset chooser or claiming universal scaling, we need the full raw-weight mechanism diagnostic and genuinely fresh data.
