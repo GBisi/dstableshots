@@ -7,6 +7,7 @@ Scientific output is deterministic across worker counts.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import multiprocessing
 import os
@@ -23,6 +24,23 @@ from dstableshots.rq2_matched_full_report import summarize
 from dstableshots.rq2_matched_full_score import score_group, verified_group, TOTAL_GROUPS
 
 ROOT=Path(__file__).resolve().parents[1]
+
+FINGERPRINT_PATHS=(
+    "scripts/run_rq2_matched_campaign.py",
+    "src/dstableshots/rq2_matched_full_score.py",
+    "src/dstableshots/rq2_matched_full_report.py",
+    "src/dstableshots/rq2_matched_cost.py",
+    "src/dstableshots/rq2_report.py",
+    "src/dstableshots/rq2_core.py",
+)
+
+def scientific_fingerprint():
+    digest=hashlib.sha256()
+    for filename in FINGERPRINT_PATHS:
+        path=ROOT/filename
+        digest.update(filename.encode())
+        digest.update(hashlib.sha256(path.read_bytes()).digest())
+    return digest.hexdigest()
 
 
 def arguments():
@@ -71,7 +89,8 @@ def run(args):
                     source_root=str(args.source_root.resolve()),
                     original_campaign=args.campaign,
                     group_start=args.group_start,group_stop=args.group_stop,
-                    configuration=config)
+                    configuration=config,
+                    scientific_code_sha256=scientific_fingerprint())
     if run_manifest.exists():
         if json.loads(run_manifest.read_text())!=provenance:
             raise ValueError("Run ID exists with incompatible source or settings")
@@ -143,8 +162,14 @@ def run(args):
                 raise ValueError("Conflicting pre-existing compact analysis")
             print("Reusing existing compact report:",report,flush=True)
         else:
-            summarize(groups,report,start=args.group_start,
+            pending_report=output/"compact-report.pending"
+            if pending_report.exists():
+                # Own nonpublished partial report only, never original source or scored data.
+                shutil.rmtree(pending_report)
+            summarize(groups,pending_report,start=args.group_start,
                       stop=args.group_stop,config=config,draws=args.bootstrap)
+            report.parent.mkdir(parents=True,exist_ok=True)
+            pending_report.replace(report)
         if args.publish:
             meta=json.loads((report/"analysis_manifest.json").read_text())
             if meta["status"]!="complete" or meta["workload_clusters"]!=88:
