@@ -171,3 +171,23 @@ def test_all_three_scorers_on_source_fixture(monkeypatch,tmp_path):
     with gzip.open(g3,"rt",newline="") as f:
         rows=list(csv.DictReader(f))
     assert all(np.isfinite(float(r["consensus_minus_uniform"])) for r in rows)
+
+    import json
+    from dstableshots.paper_gap_report import summarize
+    for mode,index,source in (("g1",1,g1),("g3",0,g3),("g4",0,g4)):
+        output=tmp_path/("report-"+mode)
+        meta=summarize(mode,[(index,source)],output,draws=20)
+        assert meta["status"]=="partial"
+        assert json.loads((output/"analysis_manifest.json").read_text())["status"]=="partial"
+        assert "partial smoke" in (output/"REPORT.md").read_text()
+    with (tmp_path/"report-g1"/"absolute_ideal_tvd.csv").open(newline="") as f:
+        absolute=list(csv.DictReader(f))
+    assert any(r["policy"]=="distributed_fixed" and r["subset_size"]=="4"
+               for r in absolute)
+    with (tmp_path/"report-g3"/"source_bootstrap.csv").open(newline="") as f:
+        bootstrap=list(csv.DictReader(f))
+    assert bootstrap and all(int(r["outer_resamples"])==2 and
+                             int(r["inner_replays"])==1 for r in bootstrap)
+    with (tmp_path/"report-g4"/"clock_sensitivity.csv").open(newline="") as f:
+        clocks=list(csv.DictReader(f))
+    assert any(r["metric"]=="harmonized_minus_original_shots" for r in clocks)

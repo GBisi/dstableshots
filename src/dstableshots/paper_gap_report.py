@@ -213,6 +213,7 @@ def summarize_g3(group_files,out,*,draws=1200):
     """
     allacc=defaultdict(Acc)
     grouped=defaultdict(lambda:defaultdict(list))
+    inner_ids=set()
     n=0
     for gi,path in group_files:
         with gzip.open(path,"rt",newline="") as f:
@@ -220,11 +221,14 @@ def summarize_g3(group_files,out,*,draws=1200):
                 if int(r["group_index"])!=gi:
                     raise ValueError("G3 group mismatch")
                 m=r["subset_size"]
+                inner_ids.add(int(r["inner"]))
                 key=(m,"consensus_minus_uniform")
                 allacc[key].add(gi,r["consensus_minus_uniform"])
                 grouped[key][gi,int(r["outer"])].append(
                     float(r["consensus_minus_uniform"]))
                 n+=1
+    if sorted(inner_ids)!=list(range(len(inner_ids))) or not inner_ids:
+        raise ValueError("Incomplete G3 inner bootstrap replay IDs")
     summary=[]
     for key,acc in sorted(allacc.items()):
         base=acc.row(key,draws)
@@ -259,7 +263,8 @@ def summarize_g3(group_files,out,*,draws=1200):
                             within_workload_outer_sd_median=float(
                                 np.median([np.std(x,ddof=1)
                                            for x in out_per_group.values()])),
-                            outer_resamples=len(common),inner_replays=3))
+                            outer_resamples=len(common),
+                            inner_replays=len(inner_ids)))
     fields=("subset_size","comparison",*COLUMNS_COMMON,
             "source_and_workload_ci_low","source_and_workload_ci_high",
             "within_workload_outer_sd_median","outer_resamples","inner_replays")
