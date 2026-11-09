@@ -41,7 +41,7 @@ def selected_single(streams, selected, budget, *, pilot_all=False,
         raise ValueError("Invalid selected index or source stream")
     spent_other=(m-1)*pilot if pilot_all else 0
     keep=budget-spent_other
-    if keep<pilot if pilot_all else keep<1:
+    if keep < (pilot if pilot_all else 1):
         raise ValueError("Insufficient cost for counted selection pilots")
     k=(outcomes if outcomes is not None else
        max(int(s.max(initial=0)) for s in streams)+1)

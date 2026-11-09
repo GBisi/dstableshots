@@ -274,24 +274,21 @@ def score_g3(index,group,dataset,output,*,budget=40000,
                         "paper-g3",20261109,alg,size,seed,o,q))
                     boot_source[q]=source_histogram_perturbation(noisy[q],rng)
                 for r in range(inner):
-                    simulated={}
-                    for q in sorted(noisy):
-                        rng=np.random.default_rng(stable_seed(
-                            "paper-g3-inner",20261109,alg,size,seed,o,r,q))
-                        simulated[q]=rng.multinomial(
-                            budget,boot_source[q]/boot_source[q].sum())
+                    # Shared IID prefixes across all subsets, not independent
+                    # artificial replay for different participating-QPU counts.
+                    inner_streams={
+                        q:sample_stream(boot_source[q],budget,
+                            stable_seed("paper-g3-inner",20261109,alg,
+                                        size,seed,o,r,q))
+                        for q in sorted(noisy)
+                    }
                     for subset in subset_choices:
                         m=len(subset)
                         shots=np.array([budget//m+int(j<budget%m)
                                         for j in range(m)])
-                        # Reuse the first n_j draws from each simulated stream
-                        # in a fixed-size allocation; simulate multinomial
-                        # with exactly n_j at the same perturbed source probs.
                         counts=np.stack([
-                            np.random.default_rng(stable_seed(
-                                "paper-g3-alloc",20261109,alg,size,seed,o,
-                                r,q,m)).multinomial(
-                                    int(n),boot_source[q]/boot_source[q].sum())
+                            np.bincount(inner_streams[q][:int(n)],
+                                        minlength=len(ideal))
                             for q,n in zip(subset,shots)])
                         if int(counts.sum())!=budget:
                             raise AssertionError("Source bootstrap shot ledger")
