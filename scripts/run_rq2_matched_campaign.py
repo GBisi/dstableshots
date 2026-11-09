@@ -170,6 +170,18 @@ def run(args):
                       stop=args.group_stop,config=config,draws=args.bootstrap)
             report.parent.mkdir(parents=True,exist_ok=True)
             pending_report.replace(report)
+        manifest_path=report/"analysis_manifest.json"
+        result_manifest=json.loads(manifest_path.read_text())
+        if (result_manifest.get("scientific_code_sha256") not in
+            (None,provenance["scientific_code_sha256"])):
+            raise ValueError("Completed report uses a different scientific code revision")
+        result_manifest.update(
+            run_id=args.run_id,
+            original_dataset=provenance["dataset"],
+            original_source_root=provenance["source_root"],
+            original_campaign=args.campaign,
+            scientific_code_sha256=provenance["scientific_code_sha256"])
+        manifest_path.write_text(json.dumps(result_manifest,indent=2)+"\n")
         if args.publish:
             meta=json.loads((report/"analysis_manifest.json").read_text())
             if meta["status"]!="complete" or meta["workload_clusters"]!=88:

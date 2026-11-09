@@ -136,6 +136,7 @@ def summarize(groups_dir: Path, report_dir: Path, *, start=0, stop=88,
     exact = defaultdict(Cell)
     workload = defaultdict(Cell)
     source_groups = []
+    scored_hashes = {}
     rows_total = 0
     checks_total = 0
     for gi in range(start, stop):
@@ -173,6 +174,7 @@ def summarize(groups_dir: Path, report_dir: Path, *, start=0, stop=88,
         if seen != ROWS_PER_GROUP:
             raise ValueError(f"Group {gi} scored rows {seen} != {ROWS_PER_GROUP}")
         rows_total += seen
+        scored_hashes[f"g{gi:03d}"]=metadata["sha256"]
         checks_total += metadata["uniform_checks"]
         source_groups.append(dict(group_index=gi,algorithm=metadata["algorithm"],
                                   qubits=metadata["qubits"],
@@ -260,7 +262,8 @@ def summarize(groups_dir: Path, report_dir: Path, *, start=0, stop=88,
         expected_full_uniform_checks=TOTAL_GROUPS*UNIFORM_PER_GROUP,
         configuration=config,split_seed=SOURCE_SPLIT_SEED,
         bootstrap_draws=draws,bootstrap_seed=20261109,
-        files=files,source="RQ2 v1 immutable audited local shards",
+        files=files,scored_group_sha256=scored_hashes,
+        source="RQ2 v1 immutable audited local shards",
         interpretation="Exploratory and conditional IID; static uniform comparator at each policy-specific stopping cost",
     ),indent=2)+"\n")
     return dict(full=full,matched_rows=rows_total,uniform_checks=checks_total)
