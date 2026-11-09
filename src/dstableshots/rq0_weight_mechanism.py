@@ -100,6 +100,24 @@ def read_scenarios(path:Path, *, expected_full=True):
     pending_key=None
     pending={}
     raw_rows=multi_rows=scenarios=0
+    seen_scenarios=set()
+    seen_subsets=set()
+    seen_groups=set()
+    seen_seeds=set()
+    seen_budgets=set()
+    seen_allocations=set()
+
+    def checked_consume(key,methods):
+        if key in seen_scenarios:
+            raise ValueError(f"Repeated scenario key: {key}")
+        seen_scenarios.add(key)
+        seen_groups.add((key[1],key[2]))
+        seen_seeds.add(key[3])
+        seen_subsets.add(key[4])
+        seen_allocations.add(key[5])
+        seen_budgets.add(key[6])
+        return consume(key,methods)
+
     with gzip.open(path,"rt",newline="",encoding="utf-8") as f:
         for row in csv.DictReader(f):
             raw_rows+=1
@@ -114,7 +132,7 @@ def read_scenarios(path:Path, *, expected_full=True):
                  int(row["budget"]),int(row["repeat"]))
             if pending_key is not None and key!=pending_key:
                 scenarios+=1
-                yield consume(pending_key,pending)
+                yield checked_consume(pending_key,pending)
                 pending={}
             pending_key=key
             if policy in pending:
@@ -122,14 +140,26 @@ def read_scenarios(path:Path, *, expected_full=True):
             pending[policy]=row
         if pending_key is not None:
             scenarios+=1
-            yield consume(pending_key,pending)
-    if expected_full and (raw_rows!=EXPECTED_ROWS or
-            multi_rows!=EXPECTED_SCENARIOS*4 or
-            scenarios!=EXPECTED_SCENARIOS):
-        raise ValueError(
-            f"Coverage failure: rows={raw_rows}, multi={multi_rows}, "
-            f"scenarios={scenarios}"
-        )
+            yield checked_consume(pending_key,pending)
+    if expected_full:
+        subset_counts={m:sum(1 for names in seen_subsets
+                             if len(names.split("+"))==m)
+                       for m in range(2,9)}
+        expected_subsets=dict(zip(range(2,9),(28,56,70,56,28,8,1)))
+        if (raw_rows!=EXPECTED_ROWS or
+                multi_rows!=EXPECTED_SCENARIOS*4 or
+                scenarios!=EXPECTED_SCENARIOS or
+                len(seen_scenarios)!=EXPECTED_SCENARIOS or
+                subset_counts!=expected_subsets or
+                seen_seeds!=set(range(5)) or
+                seen_allocations!={"equal","unequal"} or
+                seen_budgets!=set(BUDGETS) or len(seen_groups)!=1):
+            raise ValueError(
+                f"Full-scope audit failure: rows={raw_rows}, multi={multi_rows}, "
+                f"scenarios={scenarios}, subsets_by_size={subset_counts}, "
+                f"groups={seen_groups}, seeds={seen_seeds}, "
+                f"budgets={seen_budgets}, allocations={seen_allocations}"
+            )
 
 
 def compute_mechanism(s:Scenario):
