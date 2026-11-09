@@ -11,6 +11,7 @@ and published only for the complete fixed protocol via guarded git_publish.
 from __future__ import annotations
 
 import argparse
+import csv
 import hashlib
 import json
 import multiprocessing
@@ -152,6 +153,40 @@ def score_one(index,group,a,prior,output,code_sha,params):
     return record
 
 
+def check_original_rq1e_fixed(report, budget):
+    """Verify same streams and fixed estimator against immutable RQ1-E F.
+
+    Only the exact 40k primary full G1 test study can be compared this way.
+    Any mismatch prevents a spurious main-paper superiority claim.
+    """
+    source=ROOT/"results"/"rq1_exhaustive"/"rq1e-v11-six-ceilings-16w"/"by_subset_size.csv"
+    if not source.is_file():
+        raise FileNotFoundError("Missing archived RQ1-E comparison table")
+    with source.open(newline="") as f:
+        original=list(csv.DictReader(f))
+    with (report/"absolute_ideal_tvd.csv").open(newline="") as f:
+        new=list(csv.DictReader(f))
+    for m in (4,8):
+        for merger in ("uniform","consensus_frozen"):
+            candidates=[x for x in original
+                if (x["split"]=="test" and int(x["subset_size"])==m
+                    and int(x["budget"])==budget and
+                    x["merger"]==merger and x["method"]=="F"
+                    and float(x["epsilon"])==.005)]
+            ours=[x for x in new
+                if (x["subset_size"]==str(m) and
+                    x["merger"]==merger and x["policy"]=="distributed_fixed")]
+            if len(candidates)!=1 or len(ours)!=1:
+                raise ValueError("Missing frozen RQ1-E F verification cell")
+            prior=float(candidates[0]["mean_ideal_tvd"])
+            measured=float(ours[0]["mean_ideal_tvd"])
+            if abs(prior-measured)>1e-8:
+                raise ValueError(
+                    f"RQ1-E fixed replay mismatch M={m} merger={merger}: "
+                    f"original {prior}, reconstruction {measured}")
+    return True
+
+
 def execute(a):
     output=ROOT/"outputs"/"paper_validation"/a.run_id
     groups=output/"groups"
@@ -260,6 +295,9 @@ def execute(a):
             if (published.get("rows")!=total or published.get("mode")!=a.mode or
                 published.get("scientific_code_sha256")!=code_sha):
                 raise ValueError("Conflicting existing report")
+        if a.mode=="g1" and len(expected)==67 and a.budget==40000 and a.repeats==3:
+            check_original_rq1e_fixed(final,a.budget)
+            print("Original RQ1-E F reconstruction checks: passed for M=4/8, both mergers",flush=True)
         if a.publish:
             sha=publish_results(ROOT,final,
                 commit_message=f"analysis(paper): {a.mode} completed {a.run_id}")
