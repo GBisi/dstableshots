@@ -72,6 +72,8 @@ The [frozen RQ2 protocol](protocols/RQ2_v1.md) separates **A: exactly matched to
 
 At 40k total shots with frozen consensus, mean ideal TVD for static uniform / DSS-HA / VAR-HA / static pilot is respectively **0.271821 / 0.271768 / 0.271763 / 0.271760**. Local-change allocation does not outperform simpler variance-aware baselines. Global stopping saves ~42% of total shots for this setting, with a small average increase in ideal TVD but nonzero adverse tails. Keep *absolute ideal fidelity* separate from *degradation relative to matched full-budget fidelity*.
 
+**Post-hoc matched-shot stopping diagnostic (implemented, not executed):** The original RQ2 B frontier comparisons have unequal realized shot counts. [Read-only RQ2-B equal-executed-shot scorer](scripts/analyze_rq2_matched_stop_cost.py) reconstructs the static-uniform prefix at each stopped policy's exact shot count, with independent source-replay integrity checks; see [DGX instructions](docs/RQ2_MATCHED_STOP_COST.md). This is an exploratory analysis, not an amendment to frozen RQ2 or independent confirmation.
+
 **Important raw split-label correction:** 29 RQ2 workload labels in original archived run CSVs used the replay RNG seed rather than the RQ1 split seed. The published analysis corrects this using [corrected_split_labels.csv](results/rq2/rq2-exhaustive-v1/corrected_split_labels.csv) and [workload_splits.csv](results/rq2/rq2-exhaustive-v1/workload_splits.csv). Use **corrected analysis labels**, never uncorrected raw `split` fields. Immutable raw results are not rewritten.
 
 - [Allocation core](src/dstableshots/rq2_core.py), [original shard runner](scripts/run_rq2.py), [auditing](src/dstableshots/rq2_audit.py), [campaign execution guide](docs/RQ2_CAMPAIGN.md)
