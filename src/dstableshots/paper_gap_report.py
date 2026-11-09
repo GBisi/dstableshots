@@ -75,6 +75,7 @@ def summarize_g1(group_files,out,*,draws=1200):
     }
     acc=defaultdict(Acc)
     family=defaultdict(Acc)
+    absolute=defaultdict(Acc)
     selected=defaultdict(lambda:defaultdict(int))
     seen=0
     for gi,path in group_files:
@@ -88,6 +89,16 @@ def summarize_g1(group_files,out,*,draws=1200):
                     for size in ("all",m):
                         acc[(size,merger,name)].add(gi,row[column])
                     family[(row["algorithm"],merger,name)].add(gi,row[column])
+                absolute_keys={
+                    "distributed_fixed":"multi_fixed_tvd",
+                    "validation_global":"single_validation_global_tvd",
+                    "validation_family":"single_validation_family_tvd",
+                    "pilot_medoid":"single_pilot_medoid_tvd",
+                    "oracle_single":"single_oracle_subset_tvd",
+                }
+                for kind,column in absolute_keys.items():
+                    for size in ("all",m):
+                        absolute[(size,merger,kind)].add(gi,row[column])
                 for kind in ("validation_global","validation_family",
                              "pilot_medoid","oracle_subset"):
                     selected[(m,kind)][row["single_"+kind+"_device"]]+=1
@@ -100,6 +111,20 @@ def summarize_g1(group_files,out,*,draws=1200):
         return len(rows)
     n=finalize(acc,("subset_size","merger","baseline"),"single_vs_distributed.csv")
     finalize(family,("algorithm","merger","baseline"),"by_algorithm.csv")
+    with (out/"absolute_ideal_tvd.csv").open("w",newline="") as f:
+        fields=("subset_size","merger","policy","n","workload_clusters",
+                "mean_ideal_tvd","mean_ideal_ci_low","mean_ideal_ci_high",
+                "p95_ideal_tvd")
+        writer=csv.DictWriter(f,fieldnames=fields)
+        writer.writeheader()
+        for key,cell in sorted(absolute.items()):
+            stats=cell.row(key,draws)
+            writer.writerow(dict(zip(("subset_size","merger","policy"),key))
+                |dict(n=stats["n"],workload_clusters=stats["workload_clusters"],
+                      mean_ideal_tvd=stats["mean_delta_tvd"],
+                      mean_ideal_ci_low=stats["delta_ci_low"],
+                      mean_ideal_ci_high=stats["delta_ci_high"],
+                      p95_ideal_tvd=stats["p95_signed_delta_tvd"]))
     with (out/"selected_device_counts.csv").open("w",newline="") as f:
         writer=csv.DictWriter(f,fieldnames=("subset_size","selection",
                                            "backend","n"))

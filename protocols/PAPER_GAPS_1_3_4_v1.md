@@ -30,9 +30,12 @@ No claims of generalization beyond the source archive.
 
 ## G1. Does distribution outperform an informed single-device baseline?
 
-All original 88 algorithm/size workloads, five source seeds, 3 synthetic IID
-replays, 40,000-shot budget, **all 70 four-QPU subsets and one eight-QPU set**
-of the same fixed eight-backend pool. Frozen consensus and uniform merger
+The original 88 algorithm/size workloads are partitioned into corrected
+validation groups (prior training only) and corrected **test** groups
+(evaluation only: expected 67 groups). Test workloads have five source
+seeds, 3 synthetic IID replays, 40,000-shot budget, **all 70 four-QPU subsets
+and one eight-QPU set** of the same fixed eight-backend pool. Validation
+groups must NOT be scored against a selector trained on their own ideals. Frozen consensus and uniform merger
 both included; four-QPU controls remain size-matched.
 
 All methods in a matched trial see **identical backend synthetic stream
@@ -63,10 +66,12 @@ Baseline policies:
   upper benchmark only** and cannot be used to claim a deployable winner.
 - **Fixed_multi_uniform / Fixed_multi_consensus_frozen** at B, with
   precommitted equal per-device split and a counted 200-shot/device pilot.
-- **Global_multi_uniform / Global_multi_consensus_frozen**: original RQ1-E
-  global StableShots with the same equal precommitted split and 50*M-shot
-  check interval. This comparison is a different-cost policy; report
-  *both actual N and ideal TVD*, not a paired fixed-cost superiority claim.
+- **Global_multi_uniform / Global_multi_consensus_frozen**: assess in
+  the separately paired G4 experiment, using deterministic preselected
+  2/4/8-QPU subsets and the same original RQ1-E global StableShots rule.
+  This is a different-cost policy; report *both actual N and ideal TVD*,
+  not an equal-fixed-cost superiority claim. G1 itself evaluates fixed-shot
+  estimators to avoid duplicating the global-stopping simulation.
 
 Primary G1 comparison is fixed multi versus selected single at exactly B,
 separately for each selected-single policy. Use global multi as an

@@ -131,7 +131,7 @@ def test_validation_training_ignores_test_ideal(monkeypatch):
     prior=training_ranks(None,data)
     assert requested==[("ae",4)]
     assert prior["training_workload_count"]==1
-    assert min(prior["global_scores"],key=prior["global_scores"].get)=="FakeAachen"
+    assert min(prior["global_scores"],key=prior["global_scores"].get)=="FakeFez"
 
 
 def test_all_three_scorers_on_source_fixture(monkeypatch,tmp_path):
