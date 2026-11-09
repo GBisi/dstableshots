@@ -68,10 +68,12 @@ Under results/rq0/dss-full-20261106/consensus_mechanism/:
 - mechanism_by_exact_subset.csv: all 247 named subsets.
 - mechanism_by_workload_subset.csv.gz: all named subsets × circuit families × qubit sizes × budgets and allocations, compressed.
 - mechanism_by_kyoto_presence.csv: exact Kyoto-present versus Kyoto-absent contrasts by budget and subset size.
+- mechanism_kyoto_by_workload.csv: original circuit-family/size clusters for Kyoto contrasts.
+- mechanism_by_quality_alignment.csv: offline quality alignment versus actual measured consensus harm, all budgets and QPU subset sizes.
 - consensus_weights_by_backend.csv and consensus_weights_by_backend_algorithm.csv: mean weights, fraction suppressed versus 1/M, offline source errors and quality rank extrema.
 - analysis_manifest.json: source-archive hash for every shard and count checks, no new source simulation.
 
-The analysis consumes all 88 groups in a single pass over each archive (with an additional first scan for the single-backend reference rows) and writes only aggregated new results.
+The analysis consumes all 88 groups with two sequential scans per archive (full-shot singleton references first, paired policy rows second) and writes only aggregated new results. Its numerical report includes exploratory 1,600-draw **algorithm-size workload-cluster bootstrap intervals** for weight-quality alignment and ideal fidelity improvement at M=4 and M=8, B=40k, equal allocation. Those intervals are not independent confirmation and are not corrected for multiple comparisons.
 
 ## Scientific caveats
 

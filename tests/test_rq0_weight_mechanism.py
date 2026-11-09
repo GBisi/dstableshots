@@ -9,6 +9,7 @@ import pytest
 
 from dstableshots.rq0_weight_mechanism import (
     Scenario, compute_mechanism, read_scenarios, MechanismSummary,
+    Outcome, cluster_bootstrap,
 )
 
 
@@ -139,3 +140,17 @@ def test_two_qpu_equal_consensus_identity_enforced(tmp_path):
                             weights=weights))
     with pytest.raises(ValueError,match="Two-QPU symmetry"):
         list(read_scenarios(p,expected_full=False))
+
+
+
+def test_workload_cluster_bootstrap_uses_group_means_not_shots():
+    a=Outcome()
+    b=Outcome()
+    for _ in range(10):
+        a.add(compute_mechanism(sample(uniform=.2,consensus=.1)))
+    b.add(compute_mechanism(sample(uniform=.3,consensus=.4)))
+    effect=cluster_bootstrap([a,b],metric="gain",bootstraps=100,seed=5)
+    assert effect["n_clusters"]==2
+    assert effect["mean"]==pytest.approx((10*.1-.1)/11)
+    assert effect["ci95_low"]<=effect["mean"]<=effect["ci95_high"]
+    assert cluster_bootstrap([a],metric="gain") is None

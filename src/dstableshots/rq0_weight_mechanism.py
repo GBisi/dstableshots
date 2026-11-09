@@ -484,7 +484,13 @@ def render_report(dest:Path,s:MechanismSummary):
     ])
     for m in (4,8):
         for state in ("aligned","not_aligned"):
-            d=q(s.by_alignment,m=m,extra=(state,))
+            key=("test","equal",40000,m,state)
+            # A category can legitimately have zero observations; avoid
+            # turning a scientifically meaningful zero into a report crash.
+            if key not in s.by_alignment:
+                lines.append(f"| {m} | {state} | 0 | N/A | N/A |")
+                continue
+            d=s.by_alignment[key].export()
             lines.append(
                 f"| {m} | {state} | {d['n']:,} | "
                 f"{d['mean_consensus_gain_tvd']:+.6f} | "
