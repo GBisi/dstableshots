@@ -1,0 +1,19 @@
+{
+  "status": "complete",
+  "source_shard": "outputs/rq2/rq2-exhaustive-v1-g000-s240-255",
+  "dataset": "/raid/g.bisicchia/qsimbenchplusplus-data/mqt_4_14_cpu",
+  "source_commit": "90920baa018f408725bc58b1570199b163b90a06",
+  "group_index": 0,
+  "subset_slice": [
+    240,
+    255
+  ],
+  "budget": 40000,
+  "epsilon": 0.005,
+  "patience": 3,
+  "evaluation": "static uniform at exactly each B stopping policy shot count",
+  "source_split_correction": 20261026,
+  "note": "Exploratory conditional-iid replay from archived histograms; no new hardware measurement",
+  "matched_rows": 1800,
+  "uniform_self_checks": 450
+}
