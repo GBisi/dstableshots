@@ -12,6 +12,7 @@ from dataclasses import dataclass
 from itertools import combinations
 from pathlib import Path
 
+import numpy as np
 from dstableshots.rq0_data import NOISY_BACKENDS
 
 BUDGETS=(10000,20000,40000,60000,80000,100000)
@@ -250,6 +251,8 @@ class MechanismSummary:
         self.subset=defaultdict(Outcome)
         self.workload_subset=defaultdict(Outcome)
         self.kyoto=defaultdict(Outcome)
+        self.kyoto_workload=defaultdict(Outcome)
+        self.by_alignment=defaultdict(Outcome)
         self.backends=defaultdict(Backend)
         self.backend_alg=defaultdict(Backend)
 
@@ -263,8 +266,11 @@ class MechanismSummary:
         self.workload[(*k,s.algorithm,s.qubits)].add(measures)
         self.subset[(*k,s.subset)].add(measures)
         self.workload_subset[(*k,s.algorithm,s.qubits,s.subset)].add(measures)
-        self.kyoto[(*k,"present" if "FakeKyoto" in s.names
-                    else "absent")].add(measures)
+        membership="present" if "FakeKyoto" in s.names else "absent"
+        self.kyoto[(*k,membership)].add(measures)
+        self.kyoto_workload[(*k,s.algorithm,s.qubits,membership)].add(measures)
+        self.by_alignment[(*k,"aligned" if measures["offline_quality_preference"]>1e-10
+                           else "not_aligned")].add(measures)
         for i,name in enumerate(s.names):
             self.backends[(*k,name)].add(s.weights[i],s.source_errors[i],m,
                                          s.source_errors)
@@ -284,6 +290,10 @@ class MechanismSummary:
                     compress=True)
         write_table(dest/"mechanism_by_kyoto_presence.csv",(*b,"kyoto"),
                     self.kyoto)
+        write_table(dest/"mechanism_kyoto_by_workload.csv",
+                    (*b,"algorithm","qubits","kyoto"),self.kyoto_workload)
+        write_table(dest/"mechanism_by_quality_alignment.csv",
+                    (*b,"offline_quality_alignment"),self.by_alignment)
         write_table(dest/"consensus_weights_by_backend.csv",(*b,"backend"),
                     self.backends)
         write_table(dest/"consensus_weights_by_backend_algorithm.csv",
@@ -301,6 +311,32 @@ def write_table(path:Path,columns,values,*,compress=False):
         for key,value in sorted(values.items()):
             w.writerow(dict(zip(columns,key))|value.export())
 
+
+
+def cluster_bootstrap(stats, *, metric, bootstraps=1600, seed=20261109):
+    """Resample algorithm-size workload clusters, not individual subsets.
+
+    Uses the exact observed scenario count per cluster to reconstruct
+    the pooled scenario-level descriptive mean. These intervals are
+    exploratory, unadjusted and conditional on the archived source.
+    """
+    entries=list(stats)
+    if len(entries)<2:
+        return None
+    if metric not in Outcome.FIELD:
+        raise KeyError(metric)
+    idx=Outcome.FIELD.index(metric)
+    sums=np.asarray([o.sums[idx] for o in entries],dtype=float)
+    counts=np.asarray([o.n for o in entries],dtype=float)
+    rng=np.random.default_rng(seed)
+    draws=rng.integers(0,len(entries),size=(bootstraps,len(entries)))
+    means=sums[draws].sum(axis=1)/counts[draws].sum(axis=1)
+    return {
+        "n_clusters":len(entries),
+        "mean":float(sums.sum()/counts.sum()),
+        "ci95_low":float(np.quantile(means,.025)),
+        "ci95_high":float(np.quantile(means,.975)),
+    }
 
 def render_report(dest:Path,s:MechanismSummary):
     def q(table,m=8,b=40000,extra=(),allocation="equal",split="test"):
@@ -407,6 +443,53 @@ def render_report(dest:Path,s:MechanismSummary):
             f"{d['mean_offline_quality_preference']:+.6f} | "
             f"{d['fraction_harmed']:.1%} |"
         )
+    lines.extend([
+        "",
+        "## Exploratory workload-cluster uncertainty",
+        "",
+        "These 95% bootstrap intervals resample the **algorithm-size workload "
+        "groups**, not overlapping subset/repeat records. They use "
+        "1600 draws, seed 20261109, and are unadjusted, source-conditional "
+        "and exploratory.",
+        "",
+        "| QPUs | Metric | Estimate | 95% cluster-bootstrap CI | Clusters |",
+        "|---:|---|---:|---|---:|",
+    ])
+    for m in (4,8):
+        group=[v for k,v in s.workload.items()
+               if k[0]=="test" and k[1]=="equal" and
+                  k[2]==40000 and k[3]==m]
+        for metric,label in (
+                ("gain","Consensus improvement in ideal TVD"),
+                ("offline_quality_preference",
+                 "Offline weight–quality preference")):
+            ci=cluster_bootstrap(group,metric=metric)
+            if ci is None:
+                raise ValueError("Expected multiple workload clusters")
+            lines.append(
+                f"| {m} | {label} | {ci['mean']:+.6f} | "
+                f"[{ci['ci95_low']:+.6f}, {ci['ci95_high']:+.6f}] | "
+                f"{ci['n_clusters']} |"
+            )
+    lines.extend([
+        "",
+        "## Conditional alignment versus actual consensus outcomes",
+        "",
+        "This table uses ideal-labeled source quality only to stratify "
+        "the retrospective results: it is **not** a deployable "
+        "quality estimator or selection rule.",
+        "",
+        "| QPUs | Offline alignment | N | Mean consensus gain | Fraction harmed |",
+        "|---:|---|---:|---:|---:|",
+    ])
+    for m in (4,8):
+        for state in ("aligned","not_aligned"):
+            d=q(s.by_alignment,m=m,extra=(state,))
+            lines.append(
+                f"| {m} | {state} | {d['n']:,} | "
+                f"{d['mean_consensus_gain_tvd']:+.6f} | "
+                f"{d['fraction_harmed']:.1%} |"
+            )
     lines.extend([
         "",
         "## Interpretation and limits",
