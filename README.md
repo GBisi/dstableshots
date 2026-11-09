@@ -20,6 +20,7 @@ The [frozen exploratory RQ0 v2 protocol](protocols/RQ0_exhaustive_v2.md) evaluat
 
 - [Completed RQ0 v2 results](results/rq0/dss-full-20261106/REPORT.md)
 - [Detailed scaling and QPU composition report with plots](results/rq0/dss-full-20261106/scaling_composition/REPORT.md)
+- [Archived consensus-weight mechanism diagnostic — execution guide](docs/RQ0_WEIGHT_MECHANISM_EXECUTION.md). Uses all 88 immutable shards and the 100k singleton controls to measure actual learned weights and offline source-quality alignment. **Implemented; execution pending on the DGX.**
 - [Completion manifest](results/rq0/dss-full-20261106/analysis_manifest.json)
 
 - [Exhaustive full-universe rule for future DSS questions](docs/EXHAUSTIVE_SCOPE.md)
