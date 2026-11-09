@@ -1,0 +1,594 @@
+{
+  "mode": "EXECUTE",
+  "stages": [
+    {
+      "stage": "rq0",
+      "shards": 88,
+      "projected_rows": 15713280
+    }
+  ],
+  "commit_prefix_example": "[01.14% RQ0v2] raw(rq0e): verified ...",
+  "max_new_shards": 0,
+  "confirmation_requires_distinct_new_data": true
+}
+................................                                         [100%]
+32 passed in 0.31s
+[001.14% RQ0v2] executing dss-full-20261106-r0-g000
+[1] ae/4, pooled_reference=True
+Resources: avg CPU 1.9321 cores; peak sampled RAM 2182.34 MiB; min host available 883.309 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g000/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g000/_local_reports
+Traceback (most recent call last):
+  File "/raid/g.bisicchia/dstableshots/scripts/run_all_campaigns.py", line 440, in <module>
+    main()
+  File "/raid/g.bisicchia/dstableshots/scripts/run_all_campaigns.py", line 427, in main
+    outcome=publish_shard(shard,args,source_ids[stage])
+  File "/raid/g.bisicchia/dstableshots/scripts/run_all_campaigns.py", line 290, in publish_shard
+    execute_source(shard, args, source_id)
+  File "/raid/g.bisicchia/dstableshots/scripts/run_all_campaigns.py", line 267, in execute_source
+    return validate_output(shard, output, source_id)
+  File "/raid/g.bisicchia/dstableshots/scripts/run_all_campaigns.py", line 180, in validate_output
+    raise ValueError(f"RQ0 shard {shard.run_id}: {key} mismatch")
+ValueError: RQ0 shard dss-full-20261106-r0-g000: single_observations mismatch
+{
+  "mode": "EXECUTE",
+  "stages": [
+    {
+      "stage": "rq0",
+      "shards": 88,
+      "projected_rows": 15713280
+    }
+  ],
+  "commit_prefix_example": "[01.14% RQ0v2] raw(rq0e): verified ...",
+  "max_new_shards": 1,
+  "confirmation_requires_distinct_new_data": true
+}
+.................................                                        [100%]
+33 passed in 0.28s
+AUDIT-ONLY FINGERPRINT REPAIR: no archived or published shards; reusing completed local RQ0 output
+[001.14% RQ0v2] audited-pushed; 1/88 stage shards
+Paused safely after 1 new shards
+{
+  "mode": "EXECUTE",
+  "stages": [
+    {
+      "stage": "rq0",
+      "shards": 88,
+      "projected_rows": 15713280
+    }
+  ],
+  "commit_prefix_example": "[01.14% RQ0v2] raw(rq0e): verified ...",
+  "max_new_shards": 0,
+  "confirmation_requires_distinct_new_data": true
+}
+.................................                                        [100%]
+33 passed in 0.27s
+[001.14% RQ0v2] verified-existing; 1/88 stage shards
+[002.27% RQ0v2] executing dss-full-20261106-r0-g001
+[1] ae/5, pooled_reference=True
+Resources: avg CPU 1.8205 cores; peak sampled RAM 2190.867 MiB; min host available 893.016 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g001/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g001/_local_reports
+[002.27% RQ0v2] audited-pushed; 2/88 stage shards
+[003.41% RQ0v2] executing dss-full-20261106-r0-g002
+[1] ae/6, pooled_reference=True
+Resources: avg CPU 1.7198 cores; peak sampled RAM 2184.375 MiB; min host available 892.22 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g002/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g002/_local_reports
+[003.41% RQ0v2] audited-pushed; 3/88 stage shards
+[004.55% RQ0v2] executing dss-full-20261106-r0-g003
+[1] ae/7, pooled_reference=True
+Resources: avg CPU 1.6672 cores; peak sampled RAM 2181.742 MiB; min host available 891.481 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g003/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g003/_local_reports
+[004.55% RQ0v2] audited-pushed; 4/88 stage shards
+[005.68% RQ0v2] executing dss-full-20261106-r0-g004
+[1] ae/8, pooled_reference=True
+Resources: avg CPU 1.586 cores; peak sampled RAM 2186.922 MiB; min host available 891.639 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g004/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g004/_local_reports
+[005.68% RQ0v2] audited-pushed; 5/88 stage shards
+[006.82% RQ0v2] executing dss-full-20261106-r0-g005
+[1] ae/9, pooled_reference=True
+Resources: avg CPU 1.5237 cores; peak sampled RAM 2190.863 MiB; min host available 891.74 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g005/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g005/_local_reports
+[006.82% RQ0v2] audited-pushed; 6/88 stage shards
+[007.95% RQ0v2] executing dss-full-20261106-r0-g006
+[1] ae/10, pooled_reference=True
+Resources: avg CPU 1.3717 cores; peak sampled RAM 2194.25 MiB; min host available 892.341 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g006/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g006/_local_reports
+[007.95% RQ0v2] audited-pushed; 7/88 stage shards
+[009.09% RQ0v2] executing dss-full-20261106-r0-g007
+[1] ae/11, pooled_reference=True
+Resources: avg CPU 1.2882 cores; peak sampled RAM 2216.898 MiB; min host available 892.027 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g007/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g007/_local_reports
+[009.09% RQ0v2] audited-pushed; 8/88 stage shards
+[010.23% RQ0v2] executing dss-full-20261106-r0-g008
+[1] ae/12, pooled_reference=True
+Resources: avg CPU 1.1579 cores; peak sampled RAM 2282.117 MiB; min host available 890.968 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g008/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g008/_local_reports
+[010.23% RQ0v2] audited-pushed; 9/88 stage shards
+[011.36% RQ0v2] executing dss-full-20261106-r0-g009
+[1] ae/13, pooled_reference=True
+Resources: avg CPU 1.1045 cores; peak sampled RAM 2521.543 MiB; min host available 894.118 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g009/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g009/_local_reports
+[011.36% RQ0v2] audited-pushed; 10/88 stage shards
+[012.50% RQ0v2] executing dss-full-20261106-r0-g010
+[1] ae/14, pooled_reference=True
+Resources: avg CPU 1.0702 cores; peak sampled RAM 3357.426 MiB; min host available 867.76 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g010/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g010/_local_reports
+[012.50% RQ0v2] audited-pushed; 11/88 stage shards
+[013.64% RQ0v2] executing dss-full-20261106-r0-g011
+[1] bv/4, pooled_reference=True
+Resources: avg CPU 1.7323 cores; peak sampled RAM 2286.625 MiB; min host available 894.074 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g011/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g011/_local_reports
+[013.64% RQ0v2] audited-pushed; 12/88 stage shards
+[014.77% RQ0v2] executing dss-full-20261106-r0-g012
+[1] bv/5, pooled_reference=True
+Resources: avg CPU 1.9609 cores; peak sampled RAM 2301.926 MiB; min host available 895.325 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g012/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g012/_local_reports
+[014.77% RQ0v2] audited-pushed; 13/88 stage shards
+[015.91% RQ0v2] executing dss-full-20261106-r0-g013
+[1] bv/6, pooled_reference=True
+Resources: avg CPU 1.7203 cores; peak sampled RAM 2302.844 MiB; min host available 894.777 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g013/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g013/_local_reports
+[015.91% RQ0v2] audited-pushed; 14/88 stage shards
+[017.05% RQ0v2] executing dss-full-20261106-r0-g014
+[1] bv/7, pooled_reference=True
+Resources: avg CPU 1.7511 cores; peak sampled RAM 2290.395 MiB; min host available 894.731 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g014/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g014/_local_reports
+[017.05% RQ0v2] audited-pushed; 15/88 stage shards
+[018.18% RQ0v2] executing dss-full-20261106-r0-g015
+[1] bv/8, pooled_reference=True
+Resources: avg CPU 1.6899 cores; peak sampled RAM 2308.117 MiB; min host available 895.297 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g015/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g015/_local_reports
+[018.18% RQ0v2] audited-pushed; 16/88 stage shards
+[019.32% RQ0v2] executing dss-full-20261106-r0-g016
+[1] bv/9, pooled_reference=True
+Resources: avg CPU 1.6335 cores; peak sampled RAM 2287.855 MiB; min host available 893.944 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g016/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g016/_local_reports
+[019.32% RQ0v2] audited-pushed; 17/88 stage shards
+[020.45% RQ0v2] executing dss-full-20261106-r0-g017
+[1] bv/10, pooled_reference=True
+Resources: avg CPU 1.4827 cores; peak sampled RAM 2313.645 MiB; min host available 894.429 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g017/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g017/_local_reports
+[020.45% RQ0v2] audited-pushed; 18/88 stage shards
+[021.59% RQ0v2] executing dss-full-20261106-r0-g018
+[1] bv/11, pooled_reference=True
+Resources: avg CPU 1.3452 cores; peak sampled RAM 2306.203 MiB; min host available 895.249 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g018/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g018/_local_reports
+[021.59% RQ0v2] audited-pushed; 19/88 stage shards
+[022.73% RQ0v2] executing dss-full-20261106-r0-g019
+[1] bv/12, pooled_reference=True
+Resources: avg CPU 1.2642 cores; peak sampled RAM 2319.891 MiB; min host available 894.105 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g019/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g019/_local_reports
+[022.73% RQ0v2] audited-pushed; 20/88 stage shards
+[023.86% RQ0v2] executing dss-full-20261106-r0-g020
+[1] bv/13, pooled_reference=True
+Resources: avg CPU 1.1618 cores; peak sampled RAM 2297.645 MiB; min host available 894.023 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g020/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g020/_local_reports
+[023.86% RQ0v2] audited-pushed; 21/88 stage shards
+[025.00% RQ0v2] executing dss-full-20261106-r0-g021
+[1] bv/14, pooled_reference=True
+Resources: avg CPU 1.1189 cores; peak sampled RAM 2302.754 MiB; min host available 893.747 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g021/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g021/_local_reports
+[025.00% RQ0v2] audited-pushed; 22/88 stage shards
+[026.14% RQ0v2] executing dss-full-20261106-r0-g022
+[1] dj/4, pooled_reference=True
+Resources: avg CPU 1.8683 cores; peak sampled RAM 2304.801 MiB; min host available 894.436 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g022/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g022/_local_reports
+[026.14% RQ0v2] audited-pushed; 23/88 stage shards
+[027.27% RQ0v2] executing dss-full-20261106-r0-g023
+[1] dj/5, pooled_reference=True
+Resources: avg CPU 1.8811 cores; peak sampled RAM 2299.582 MiB; min host available 894.674 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g023/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g023/_local_reports
+[027.27% RQ0v2] audited-pushed; 24/88 stage shards
+[028.41% RQ0v2] executing dss-full-20261106-r0-g024
+[1] dj/6, pooled_reference=True
+Resources: avg CPU 1.8022 cores; peak sampled RAM 2293.922 MiB; min host available 895.209 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g024/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g024/_local_reports
+[028.41% RQ0v2] audited-pushed; 25/88 stage shards
+[029.55% RQ0v2] executing dss-full-20261106-r0-g025
+[1] dj/7, pooled_reference=True
+Resources: avg CPU 1.6939 cores; peak sampled RAM 2293.605 MiB; min host available 893.912 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g025/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g025/_local_reports
+[029.55% RQ0v2] audited-pushed; 26/88 stage shards
+[030.68% RQ0v2] executing dss-full-20261106-r0-g026
+[1] dj/8, pooled_reference=True
+Resources: avg CPU 1.6554 cores; peak sampled RAM 2297.801 MiB; min host available 894.103 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g026/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g026/_local_reports
+[030.68% RQ0v2] audited-pushed; 27/88 stage shards
+[031.82% RQ0v2] executing dss-full-20261106-r0-g027
+[1] dj/9, pooled_reference=True
+Resources: avg CPU 1.5809 cores; peak sampled RAM 2299.203 MiB; min host available 893.973 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g027/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g027/_local_reports
+[031.82% RQ0v2] audited-pushed; 28/88 stage shards
+[032.95% RQ0v2] executing dss-full-20261106-r0-g028
+[1] dj/10, pooled_reference=True
+Resources: avg CPU 1.4669 cores; peak sampled RAM 2318.504 MiB; min host available 894.681 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g028/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g028/_local_reports
+[032.95% RQ0v2] audited-pushed; 29/88 stage shards
+[034.09% RQ0v2] executing dss-full-20261106-r0-g029
+[1] dj/11, pooled_reference=True
+Resources: avg CPU 1.3452 cores; peak sampled RAM 2279.77 MiB; min host available 893.948 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g029/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g029/_local_reports
+[034.09% RQ0v2] audited-pushed; 30/88 stage shards
+[035.23% RQ0v2] executing dss-full-20261106-r0-g030
+[1] dj/12, pooled_reference=True
+Resources: avg CPU 1.2187 cores; peak sampled RAM 2282.953 MiB; min host available 893.536 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g030/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g030/_local_reports
+[035.23% RQ0v2] audited-pushed; 31/88 stage shards
+[036.36% RQ0v2] executing dss-full-20261106-r0-g031
+[1] dj/13, pooled_reference=True
+Resources: avg CPU 1.1638 cores; peak sampled RAM 2313.059 MiB; min host available 894.21 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g031/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g031/_local_reports
+[036.36% RQ0v2] audited-pushed; 32/88 stage shards
+[037.50% RQ0v2] executing dss-full-20261106-r0-g032
+[1] dj/14, pooled_reference=True
+Resources: avg CPU 1.1043 cores; peak sampled RAM 2316.594 MiB; min host available 894.078 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g032/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g032/_local_reports
+[037.50% RQ0v2] audited-pushed; 33/88 stage shards
+[038.64% RQ0v2] executing dss-full-20261106-r0-g033
+[1] qaoa/4, pooled_reference=True
+Resources: avg CPU 1.8169 cores; peak sampled RAM 2299.949 MiB; min host available 894.925 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g033/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g033/_local_reports
+[038.64% RQ0v2] audited-pushed; 34/88 stage shards
+[039.77% RQ0v2] executing dss-full-20261106-r0-g034
+[1] qaoa/5, pooled_reference=True
+Resources: avg CPU 1.7954 cores; peak sampled RAM 2310.359 MiB; min host available 895.318 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g034/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g034/_local_reports
+[039.77% RQ0v2] audited-pushed; 35/88 stage shards
+[040.91% RQ0v2] executing dss-full-20261106-r0-g035
+[1] qaoa/6, pooled_reference=True
+Resources: avg CPU 1.6607 cores; peak sampled RAM 2282.777 MiB; min host available 894.71 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g035/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g035/_local_reports
+[040.91% RQ0v2] audited-pushed; 36/88 stage shards
+[042.05% RQ0v2] executing dss-full-20261106-r0-g036
+[1] qaoa/7, pooled_reference=True
+Resources: avg CPU 1.5916 cores; peak sampled RAM 2277.688 MiB; min host available 894.383 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g036/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g036/_local_reports
+[042.05% RQ0v2] audited-pushed; 37/88 stage shards
+[043.18% RQ0v2] executing dss-full-20261106-r0-g037
+[1] qaoa/8, pooled_reference=True
+Resources: avg CPU 1.5905 cores; peak sampled RAM 2322.613 MiB; min host available 895.219 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g037/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g037/_local_reports
+[043.18% RQ0v2] audited-pushed; 38/88 stage shards
+[044.32% RQ0v2] executing dss-full-20261106-r0-g038
+[1] qaoa/9, pooled_reference=True
+Resources: avg CPU 1.4495 cores; peak sampled RAM 2315.543 MiB; min host available 894.362 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g038/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g038/_local_reports
+[044.32% RQ0v2] audited-pushed; 39/88 stage shards
+[045.45% RQ0v2] executing dss-full-20261106-r0-g039
+[1] qaoa/10, pooled_reference=True
+Resources: avg CPU 1.388 cores; peak sampled RAM 2335.422 MiB; min host available 894.617 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g039/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g039/_local_reports
+[045.45% RQ0v2] audited-pushed; 40/88 stage shards
+[046.59% RQ0v2] executing dss-full-20261106-r0-g040
+[1] qaoa/11, pooled_reference=True
+Resources: avg CPU 1.2434 cores; peak sampled RAM 2335.008 MiB; min host available 894.355 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g040/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g040/_local_reports
+[046.59% RQ0v2] audited-pushed; 41/88 stage shards
+[047.73% RQ0v2] executing dss-full-20261106-r0-g041
+[1] qaoa/12, pooled_reference=True
+Resources: avg CPU 1.1744 cores; peak sampled RAM 2368.203 MiB; min host available 894.087 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g041/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g041/_local_reports
+[047.73% RQ0v2] audited-pushed; 42/88 stage shards
+[048.86% RQ0v2] executing dss-full-20261106-r0-g042
+[1] qaoa/13, pooled_reference=True
+Resources: avg CPU 1.1072 cores; peak sampled RAM 2370.078 MiB; min host available 894.508 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g042/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g042/_local_reports
+[048.86% RQ0v2] audited-pushed; 43/88 stage shards
+[050.00% RQ0v2] executing dss-full-20261106-r0-g043
+[1] qaoa/14, pooled_reference=True
+Resources: avg CPU 1.0728 cores; peak sampled RAM 2505.988 MiB; min host available 894.136 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g043/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g043/_local_reports
+[050.00% RQ0v2] audited-pushed; 44/88 stage shards
+[051.14% RQ0v2] executing dss-full-20261106-r0-g044
+[1] qft/4, pooled_reference=True
+Resources: avg CPU 1.7471 cores; peak sampled RAM 2356.215 MiB; min host available 895.398 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g044/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g044/_local_reports
+[051.14% RQ0v2] audited-pushed; 45/88 stage shards
+[052.27% RQ0v2] executing dss-full-20261106-r0-g045
+[1] qft/5, pooled_reference=True
+Resources: avg CPU 1.666 cores; peak sampled RAM 2340.125 MiB; min host available 894.729 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g045/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g045/_local_reports
+[052.27% RQ0v2] audited-pushed; 46/88 stage shards
+[053.41% RQ0v2] executing dss-full-20261106-r0-g046
+[1] qft/6, pooled_reference=True
+Resources: avg CPU 1.7285 cores; peak sampled RAM 2428.914 MiB; min host available 895.113 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g046/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g046/_local_reports
+[053.41% RQ0v2] audited-pushed; 47/88 stage shards
+[054.55% RQ0v2] executing dss-full-20261106-r0-g047
+[1] qft/7, pooled_reference=True
+Resources: avg CPU 1.6033 cores; peak sampled RAM 2372.691 MiB; min host available 895.117 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g047/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g047/_local_reports
+[054.55% RQ0v2] audited-pushed; 48/88 stage shards
+[055.68% RQ0v2] executing dss-full-20261106-r0-g048
+[1] qft/8, pooled_reference=True
+Resources: avg CPU 1.5469 cores; peak sampled RAM 2349.633 MiB; min host available 894.295 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g048/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g048/_local_reports
+[055.68% RQ0v2] audited-pushed; 49/88 stage shards
+[056.82% RQ0v2] executing dss-full-20261106-r0-g049
+[1] qft/9, pooled_reference=True
+Resources: avg CPU 1.4431 cores; peak sampled RAM 2381.734 MiB; min host available 894.954 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g049/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g049/_local_reports
+[056.82% RQ0v2] audited-pushed; 50/88 stage shards
+[057.95% RQ0v2] executing dss-full-20261106-r0-g050
+[1] qft/10, pooled_reference=True
+Resources: avg CPU 1.4256 cores; peak sampled RAM 2366.863 MiB; min host available 894.414 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g050/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g050/_local_reports
+[057.95% RQ0v2] audited-pushed; 51/88 stage shards
+[059.09% RQ0v2] executing dss-full-20261106-r0-g051
+[1] qft/11, pooled_reference=True
+Resources: avg CPU 1.2505 cores; peak sampled RAM 2356.285 MiB; min host available 894.412 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g051/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g051/_local_reports
+[059.09% RQ0v2] audited-pushed; 52/88 stage shards
+[060.23% RQ0v2] executing dss-full-20261106-r0-g052
+[1] qft/12, pooled_reference=True
+Resources: avg CPU 1.1749 cores; peak sampled RAM 2323.434 MiB; min host available 893.898 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g052/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g052/_local_reports
+[060.23% RQ0v2] audited-pushed; 53/88 stage shards
+[061.36% RQ0v2] executing dss-full-20261106-r0-g053
+[1] qft/13, pooled_reference=True
+Resources: avg CPU 1.1073 cores; peak sampled RAM 2381.207 MiB; min host available 894.192 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g053/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g053/_local_reports
+[061.36% RQ0v2] audited-pushed; 54/88 stage shards
+[062.50% RQ0v2] executing dss-full-20261106-r0-g054
+[1] qft/14, pooled_reference=True
+Resources: avg CPU 1.0731 cores; peak sampled RAM 2471.031 MiB; min host available 894.132 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g054/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g054/_local_reports
+[062.50% RQ0v2] audited-pushed; 55/88 stage shards
+[063.64% RQ0v2] executing dss-full-20261106-r0-g055
+[1] qnn/4, pooled_reference=True
+Resources: avg CPU 1.7459 cores; peak sampled RAM 2395.719 MiB; min host available 894.495 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g055/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g055/_local_reports
+[063.64% RQ0v2] audited-pushed; 56/88 stage shards
+[064.77% RQ0v2] executing dss-full-20261106-r0-g056
+[1] qnn/5, pooled_reference=True
+Resources: avg CPU 1.7024 cores; peak sampled RAM 2408.672 MiB; min host available 895.137 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g056/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g056/_local_reports
+[064.77% RQ0v2] audited-pushed; 57/88 stage shards
+[065.91% RQ0v2] executing dss-full-20261106-r0-g057
+[1] qnn/6, pooled_reference=True
+Resources: avg CPU 1.6228 cores; peak sampled RAM 2406.723 MiB; min host available 895.87 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g057/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g057/_local_reports
+[065.91% RQ0v2] audited-pushed; 58/88 stage shards
+[067.05% RQ0v2] executing dss-full-20261106-r0-g058
+[1] qnn/7, pooled_reference=True
+Resources: avg CPU 1.6008 cores; peak sampled RAM 2420.586 MiB; min host available 896.406 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g058/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g058/_local_reports
+[067.05% RQ0v2] audited-pushed; 59/88 stage shards
+[068.18% RQ0v2] executing dss-full-20261106-r0-g059
+[1] qnn/8, pooled_reference=True
+Resources: avg CPU 1.5153 cores; peak sampled RAM 2395.062 MiB; min host available 895.944 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g059/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g059/_local_reports
+[068.18% RQ0v2] audited-pushed; 60/88 stage shards
+[069.32% RQ0v2] executing dss-full-20261106-r0-g060
+[1] qnn/9, pooled_reference=True
+Resources: avg CPU 1.435 cores; peak sampled RAM 2427.73 MiB; min host available 895.882 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g060/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g060/_local_reports
+[069.32% RQ0v2] audited-pushed; 61/88 stage shards
+[070.45% RQ0v2] executing dss-full-20261106-r0-g061
+[1] qnn/10, pooled_reference=True
+Resources: avg CPU 1.3202 cores; peak sampled RAM 2406.469 MiB; min host available 895.945 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g061/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g061/_local_reports
+[070.45% RQ0v2] audited-pushed; 62/88 stage shards
+[071.59% RQ0v2] executing dss-full-20261106-r0-g062
+[1] qnn/11, pooled_reference=True
+Resources: avg CPU 1.2422 cores; peak sampled RAM 2483.363 MiB; min host available 896.345 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g062/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g062/_local_reports
+[071.59% RQ0v2] audited-pushed; 63/88 stage shards
+[072.73% RQ0v2] executing dss-full-20261106-r0-g063
+[1] qnn/12, pooled_reference=True
+Resources: avg CPU 1.1552 cores; peak sampled RAM 2431.797 MiB; min host available 894.234 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g063/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g063/_local_reports
+[072.73% RQ0v2] audited-pushed; 64/88 stage shards
+[073.86% RQ0v2] executing dss-full-20261106-r0-g064
+[1] qnn/13, pooled_reference=True
+Resources: avg CPU 1.1062 cores; peak sampled RAM 2446.711 MiB; min host available 870.067 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g064/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g064/_local_reports
+[073.86% RQ0v2] audited-pushed; 65/88 stage shards
+[075.00% RQ0v2] executing dss-full-20261106-r0-g065
+[1] qnn/14, pooled_reference=True
+Resources: avg CPU 1.0568 cores; peak sampled RAM 2367.148 MiB; min host available 845.321 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g065/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g065/_local_reports
+[075.00% RQ0v2] audited-pushed; 66/88 stage shards
+[076.14% RQ0v2] executing dss-full-20261106-r0-g066
+[1] randomcircuit/4, pooled_reference=True
+Resources: avg CPU 1.5504 cores; peak sampled RAM 2397.031 MiB; min host available 845.43 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g066/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g066/_local_reports
+[076.14% RQ0v2] audited-pushed; 67/88 stage shards
+[077.27% RQ0v2] executing dss-full-20261106-r0-g067
+[1] randomcircuit/5, pooled_reference=True
+Resources: avg CPU 1.5368 cores; peak sampled RAM 2430.199 MiB; min host available 845.117 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g067/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g067/_local_reports
+[077.27% RQ0v2] audited-pushed; 68/88 stage shards
+[078.41% RQ0v2] executing dss-full-20261106-r0-g068
+[1] randomcircuit/6, pooled_reference=True
+Resources: avg CPU 1.5194 cores; peak sampled RAM 2423.895 MiB; min host available 845.426 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g068/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g068/_local_reports
+[078.41% RQ0v2] audited-pushed; 69/88 stage shards
+[079.55% RQ0v2] executing dss-full-20261106-r0-g069
+[1] randomcircuit/7, pooled_reference=True
+Resources: avg CPU 1.5179 cores; peak sampled RAM 2432.898 MiB; min host available 845.165 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g069/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g069/_local_reports
+[079.55% RQ0v2] audited-pushed; 70/88 stage shards
+[080.68% RQ0v2] executing dss-full-20261106-r0-g070
+[1] randomcircuit/8, pooled_reference=True
+Resources: avg CPU 1.5221 cores; peak sampled RAM 2363.121 MiB; min host available 845.938 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g070/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g070/_local_reports
+[080.68% RQ0v2] audited-pushed; 71/88 stage shards
+[081.82% RQ0v2] executing dss-full-20261106-r0-g071
+[1] randomcircuit/9, pooled_reference=True
+Resources: avg CPU 1.385 cores; peak sampled RAM 2413.902 MiB; min host available 846.378 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g071/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g071/_local_reports
+[081.82% RQ0v2] audited-pushed; 72/88 stage shards
+[082.95% RQ0v2] executing dss-full-20261106-r0-g072
+[1] randomcircuit/10, pooled_reference=True
+Resources: avg CPU 1.3137 cores; peak sampled RAM 2420.047 MiB; min host available 846.313 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g072/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g072/_local_reports
+[082.95% RQ0v2] audited-pushed; 73/88 stage shards
+[084.09% RQ0v2] executing dss-full-20261106-r0-g073
+[1] randomcircuit/11, pooled_reference=True
+Resources: avg CPU 1.2454 cores; peak sampled RAM 2449.023 MiB; min host available 845.883 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g073/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g073/_local_reports
+[084.09% RQ0v2] audited-pushed; 74/88 stage shards
+[085.23% RQ0v2] executing dss-full-20261106-r0-g074
+[1] randomcircuit/12, pooled_reference=True
+Resources: avg CPU 1.1533 cores; peak sampled RAM 2438.531 MiB; min host available 845.584 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g074/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g074/_local_reports
+[085.23% RQ0v2] audited-pushed; 75/88 stage shards
+[086.36% RQ0v2] executing dss-full-20261106-r0-g075
+[1] randomcircuit/13, pooled_reference=True
+Resources: avg CPU 1.0986 cores; peak sampled RAM 2432.645 MiB; min host available 845.504 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g075/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g075/_local_reports
+[086.36% RQ0v2] audited-pushed; 76/88 stage shards
+[087.50% RQ0v2] executing dss-full-20261106-r0-g076
+[1] randomcircuit/14, pooled_reference=True
+Resources: avg CPU 1.0658 cores; peak sampled RAM 2392.129 MiB; min host available 835.909 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g076/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g076/_local_reports
+[087.50% RQ0v2] audited-pushed; 77/88 stage shards
+[088.64% RQ0v2] executing dss-full-20261106-r0-g077
+[1] vqe_real_amp/4, pooled_reference=True
+Resources: avg CPU 1.7049 cores; peak sampled RAM 2419.414 MiB; min host available 835.741 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g077/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g077/_local_reports
+[088.64% RQ0v2] audited-pushed; 78/88 stage shards
+[089.77% RQ0v2] executing dss-full-20261106-r0-g078
+[1] vqe_real_amp/5, pooled_reference=True
+Resources: avg CPU 1.5638 cores; peak sampled RAM 2404.695 MiB; min host available 835.637 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g078/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g078/_local_reports
+[089.77% RQ0v2] audited-pushed; 79/88 stage shards
+[090.91% RQ0v2] executing dss-full-20261106-r0-g079
+[1] vqe_real_amp/6, pooled_reference=True
+Resources: avg CPU 1.5538 cores; peak sampled RAM 2343.859 MiB; min host available 835.081 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g079/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g079/_local_reports
+[090.91% RQ0v2] audited-pushed; 80/88 stage shards
+[092.05% RQ0v2] executing dss-full-20261106-r0-g080
+[1] vqe_real_amp/7, pooled_reference=True
+Resources: avg CPU 1.4291 cores; peak sampled RAM 2375.191 MiB; min host available 834.877 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g080/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g080/_local_reports
+[092.05% RQ0v2] audited-pushed; 81/88 stage shards
+[093.18% RQ0v2] executing dss-full-20261106-r0-g081
+[1] vqe_real_amp/8, pooled_reference=True
+Resources: avg CPU 1.4244 cores; peak sampled RAM 2402.816 MiB; min host available 834.516 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g081/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g081/_local_reports
+[093.18% RQ0v2] audited-pushed; 82/88 stage shards
+[094.32% RQ0v2] executing dss-full-20261106-r0-g082
+[1] vqe_real_amp/9, pooled_reference=True
+Resources: avg CPU 1.4515 cores; peak sampled RAM 2454.141 MiB; min host available 834.416 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g082/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g082/_local_reports
+[094.32% RQ0v2] audited-pushed; 83/88 stage shards
+[095.45% RQ0v2] executing dss-full-20261106-r0-g083
+[1] vqe_real_amp/10, pooled_reference=True
+Resources: avg CPU 1.3231 cores; peak sampled RAM 2382.789 MiB; min host available 834.722 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g083/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g083/_local_reports
+[095.45% RQ0v2] audited-pushed; 84/88 stage shards
+[096.59% RQ0v2] executing dss-full-20261106-r0-g084
+[1] vqe_real_amp/11, pooled_reference=True
+Resources: avg CPU 1.2329 cores; peak sampled RAM 2411.004 MiB; min host available 834.317 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g084/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g084/_local_reports
+[096.59% RQ0v2] audited-pushed; 85/88 stage shards
+[097.73% RQ0v2] executing dss-full-20261106-r0-g085
+[1] vqe_real_amp/12, pooled_reference=True
+Resources: avg CPU 1.1363 cores; peak sampled RAM 2371.059 MiB; min host available 834.384 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g085/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g085/_local_reports
+[097.73% RQ0v2] audited-pushed; 86/88 stage shards
+[098.86% RQ0v2] executing dss-full-20261106-r0-g086
+[1] vqe_real_amp/13, pooled_reference=True
+Resources: avg CPU 1.0974 cores; peak sampled RAM 2444.984 MiB; min host available 834.271 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g086/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g086/_local_reports
+[098.86% RQ0v2] audited-pushed; 87/88 stage shards
+[100.00% RQ0v2] executing dss-full-20261106-r0-g087
+[1] vqe_real_amp/14, pooled_reference=True
+Resources: avg CPU 1.0678 cores; peak sampled RAM 2355.535 MiB; min host available 834.153 GiB.
+Raw observations: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g087/observations.csv.gz
+Summary and report: /raid/g.bisicchia/dstableshots/outputs/rq0/dss-full-20261106-r0-g087/_local_reports
+[100.00% RQ0v2] audited-pushed; 88/88 stage shards
+{
+  "stage": "rq0",
+  "rows": 15713280,
+  "status": "complete"
+}
+All selected stages verified, analyzed and published
