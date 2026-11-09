@@ -229,10 +229,18 @@ def summarize_g3(group_files,out,*,draws=1200):
     for key,acc in sorted(allacc.items()):
         base=acc.row(key,draws)
         gids=sorted(acc.clusters)
+        outer_lists={
+            g:sorted(o for gi,o in grouped[key] if gi==g)
+            for g in gids
+        }
+        common=outer_lists[gids[0]]
+        if (len(common)<2 or common!=list(range(len(common))) or
+            any(outer_lists[g]!=common for g in gids)):
+            raise ValueError("Incomplete or inconsistent G3 source-bootstrap outer IDs")
         out_per_group={}
         for g in gids:
             out_per_group[g]=np.array([
-                np.mean(grouped[key][g,o]) for o in range(32)
+                np.mean(grouped[key][g,o]) for o in common
             ])
             if not np.all(np.isfinite(out_per_group[g])):
                 raise ValueError("Missing G3 outer bootstrap source draw")
@@ -242,7 +250,7 @@ def summarize_g3(group_files,out,*,draws=1200):
             gpick=rng.choice(gids,size=len(gids),replace=True)
             values=[]
             for g in gpick:
-                values.append(out_per_group[g][rng.integers(0,32)])
+                values.append(out_per_group[g][rng.integers(0,len(common))])
             nested.append(np.mean(values))
         low,high=np.quantile(nested,[.025,.975])
         summary.append(dict(subset_size=key[0],comparison=key[1],**base,
@@ -251,7 +259,7 @@ def summarize_g3(group_files,out,*,draws=1200):
                             within_workload_outer_sd_median=float(
                                 np.median([np.std(x,ddof=1)
                                            for x in out_per_group.values()])),
-                            outer_resamples=32,inner_replays=3))
+                            outer_resamples=len(common),inner_replays=3))
     fields=("subset_size","comparison",*COLUMNS_COMMON,
             "source_and_workload_ci_low","source_and_workload_ci_high",
             "within_workload_outer_sd_median","outer_resamples","inner_replays")
@@ -274,9 +282,12 @@ def summarize(mode,group_files,output,*,draws=1200,extra=None):
         results=summarize_g4(group_files,output,draws=draws)
     else:
         raise ValueError("Unknown gap")
+    registered={"g1":67,"g3":16,"g4":88}[mode]
+    full=(len(group_files)==registered)
     text=[
         "# Paper-gap retrospective analysis: "+mode.upper(),"",
-        "Status: **complete** for the registered selected workloads and configurations.",
+        ("Status: **complete** for the frozen full study." if full else
+         "Status: **partial smoke only**; do not use for paper-level inference."),
         f"Scored per-trial rows: {results['rows']:,}.",
         f"Distinct algorithm-size workload groups: {len(group_files)}.","",
         "**Exploratory source-conditional evidence only:** the underlying QSimBench++ "
@@ -301,7 +312,8 @@ def summarize(mode,group_files,output,*,draws=1200,extra=None):
         "M=4 must exactly match as a positive control.",
     ]
     (output/"REPORT.md").write_text("\n\n".join(text)+"\n")
-    meta=dict(status="complete",mode=mode,group_count=len(group_files),
+    meta=dict(status=("complete" if full else "partial"),mode=mode,
+              group_count=len(group_files),full_expected_workloads=registered,
               group_indices=[i for i,_ in group_files],
               clustered_resamples=draws,split_seed=20261026,
               source_archive="QSimBench++ mqt_4_14_cpu, pinned commit 90920baa018f408725bc58b1570199b163b90a06",
